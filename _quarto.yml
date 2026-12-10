@@ -7,6 +7,7 @@ project:
     - articles.qmd
     - editions.qmd
     - about.qmd
+    - downloads.qmd
     - "a/*/index.qmd"
     - "e/*/index.qmd"
   resources:
@@ -29,13 +30,15 @@ website:
         text: Articles
       - href: editions.qmd
         text: Editions
+      - href: downloads.qmd
+        text: Downloads (PDF)
       - href: about.qmd
         text: About & citing
     right:
       - icon: rss
         href: articles.xml
   page-footer:
-    left: "t.N3PAY.net — local ham radio notes. Cite articles by ID, e.g. **T0001** → t.n3pay.net/a/T0001/"
+    left: "t.N3PAY.net — local ham radio notes. Cite articles by ID, e.g. **T1** → t.n3pay.net/a/T1/"
     right: "Built with [Quarto](https://quarto.org)"
 
 filters:

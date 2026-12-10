@@ -13,9 +13,9 @@ non-hams who find us through search.
 
 | Beat | Examples |
 |------|----------|
-| Digital modes | Fldigi CW-as-digital (T0001), FT8, Winlink, JS8, VarAC |
-| Open firmware and hacking | DM-32UV FOSS firmware (T0002), M17, OpenGD77, SDR projects |
-| Mesh and off-grid | MeshCore / Nebraska Mesh and the N3PAY-BBS (T0003), Meshtastic, AREDN |
+| Digital modes | Fldigi CW-as-digital (T1), FT8, Winlink, JS8, VarAC |
+| Open firmware and hacking | DM-32UV FOSS firmware (T2), M17, OpenGD77, SDR projects |
+| Mesh and off-grid | MeshCore / Nebraska Mesh and the N3PAY-BBS (T3), Meshtastic, AREDN |
 | On the air | Nets, POTA and SOTA activations, contests, Field Day, satellites |
 | Emergency communications | ARES and SKYWARN exercises, go-kits, served-agency drills |
 | Getting started | Exam sessions, Elmering, first-radio advice, antenna builds |
@@ -32,7 +32,7 @@ collects a set of articles into an **edition**.
 
 ## 2. Identity: making every article citable
 
-- Every article gets a permanent **ID**: `T` followed by four digits, assigned in order
+- Every article gets a permanent **ID**: `T` followed by a number with no leading zeros (T1, T2, … T123456), assigned in order
   (`make new`). IDs are never reused or renumbered, and the folder name *is* the ID.
 - Permalink: `https://t.n3pay.net/a/<ID>/`. It is short enough to say on the air or write on a QSL card.
 - Every article shows a **cite box** with the ID, permalink, editions, and a *Cite as* line, plus
@@ -40,6 +40,8 @@ collects a set of articles into an **edition**.
 - Every **PDF page footer** carries the ID and permalink, so a single photocopied page can still be
   traced back to the article.
 - Editions: `https://t.n3pay.net/e/<N>/`, defined by `editions/edition-<N>.json`.
+- Zero-padded spellings (`/a/T01/`, `/a/T0001/`) redirect to the real page, so a mistyped citation still works.
+  Listings sort on a numeric `article-number` field, so T10 comes after T9.
 - `make check` makes sure each folder matches its ID and permalink, and that editions list only real
   articles. It also warns when an edition contains drafts.
 
@@ -48,7 +50,7 @@ collects a set of articles into an **edition**.
 ```
 _quarto.yml               site config (navbar, search, RSS, theme, filter)
 a/_metadata.yml           every article renders to HTML + PDF (Typst)
-a/T0001/index.qmd         one folder per article; its assets live beside it
+a/T1/index.qmd         one folder per article; its assets live beside it
 a/_snippets/*.qmd         reusable fragments ({{< include >}})
 editions/edition-N.json   edition = ordered list of article IDs (source of truth)
 e/N/index.qmd             GENERATED edition page (tools/editions.py gen)
@@ -64,6 +66,7 @@ tools/editions.py         check / gen / pdf / new
 | View one article | `a/<ID>/` |
 | Print an article | Each article renders to PDF through Typst (no LaTeX), linked as "PDF (print)" |
 | Print an edition | `make pdf` merges the cover and contents with each article PDF into `e/<N>/t-n3pay-edition-<N>.pdf`, with bookmarks |
+| Download any PDF | `downloads.qmd` is generated with the edition pages. It lists every edition PDF and every article PDF, newest first |
 
 Edition PDFs are built from the individual article PDFs, so each article looks the same in print
 whether you printed it alone or as part of an edition, and its page footer citations still work.
@@ -72,13 +75,13 @@ whether you printed it alone or as part of an edition, and its page footer citat
 
 | Article | Feature |
 |---------|---------|
-| T0001 Fldigi CW | **Observable JS**: a live Morse timing, length, and bandwidth calculator with a keying plot. **Conditional content** gives the PDF a static table instead. **Tabsets** for Linux, macOS, and Windows setup |
-| T0002 DM-32UV | **Citations and bibliography** (`references.bib`), a **cross-referenced table** (`@tbl-modes`), **footnotes**, **callouts** |
-| T0003 MeshCore | **Mermaid diagram** (figure cross-reference), **code annotations**, a shared **include** snippet, **margin notes** on the web that become a callout in print |
+| T1 Fldigi CW | **Observable JS**: a live Morse timing, length, and bandwidth calculator with a keying plot. **Conditional content** gives the PDF a static table instead. **Tabsets** for Linux, macOS, and Windows setup |
+| T2 DM-32UV | **Citations and bibliography** (`references.bib`), a **cross-referenced table** (`@tbl-modes`), **footnotes**, **callouts** |
+| T3 MeshCore | **Mermaid diagram** (figure cross-reference), **code annotations**, a shared **include** snippet, **margin notes** on the web that become a callout in print |
 
 ## 5. Workflow
 
-1. `make new`: creates `a/T000N/index.qmd` with `status: draft`.
+1. `make new`: creates `a/TN/index.qmd` with `status: draft`.
 2. Write the article. `make preview` shows live HTML.
 3. **Consent check:** everyone named in the article (with their call sign) reviews it before
    publication. Resolve every `TODO`.
@@ -97,8 +100,8 @@ Contributions arrive by email, groups.io, or a pull request in the git repositor
 
 ## 7. Roadmap
 
-- **Now (edition 1):** resolve the TODOs in T0001 to T0003. Get Jim KX0U's text from groups.io
-  message 8572, Devin N6YXL's results, and quotes from the mesh operators.
+- **Now (edition 1):** resolve the TODOs in T1 to T3. Get the demo date and 40 m net details
+  from Jim KX0U and Larry W0PYA, Devin N6YXL's results, and quotes from the mesh operators.
 - **Next:** a QR code on each PDF linking to the permalink, an events calendar page, comments
   (giscus), author pages listed by call sign, and a "What are you working on?" form.
 - **Later:** an EPUB for each edition, an audio "read on the net" version, and announcing new

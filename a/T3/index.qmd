@@ -1,5 +1,6 @@
 ---
-article-id: T0003
+article-id: T3
+article-number: 3
 title: "Texting without towers: MeshCore, Nebraska Mesh, and the N3PAY-BBS"
 subtitle: "James W8ING, Jim KX0U, John KF0ZGK, and Matt N3PAY are on a statewide LoRa mesh, and now it has a bulletin board"
 author:
@@ -15,8 +16,8 @@ description: >
 citation:
   type: article-magazine
   container-title: "t.N3PAY.net"
-  url: https://t.n3pay.net/a/T0003/
-  id: T0003
+  url: https://t.n3pay.net/a/T3/
+  id: T3
 # Quarto features on show: Mermaid diagram, code annotations, a shared
 # {{< include >}} snippet, cross-references, and margin content.
 ---

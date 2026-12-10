@@ -1,44 +1,79 @@
 ---
-article-id: T0001
-title: "CW as a digital mode: Jim KX0U's Fldigi idea"
-subtitle: "Let the computer do the keying and the copying, and Morse becomes one more keyboard-to-keyboard mode"
+article-id: T1
+article-number: 1
+title: "CW as a digital mode: HF for Technicians with Fldigi"
+subtitle: "Jim KX0U and Larry W0PYA show how Technician licensees can use Fldigi's CW mode for routine contacts, and even DX, on 80, 40, and 15 meters"
 author:
   - name: Matt N3PAY
     url: https://n3pay.net
 date: 2026-12-09
 status: draft
-categories: [digital modes, CW, Fldigi, HF]
+categories: [digital modes, CW, Fldigi, HF, Technician, nets]
 description: >
-  Jim, KX0U, suggested on the Bellevue ARC list that Fldigi's CW modem be
-  used like any other sound-card digital mode. Here is what that looks like
-  and how to try it.
+  Technicians can't use FT8 or PSK31 on 80, 40, or 15 meters, but they can use CW.
+  Jim KX0U and Larry W0PYA demonstrated how to make CW contacts by keyboard with
+  Fldigi and announced a new Fldigi CW net on 40 meters.
 citation:
   type: article-magazine
   container-title: "t.N3PAY.net"
-  url: https://t.n3pay.net/a/T0001/
-  id: T0001
+  url: https://t.n3pay.net/a/T1/
+  id: T1
 # Quarto feature on show: Observable JS (live, in-browser calculator) with
 # conditional content so the PDF gets a static table instead, plus tabsets.
 ---
 
 ::: {.callout-important title="Editor's note: draft"}
-The source post (Bellevue ARC groups.io, [message 8572](https://bellevuearc.groups.io/g/main/message/8572))
-is members-only, so this draft has not been checked against it yet. Items marked **TODO** need
-Jim's wording, settings, and frequencies. Please have Jim review before publishing.
+Based on Jim's post to the Bellevue ARC list ([message 8572](https://bellevuearc.groups.io/g/main/message/8572)).
+**TODO:** the demo date, how the demo went, and the 40 m net's frequency and schedule. Jim KX0U
+and Larry W0PYA should review before publishing.
 :::
+
+> Did you know that you can run CW as a digital mode using Fldigi? …
+> The big advantage is that technician class licensees can operate on 80, 40, and 15, using CW as
+> a digital mode with Fldigi, offering them the opportunity for routine contacts via ionospheric
+> propagation, including DX.
+>
+> --- Jim, KXØU, on the Bellevue ARC list
 
 ## The idea
 
 Most of us think of CW as a *skill*: years of practice until the letters pop into your head
-as you hear them. Jim, KX0U, pointed out on the club list that [Fldigi](http://www.w1hkj.org/)
-already has a **CW modem**, right next to PSK31, RTTY, and Olivia. Fldigi decodes Morse from the
-receiver audio and sends Morse from what you type. Used that way, CW is just another
-keyboard-to-keyboard digital mode, and you don't need to know the code to use it.
+as you hear them. Jim, KX0U, pointed out that [Fldigi](http://www.w1hkj.org/) already has a
+**CW modem**, right next to PSK31, RTTY, and Olivia. Fldigi decodes Morse from the receiver
+audio and sends Morse from what you type. Used that way, CW is just another keyboard-to-keyboard
+digital mode, and you don't need to know the code to use it.
 
-**TODO (Jim):** Add a two- or three-sentence summary of the post in Jim's own words: why he
-suggested it, and what he wants to happen (a net, a schedule, an experiment?).
+## Why it matters for Technicians
 
-## Why bother, when we already have FT8 and PSK?
+A Technician license gives you only a small slice of HF, and on most of it the only mode allowed
+is CW:
+
+| Band | Technician privileges | Modes |
+|------|-----------------------|-------|
+| 80 m | 3.525–3.600 MHz | **CW only** |
+| 40 m | 7.025–7.125 MHz | **CW only** |
+| 15 m | 21.025–21.200 MHz | **CW only** |
+| 10 m | 28.000–28.300 MHz | CW, RTTY, data |
+| 10 m | 28.300–28.500 MHz | CW, SSB |
+
+: Technician HF privileges (200 W PEP maximum). Check the current [ARRL band chart](https://www.arrl.org/band-plan) before operating. {#tbl-tech-hf}
+
+FT8, PSK31, and Winlink aren't allowed in those 80, 40, and 15 m segments, and you can't use voice
+there either. Until now, that has meant learning Morse code first. As @tbl-tech-hf shows, CW is
+allowed, and Fldigi handles both sending and copying. **A Technician with Fldigi can make routine
+HF contacts on 80, 40, and 15 meters, including DX, through the ionosphere.** That's the
+opportunity Jim wants Techs to see.
+
+## The demo, and a new net
+
+Jim and Larry, W0PYA, demonstrated the setup on the **147.39 MHz repeater (+ offset, 131.8 Hz tone)**
+and on Zoom, and anyone with Fldigi was invited to join them on the air. At the demo they also
+announced a **new Fldigi CW net on 40 meters**.
+
+**TODO:** the demo date, a sentence or two on how it went (who checked in, and what worked), and a
+screenshot of Fldigi's waterfall from the demo.
+
+## Why bother, even if you can use FT8 and PSK?
 
 * **Everyone can hear you.** A CW signal can be copied by any operator with ears, or by any
   decoder. It is the most widely understood digital mode there is.
@@ -60,6 +95,15 @@ decode it. To transmit, Fldigi either:
    ALC isn't pumping*; or
 2. **keys the radio's CW input directly**, through DTR/RTS on a serial port, a CAT command,
    or a keyer interface such as WinKeyer or nanoIO.
+
+::: {.callout-warning title="Technicians: which keying method?"}
+FCC Part 97 defines CW by its emission type (Morse with designators such as A1A). A clean keyed
+tone fed into an SSB transmitter puts a single keyed carrier on the air, but strictly speaking the
+emission is classed as J2A. If you want to be sure you're within the rules in the Technician CW
+segments, **key the radio's CW input directly** (method 2), with the rig in CW mode.
+
+**TODO (Jim/Larry):** confirm which method you recommend and demonstrated.
+:::
 
 ## Try it: how fast, how long, how wide?
 
@@ -145,7 +189,7 @@ timing (one dit = 1200 ÷ WPM ms):
 | 25  | 48       | ~100 Hz           | 7.5 s |
 | 30  | 40       | ~120 Hz           | 6.3 s |
 
-Try it online: <https://t.n3pay.net/a/T0001/>
+Try it online: <https://t.n3pay.net/a/T1/>
 :::
 
 ## Setting up Fldigi for CW
@@ -192,17 +236,14 @@ Then, in Fldigi:
 
 ## Where and when?
 
-**TODO (Jim):** frequencies, day and time, and whether this is a net, a scheduled sked, or an open
-invitation. Example placeholders (not yet agreed):
-
-| Band | Suggested frequency | When |
-|------|---------------------|------|
-| 40 m | TODO | TODO |
-| 80 m | TODO | TODO |
-| 2 m FM (local, tone CW) | TODO | TODO |
+| What | Where | When |
+|------|-------|------|
+| Fldigi CW net | 40 m, **TODO** frequency (within 7.025–7.125 MHz so Techs can check in) | **TODO** |
+| Local help and talk-in | 147.39 MHz repeater (+, 131.8 Hz) | Ask on the repeater |
 
 ## Get involved
 
-Reply on the [Bellevue ARC list](https://bellevuearc.groups.io/g/main/message/8572), or call Jim,
-KX0U, on the air. If you try it, send us a screenshot of your waterfall and decode for a follow-up
+Check in to the 40 m net, ask on the 147.39 repeater, reply on the
+[Bellevue ARC list](https://bellevuearc.groups.io/g/main/message/8572), or call Jim, KX0U, or
+Larry, W0PYA, on the air. If you try it, send us a screenshot of your waterfall and decode for a follow-up
 article.

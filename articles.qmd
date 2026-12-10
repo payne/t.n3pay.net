@@ -4,12 +4,15 @@ toc: false
 listing:
   contents: "a/*/index.qmd"
   type: table
-  sort: "article-id desc"
+  sort: "article-number desc"
   fields: [article-id, title, author, date, categories, status]
   field-display-names:
     article-id: "ID"
     status: "Status"
-  sort-ui: [article-id, title, date]
+    article-number: "Number"
+  field-types:
+    article-number: number
+  sort-ui: [date, title]
   filter-ui: true
   categories: true
   feed:

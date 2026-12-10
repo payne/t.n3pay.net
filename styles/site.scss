@@ -26,3 +26,14 @@ $primary: #1d4e89;
   font-family: var(--bs-font-monospace);
   white-space: nowrap;
 }
+
+.downloads-table td:first-child {
+  font-family: var(--bs-font-monospace);
+  white-space: nowrap;
+}
+
+.pdf-link::before {
+  content: "\F63E"; /* bootstrap-icons file-earmark-pdf */
+  font-family: bootstrap-icons;
+  margin-right: 0.3em;
+}

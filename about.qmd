@@ -8,13 +8,13 @@ operations, exams, and club news from around the Bellevue and Omaha area.
 
 ## Citing an article
 
-Every article gets a permanent ID when it is created: `T` followed by four digits, assigned in order
-(T0001, T0002, and so on). IDs are never reused or renumbered.
+Every article gets a permanent ID when it is created: `T` followed by a number, assigned in order
+(T1, T2, and so on), with no leading zeros. IDs are never reused or renumbered.
 
 | You want… | Use |
 |-----------|-----|
-| A short reference, in conversation or on the air | **T0003** |
-| A link | `https://t.n3pay.net/a/T0003/` |
+| A short reference, in conversation or on the air | **T3** |
+| A link | `https://t.n3pay.net/a/T3/` |
 | A printout | The **PDF** link on the article page. Every page footer shows the ID and link. |
 | A formal citation | The *Cite as* box at the top of each article, or the BibTeX in its appendix |
 
