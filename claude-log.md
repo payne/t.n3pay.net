@@ -133,6 +133,26 @@ by itself.
 **Note:** `*.html` URLs return a 307 to the extensionless URL. This is the `auto-trailing-slash`
 setting and is harmless.
 
+### 8. Attribute articles to "Claude.ai as prompted by Matt N3PAY"
+
+**Request:** "Articles should be attributed to 'Claude.ai as prompted by Matt N3PAY'"
+**Done:**
+- The T1–T3 bylines are now `name: {literal: "Claude.ai as prompted by Matt N3PAY"}`. The literal
+  form stops CSL and BibTeX from splitting the name into given and family names. The `make new`
+  template uses the same byline. `CLAUDE.md` records the rule.
+- Unchanged on purpose: the edition `editor` ("Matt N3PAY", a different role), and the T2
+  bibliography entry for Matt's own blog post.
+- `tools/editions.py`: `author_names()` now handles name objects. The first deploy attempt failed
+  here with a TypeError, so nothing was published until it was fixed.
+- **Found and fixed a problem from earlier:** the BibTeX "Citation" appendix promised on the About
+  page was never rendered. Changed `appendix-cite-as: display` to `[display, bibtex]`.
+- Changed `citation.type` from `article-magazine` to `webpage`. The old type put a stray
+  "accepted" in the "please cite as" text.
+- Redeployed. Version `441f80c2-cc7a-4963-946a-f4f49f56a115`.
+**Checked (live):** the new byline appears on the article pages, the listings, the downloads page,
+the edition page, the article PDF (byline and "Cite as"), and the edition PDF. The BibTeX shows
+`author = {{Claude.ai as prompted by Matt N3PAY}}`.
+
 ### Open items after session 1
 - TODOs in T1: the demo date and how it went, the 40 m net frequency and time, and a confirmed
   keying method.

@@ -4,7 +4,8 @@ article-number: 3
 title: "Texting without towers: MeshCore, Nebraska Mesh, and the N3PAY-BBS"
 subtitle: "James W8ING, Jim KX0U, John KF0ZGK, and Matt N3PAY are on a statewide LoRa mesh, and now it has a bulletin board"
 author:
-  - name: Matt N3PAY
+  - name:
+      literal: "Claude.ai as prompted by Matt N3PAY"
     url: https://n3pay.net
 date: 2026-12-09
 status: draft
@@ -14,7 +15,7 @@ description: >
   volunteer network that carries it across the state, and N3PAY-BBS is a
   store-and-forward bulletin board you can reach on it.
 citation:
-  type: article-magazine
+  type: webpage
   container-title: "t.N3PAY.net"
   url: https://t.n3pay.net/a/T3/
   id: T3

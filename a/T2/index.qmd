@@ -4,7 +4,8 @@ article-number: 2
 title: "Open firmware turns an $86 Baofeng DM-32UV into a multi-mode digital HT"
 subtitle: "Devin N6YXL and Matt N3PAY try the FOSS DM32-nxdn-p25 firmware: M17, D-STAR, YSF, NXDN, P25, and DMR in one handheld"
 author:
-  - name: Matt N3PAY
+  - name:
+      literal: "Claude.ai as prompted by Matt N3PAY"
     url: https://n3pay.net
 date: 2026-12-09
 status: draft
@@ -16,7 +17,7 @@ description: >
 bibliography: references.bib
 link-citations: true
 citation:
-  type: article-magazine
+  type: webpage
   container-title: "t.N3PAY.net"
   url: https://t.n3pay.net/a/T2/
   id: T2

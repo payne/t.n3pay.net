@@ -38,13 +38,18 @@ def front_matter(qmd: Path) -> dict:
     return yaml.safe_load(m.group(1)) if m else {}
 
 
+def _name(n) -> str:
+    """An author name may be a string, {literal: ...}, or {given: ..., family: ...}."""
+    if isinstance(n, dict):
+        return n.get("literal") or " ".join(x for x in (n.get("given"), n.get("family")) if x)
+    return str(n)
+
+
 def author_names(meta: dict) -> str:
     a = meta.get("author", "")
-    if isinstance(a, list):
-        return "; ".join(x["name"] if isinstance(x, dict) else str(x) for x in a)
-    if isinstance(a, dict):
-        return a.get("name", "")
-    return str(a)
+    if not isinstance(a, list):
+        a = [a]
+    return "; ".join(_name(x.get("name", "")) if isinstance(x, dict) else str(x) for x in a)
 
 
 def load_articles() -> dict[str, dict]:
@@ -321,14 +326,16 @@ article-number: {num}
 title: "TITLE"
 subtitle: "SUBTITLE"
 author:
-  - name: NAME CALLSIGN
+  - name:
+      literal: "Claude.ai as prompted by Matt N3PAY"
+    url: https://n3pay.net
 date: {date}
 status: draft
 categories: []
 description: >
   One or two sentences for listings and link previews.
 citation:
-  type: article-magazine
+  type: webpage
   container-title: "t.N3PAY.net"
   url: {base}/a/{aid}/
   id: {aid}

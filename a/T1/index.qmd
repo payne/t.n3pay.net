@@ -4,7 +4,8 @@ article-number: 1
 title: "CW as a digital mode: HF for Technicians with Fldigi"
 subtitle: "Jim KX0U and Larry W0PYA show how Technician licensees can use Fldigi's CW mode for routine contacts, and even DX, on 80, 40, and 15 meters"
 author:
-  - name: Matt N3PAY
+  - name:
+      literal: "Claude.ai as prompted by Matt N3PAY"
     url: https://n3pay.net
 date: 2026-12-09
 status: draft
@@ -14,7 +15,7 @@ description: >
   Jim KX0U and Larry W0PYA demonstrated how to make CW contacts by keyboard with
   Fldigi and announced a new Fldigi CW net on 40 meters.
 citation:
-  type: article-magazine
+  type: webpage
   container-title: "t.N3PAY.net"
   url: https://t.n3pay.net/a/T1/
   id: T1

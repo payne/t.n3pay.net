@@ -18,3 +18,6 @@ Keep `claude-log.md` up to date in every session:
 - Article IDs are `T<n>` with no leading zeros. The folder is `a/T<n>/`. `article-number` must equal n.
 - Editions are defined only by `editions/edition-<N>.json`. `e/<N>/index.qmd` is generated: don't edit it.
 - Don't publish an article until everyone named in it has reviewed it.
+- Articles are attributed to "Claude.ai as prompted by Matt N3PAY". In front matter, use
+  `author: - name: {literal: "Claude.ai as prompted by Matt N3PAY"}` so citation tools don't split
+  the name. `make new` does this. Edition `editor` stays "Matt N3PAY".

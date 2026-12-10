@@ -8,7 +8,7 @@ format:
       - text: PDF (print)
         href: index.pdf
         icon: file-pdf
-    appendix-cite-as: display
+    appendix-cite-as: [display, bibtex]
   typst:
     papersize: us-letter
     margin:
