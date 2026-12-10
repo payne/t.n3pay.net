@@ -91,12 +91,15 @@ whether you printed it alone or as part of an edition, and its page footer citat
 
 Contributions arrive by email, groups.io, or a pull request in the git repository.
 
-## 6. Hosting
+## 6. Hosting (live)
 
-- Any static host works: GitHub Pages, Netlify, Cloudflare Pages, or a VPS with nginx.
-- DNS: a `CNAME` record for `t.n3pay.net` pointing at the host.
-- CI: on each push, install Quarto, install `chrome-headless-shell` (needed for Mermaid in PDFs),
-  and run `make all`. Then publish `_site/`.
+- **Cloudflare Workers static assets, free plan.** The Worker `t-n3pay-net` serves `_site/` at
+  https://t.n3pay.net. Deploy with `make deploy`. Static asset requests are free and unlimited.
+- DNS: n3pay.net is on Cloudflare. `t.n3pay.net` is a Worker custom domain, so its DNS record and
+  TLS certificate are managed automatically.
+- Drafts are public so reviewers can read them, but they have `noindex` set until published.
+- Possible next step: run `make deploy` on each push to main from CI, using a Cloudflare API token
+  with Workers edit permission.
 
 ## 7. Roadmap
 

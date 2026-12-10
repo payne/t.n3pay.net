@@ -20,7 +20,24 @@ make check      # validate IDs, permalinks, and editions/*.json
 
 Quarto is pinned for this project in `mise.toml`. With [mise](https://mise.jdx.dev) installed, run `mise install` once and `make` will find it. If you don't use mise, install Quarto yourself, or point the Makefile at it with `make QUARTO=/path/to/quarto`.
 
-The output goes to `_site/`. Deploy that directory.
+The output goes to `_site/`.
+
+## Deploy
+
+```bash
+make deploy     # make all, then `wrangler deploy` to Cloudflare
+```
+
+The site is served by **Cloudflare Workers static assets** on the free plan, using the Worker
+`t-n3pay-net`, which is configured in `wrangler.toml`. The custom domain `t.n3pay.net` is declared
+there; Cloudflare created its DNS record because n3pay.net is on Cloudflare DNS. You need to be
+logged in with `npx wrangler login`.
+
+`make` also writes two Cloudflare control files into `_site/`:
+- `_redirects`: 301s from zero-padded IDs (`/a/T0001/`) to `/a/T1/`.
+- `_headers`: `X-Robots-Tag: noindex` on draft articles (HTML and PDF) and on editions that contain
+  drafts. Draft HTML pages also carry a robots meta tag. Set `status: published` and redeploy to let
+  search engines index them.
 
 ## Key URLs
 

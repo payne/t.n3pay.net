@@ -4,3 +4,4 @@
 /downloads.qmd
 **/*.quarto_ipynb
 **/index_files/
+/.wrangler/

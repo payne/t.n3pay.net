@@ -1,0 +1,10 @@
+# Cloudflare Workers static assets (free plan) serving https://t.n3pay.net
+# Deploy with `make deploy`. _site/_headers and _site/_redirects are honored.
+name = "t-n3pay-net"
+compatibility_date = "2026-12-09"
+routes = [{ pattern = "t.n3pay.net", custom_domain = true }]
+
+[assets]
+directory = "./_site"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"

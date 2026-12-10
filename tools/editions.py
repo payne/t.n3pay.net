@@ -118,7 +118,8 @@ def gen() -> int:
             "article-count": len(ed["articles"]),
             "toc": False,
             "format": {
-                "html": {"format-links": False},
+                "html": {"format-links": False, **({"include-in-header": {"text": '<meta name="robots" content="noindex">'}}
+                         if any(arts[x].get("status", "published") != "published" for x in ed["articles"]) else {})},
                 "typst": {
                     "papersize": "us-letter",
                     "margin": {"x": "0.85in", "y": "0.8in"},
@@ -286,7 +287,32 @@ def redirects() -> int:
             (alias / "index.html").write_text(REDIRECT.format(aid=aid, url=url), encoding="utf-8")
             count += 1
     print(f"wrote {count} redirect pages for zero-padded IDs")
+    cloudflare_files()
     return 0
+
+
+def cloudflare_files() -> None:
+    """Cloudflare Pages control files in _site/.
+    _redirects: real 301s for zero-padded IDs (the HTML pages above are the fallback for other hosts).
+    _headers:   X-Robots-Tag: noindex on every draft article (HTML and PDF), and on any edition
+                that contains a draft, until it is set to status: published."""
+    arts = load_articles()
+    redirects, headers = [], []
+    for aid in sorted(arts, key=lambda a: int(a[1:])):
+        n = aid[1:]
+        for width in range(len(n) + 1, 5):
+            alias = f"T{n.zfill(width)}"
+            if not (ARTICLES / alias).exists():
+                redirects += [f"/a/{alias} /a/{aid}/ 301", f"/a/{alias}/* /a/{aid}/:splat 301"]
+        if arts[aid].get("status", "published") != "published":
+            headers += [f"/a/{aid}/*", "  X-Robots-Tag: noindex", ""]
+    for ed in load_editions():
+        if any(arts.get(a, {}).get("status", "published") != "published" for a in ed["articles"]):
+            headers += [f"/e/{ed['_n']}/*", "  X-Robots-Tag: noindex", ""]
+    (SITE / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
+    (SITE / "_headers").write_text("\n".join(headers) + "\n", encoding="utf-8")
+    print(f"wrote _site/_redirects ({len(redirects)} rules) and _site/_headers "
+          f"({headers.count('  X-Robots-Tag: noindex')} noindex paths)")
 
 
 TEMPLATE = """---

@@ -106,6 +106,33 @@ render list. A PDF icon style was added in `styles/site.scss`.
 **Checked:** `make` succeeded. Every link on `_site/downloads.html` points to a file that exists.
 A screenshot of the page looked correct.
 
+### 7. Deploy to t.N3PAY.net on Cloudflare's free tier
+
+**Request:** "Deploy the site to t.N3PAY.net on the free tier of CloudFlare.com"
+**Found:** Wrangler was already logged in to the user's Cloudflare account. n3pay.net uses
+Cloudflare nameservers. `t.n3pay.net` did not exist yet.
+**Decision (asked the user):** the drafts name people who haven't reviewed them yet. The user chose
+**"Public, not indexed"**.
+**Done:**
+- `filters/article-meta.lua`: draft articles get `<meta name="robots" content="noindex">`. Edition
+  pages that contain drafts get it too, through `gen`.
+- `tools/editions.py redirects` now also writes `_site/_headers` (noindex for `/a/T<n>/*` drafts,
+  including PDFs, and for editions with drafts) and `_site/_redirects` (301s from padded IDs).
+- `wrangler pages project create` failed: Wrangler 4.172 hands Pages over to Workers. Switched to
+  **Workers static assets** (`wrangler.toml`: Worker `t-n3pay-net`, assets `./_site`,
+  `auto-trailing-slash`, `404-page`, and a custom-domain route for `t.n3pay.net`).
+- Added `404.qmd`. Added `make deploy`. Updated the README and PLAN.md. Added `.wrangler/` to
+  `.gitignore`.
+- Ran `npx wrangler@4 deploy`. Version `047bca83-6ca5-440c-80d2-8c6d045548f3`. 53 files uploaded.
+  The custom domain was attached.
+**Checked (live, through Cloudflare DNS-over-HTTPS):** `/`, `/a/T1/`, and the article and edition
+PDFs return 200. `/a/T0001/` and `/a/T01` return 301 to `/a/T1/`. An unknown path returns 404 with
+the styled page. The draft PDF has `x-robots-tag: noindex`, and the home page has none. The local
+resolver briefly cached "not found" for t.n3pay.net from a lookup before deployment; it clears
+by itself.
+**Note:** `*.html` URLs return a 307 to the extensionless URL. This is the `auto-trailing-slash`
+setting and is harmless.
+
 ### Open items after session 1
 - TODOs in T1: the demo date and how it went, the 40 m net frequency and time, and a confirmed
   keying method.
@@ -113,4 +140,5 @@ A screenshot of the page looked correct.
 - TODOs in T3: quotes from the mesh operators, and N3PAY-BBS hardware and location.
 - Everyone named in an article must review it before it is published.
   Then set `status: published`.
-- Confirm `repo-url` in `_quarto.yml`. Choose a host and set up the DNS CNAME for t.n3pay.net.
+- Confirm `repo-url` in `_quarto.yml`.
+- Optional: deploy automatically from CI on each push.

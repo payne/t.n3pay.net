@@ -115,6 +115,12 @@ function Pandoc(doc)
   }, { class = "cite-box" })
   table.insert(doc.blocks, 1, box)
 
+  -- Drafts are public for reviewers but kept out of search engines until published.
+  -- (_site/_headers, written by tools/editions.py, does the same for the PDFs.)
+  if status ~= "published" and quarto and quarto.doc.is_format("html") then
+    quarto.doc.include_text("in-header", '<meta name="robots" content="noindex">')
+  end
+
   -- PDF footer on every page.
   if quarto and quarto.doc.is_format("typst") then
     local footer = string.format([[

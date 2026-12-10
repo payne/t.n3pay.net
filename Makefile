@@ -1,7 +1,7 @@
 QUARTO ?= quarto
 ED := uv run --script tools/editions.py
 
-.PHONY: all check gen render pdf redirects preview new clean
+.PHONY: all check gen render pdf redirects preview new deploy clean
 
 all: check gen render pdf redirects ## full build into _site/
 
@@ -22,6 +22,9 @@ redirects:                         ## /a/T0001/ etc. -> /a/T1/ (after render)
 
 preview: gen
 	$(QUARTO) preview
+
+deploy: all                        ## build, then upload _site/ to Cloudflare (wrangler.toml)
+	npx -y wrangler@4 deploy
 
 new:                               ## allocate next article ID
 	$(ED) new

@@ -8,6 +8,7 @@ project:
     - editions.qmd
     - about.qmd
     - downloads.qmd
+    - 404.qmd
     - "a/*/index.qmd"
     - "e/*/index.qmd"
   resources:
