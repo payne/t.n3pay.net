@@ -1,0 +1,208 @@
+---
+article-id: T0001
+title: "CW as a digital mode: Jim KX0U's Fldigi idea"
+subtitle: "Let the computer do the keying and the copying, and Morse becomes one more keyboard-to-keyboard mode"
+author:
+  - name: Matt N3PAY
+    url: https://n3pay.net
+date: 2026-12-09
+status: draft
+categories: [digital modes, CW, Fldigi, HF]
+description: >
+  Jim, KX0U, suggested on the Bellevue ARC list that Fldigi's CW modem be
+  used like any other sound-card digital mode. Here is what that looks like
+  and how to try it.
+citation:
+  type: article-magazine
+  container-title: "t.N3PAY.net"
+  url: https://t.n3pay.net/a/T0001/
+  id: T0001
+# Quarto feature on show: Observable JS (live, in-browser calculator) with
+# conditional content so the PDF gets a static table instead, plus tabsets.
+---
+
+::: {.callout-important title="Editor's note: draft"}
+The source post (Bellevue ARC groups.io, [message 8572](https://bellevuearc.groups.io/g/main/message/8572))
+is members-only, so this draft has not been checked against it yet. Items marked **TODO** need
+Jim's wording, settings, and frequencies. Please have Jim review before publishing.
+:::
+
+## The idea
+
+Most of us think of CW as a *skill*: years of practice until the letters pop into your head
+as you hear them. Jim, KX0U, pointed out on the club list that [Fldigi](http://www.w1hkj.org/)
+already has a **CW modem**, right next to PSK31, RTTY, and Olivia. Fldigi decodes Morse from the
+receiver audio and sends Morse from what you type. Used that way, CW is just another
+keyboard-to-keyboard digital mode, and you don't need to know the code to use it.
+
+**TODO (Jim):** Add a two- or three-sentence summary of the post in Jim's own words: why he
+suggested it, and what he wants to happen (a net, a schedule, an experiment?).
+
+## Why bother, when we already have FT8 and PSK?
+
+* **Everyone can hear you.** A CW signal can be copied by any operator with ears, or by any
+  decoder. It is the most widely understood digital mode there is.
+* **It's narrow.** A cleanly keyed signal at 20 WPM takes up roughly 80 Hz, close to PSK31.
+* **Any rig works.** No special firmware or mode support is needed: a tone through an SSB
+  transmitter, or real keying through a serial or USB interface.
+* **It's a bridge.** If you're learning the code, you can watch Fldigi's decoder copy along with you.
+  If you already know CW, you can work stations that are typing.
+* **Real conversations.** Unlike FT8, you can say whatever you want.
+
+## The signal chain
+
+If you already run FT8, PSK31, or Winlink on a sound-card interface, you have everything you need.
+Receive audio goes into Fldigi. The waterfall shows CW signals as thin lines, and you click one to
+decode it. To transmit, Fldigi either:
+
+1. **plays a keyed audio tone** into the radio in USB mode. A clean, single tone in USB is
+   indistinguishable on the air from a keyed carrier, *provided your audio is clean and your
+   ALC isn't pumping*; or
+2. **keys the radio's CW input directly**, through DTR/RTS on a serial port, a CAT command,
+   or a keyer interface such as WinKeyer or nanoIO.
+
+## Try it: how fast, how long, how wide?
+
+::: {.content-visible when-format="html"}
+Type a message and move the sliders. Everything is computed in your browser using standard
+PARIS timing (one *dit* = 1200 ÷ WPM milliseconds). If the effective speed is lower than the
+character speed, Farnsworth spacing is applied.
+
+```{ojs}
+//| echo: false
+viewof wpm  = Inputs.range([5, 40], {value: 20, step: 1, label: "Character speed (WPM)"})
+viewof fwpm = Inputs.range([5, 40], {value: 20, step: 1, label: "Effective speed (WPM)"})
+viewof msg  = Inputs.text({value: "CQ CQ DE KX0U KX0U K", label: "Message", width: 380})
+```
+
+```{ojs}
+//| echo: false
+MORSE = ({A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",
+  K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",
+  V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..","0":"-----","1":".----","2":"..---",
+  "3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.",
+  "/":"-..-.","?":"..--..",".":".-.-.-",",":"--..--","=":"-...-","+":".-.-."})
+
+timing = {
+  const dit = 1200 / wpm;
+  let charGap = 3 * dit, wordGap = 7 * dit;
+  if (fwpm < wpm) {                         // ARRL Farnsworth formula
+    const ta = (60 * wpm - 37.2 * fwpm) / (wpm * fwpm);   // seconds of added delay per word
+    charGap = (3 * ta / 19) * 1000;
+    wordGap = (7 * ta / 19) * 1000;
+  }
+  const words = msg.toUpperCase().trim().split(/\s+/).filter(w => w);
+  const segs = [];
+  let t = 0;
+  words.forEach((w, wi) => {
+    const chars = [...w].filter(c => MORSE[c]);
+    chars.forEach((ch, ci) => {
+      const code = MORSE[ch];
+      [...code].forEach((el, ei) => {
+        const len = el === "." ? dit : 3 * dit;
+        segs.push({start: t / 1000, end: (t + len) / 1000, ch});
+        t += len;
+        if (ei < code.length - 1) t += dit;
+      });
+      if (ci < chars.length - 1) t += charGap;
+    });
+    if (wi < words.length - 1) t += wordGap;
+  });
+  const morse = words.map(w => [...w].map(c => MORSE[c] ?? "").join(" ")).join("  /  ");
+  return {dit, segs, total: t / 1000, morse};
+}
+```
+
+```{ojs}
+//| echo: false
+md`| | |
+|---|---|
+| Morse | \`${timing.morse}\` |
+| Dit length | **${timing.dit.toFixed(0)} ms** |
+| Time to send | **${timing.total.toFixed(1)} s** |
+| Approx. bandwidth (rule of thumb ≈ 4 × WPM) | **~${4 * wpm} Hz** (PSK31 ≈ 31 Hz, FT8 ≈ 50 Hz, SSB ≈ 2,700 Hz) |`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 90, marginLeft: 10,
+  x: {label: "seconds →"}, y: {axis: null},
+  marks: [Plot.rect(timing.segs, {x1: "start", x2: "end", y1: 0, y2: 1, fill: "currentColor", title: "ch"})]
+})
+```
+:::
+
+::: {.content-visible unless-format="html"}
+The web version of this article has a live calculator. Here are the key numbers, using standard PARIS
+timing (one dit = 1200 ÷ WPM ms):
+
+| WPM | Dit (ms) | Approx. bandwidth | "CQ CQ DE KX0U K" takes |
+|----:|---------:|------------------:|---------------------:|
+| 10  | 120      | ~40 Hz            | 18.8 s |
+| 15  | 80       | ~60 Hz            | 12.6 s |
+| 20  | 60       | ~80 Hz            | 9.4 s |
+| 25  | 48       | ~100 Hz           | 7.5 s |
+| 30  | 40       | ~120 Hz           | 6.3 s |
+
+Try it online: <https://t.n3pay.net/a/T0001/>
+:::
+
+## Setting up Fldigi for CW
+
+::: {.panel-tabset}
+
+### Linux
+
+```bash
+# Debian / Ubuntu / Raspberry Pi OS
+sudo apt install fldigi flrig
+# Arch-based: fldigi is in the AUR, e.g.
+yay -S fldigi flrig
+```
+
+### macOS
+
+Download the current `.dmg` for fldigi (and flrig, if you want rig control) from
+<http://www.w1hkj.org/>, then drag the apps to **Applications**. The first time you open them,
+right-click and choose **Open** to get past Gatekeeper.
+
+### Windows
+
+Download the installers for fldigi and flrig from <http://www.w1hkj.org/> and run them. Then use
+**Device Manager** to find the COM port for your radio's USB/CAT interface.
+
+:::
+
+Then, in Fldigi:
+
+1. **Op Mode → CW.**
+2. In **Configure → Modems → CW**, set the transmit WPM. Start slow, around 15–20 WPM, so human
+   operators can copy you too.
+3. In **Configure → Rig Control**, set up PTT (CAT, RTS/DTR, or VOX). If you want real CW keying
+   instead of a tone in USB, set up the keying method here too (DTR/RTS keying, or a WinKeyer or nanoIO).
+4. Click a trace on the waterfall to decode it. The AFC and the squelch help with weak signals.
+5. Write macros for the routine parts (`CQ`, exchange, `73`) and type everything else.
+
+::: {.callout-tip title="Good CW-by-keyboard practice"}
+* Match the other station's speed. If they're slow and sending by hand, slow down.
+* Watch your audio drive. Too much gives clicks and splatter; keep the ALC at or near zero.
+* Remember that the decoder can be wrong. Hand-sent CW with uneven spacing will trip it up.
+:::
+
+## Where and when?
+
+**TODO (Jim):** frequencies, day and time, and whether this is a net, a scheduled sked, or an open
+invitation. Example placeholders (not yet agreed):
+
+| Band | Suggested frequency | When |
+|------|---------------------|------|
+| 40 m | TODO | TODO |
+| 80 m | TODO | TODO |
+| 2 m FM (local, tone CW) | TODO | TODO |
+
+## Get involved
+
+Reply on the [Bellevue ARC list](https://bellevuearc.groups.io/g/main/message/8572), or call Jim,
+KX0U, on the air. If you try it, send us a screenshot of your waterfall and decode for a follow-up
+article.

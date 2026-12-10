@@ -1,0 +1,27 @@
+---
+title: "About & citing"
+---
+
+**t.N3PAY.net** is a small, volunteer publication about what local amateur radio operators are
+interested in and what they're doing: nets, digital modes, mesh networks, firmware hacking, field
+operations, exams, and club news from around the Bellevue and Omaha area.
+
+## Citing an article
+
+Every article gets a permanent ID when it is created: `T` followed by four digits, assigned in order
+(T0001, T0002, and so on). IDs are never reused or renumbered.
+
+| You want… | Use |
+|-----------|-----|
+| A short reference, in conversation or on the air | **T0003** |
+| A link | `https://t.n3pay.net/a/T0003/` |
+| A printout | The **PDF** link on the article page. Every page footer shows the ID and link. |
+| A formal citation | The *Cite as* box at the top of each article, or the BibTeX in its appendix |
+
+Editions live at `https://t.n3pay.net/e/<N>/`.
+
+## Write for us
+
+Did you try something on the air, build something, or learn something? We'd like to hear about it.
+Send a note to N3PAY ([QRZ](https://www.qrz.com/db/N3PAY)) or open a pull request. Before publication,
+we check with everyone named in an article.

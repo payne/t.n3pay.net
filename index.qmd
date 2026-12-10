@@ -1,0 +1,37 @@
+---
+title: "t.N3PAY.net"
+subtitle: "What local hams are interested in, and what they're doing."
+toc: false
+listing:
+  - id: latest-edition
+    contents: "e/*/index.qmd"
+    sort: "edition desc"
+    max-items: 1
+    type: default
+    fields: [title, date, description]
+    sort-ui: false
+    filter-ui: false
+  - id: recent
+    contents: "a/*/index.qmd"
+    sort: "date desc"
+    max-items: 6
+    type: grid
+    fields: [title, subtitle, author, date, categories]
+    sort-ui: false
+    filter-ui: false
+---
+
+## Latest edition
+
+::: {#latest-edition}
+:::
+
+## Recent articles
+
+Every article has a short, permanent ID. Cite it as **T0001**, or find it again at
+`t.n3pay.net/a/T0001/`.
+
+::: {#recent}
+:::
+
+[All articles →](articles.qmd) · [All editions →](editions.qmd)

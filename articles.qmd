@@ -1,0 +1,20 @@
+---
+title: "All articles"
+toc: false
+listing:
+  contents: "a/*/index.qmd"
+  type: table
+  sort: "article-id desc"
+  fields: [article-id, title, author, date, categories, status]
+  field-display-names:
+    article-id: "ID"
+    status: "Status"
+  sort-ui: [article-id, title, date]
+  filter-ui: true
+  categories: true
+  feed:
+    title: "t.N3PAY.net articles"
+---
+
+Search, filter, or sort every article ever published. An article's ID never changes:
+`t.n3pay.net/a/<ID>/` always takes you to it, and its PDF is linked from the article page.

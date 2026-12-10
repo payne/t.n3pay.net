@@ -1,0 +1,105 @@
+# t.N3PAY.net: publication plan
+
+A small, volunteer ham radio publication about **what local hams are interested in, and what
+they're doing**, around Bellevue, Omaha, and the rest of Nebraska. It is built with
+[Quarto](https://quarto.org) and published at **https://t.n3pay.net**.
+
+## 1. Editorial focus
+
+**Audience:** local hams (BARC members and neighbors), newly licensed operators, and curious
+non-hams who find us through search.
+
+**What we cover.** The test for any story: *is a local ham doing this, or would one want to?*
+
+| Beat | Examples |
+|------|----------|
+| Digital modes | Fldigi CW-as-digital (T0001), FT8, Winlink, JS8, VarAC |
+| Open firmware and hacking | DM-32UV FOSS firmware (T0002), M17, OpenGD77, SDR projects |
+| Mesh and off-grid | MeshCore / Nebraska Mesh and the N3PAY-BBS (T0003), Meshtastic, AREDN |
+| On the air | Nets, POTA and SOTA activations, contests, Field Day, satellites |
+| Emergency communications | ARES and SKYWARN exercises, go-kits, served-agency drills |
+| Getting started | Exam sessions, Elmering, first-radio advice, antenna builds |
+| Club and people | Profiles, "what's on your bench", hamfest reports, calendars |
+
+**Finding out what hams are doing**
+- Read the club lists (BARC groups.io), Nebraska Mesh Discord, and club nets.
+- Run a one-question survey each quarter: *"What are you working on?"*
+- Put a standing "send us your story" link on every page.
+- Make a habit of asking "can we write that up?" whenever someone shares a project.
+
+**Cadence:** publish articles continuously as they're ready. Roughly monthly, an editor
+collects a set of articles into an **edition**.
+
+## 2. Identity: making every article citable
+
+- Every article gets a permanent **ID**: `T` followed by four digits, assigned in order
+  (`make new`). IDs are never reused or renumbered, and the folder name *is* the ID.
+- Permalink: `https://t.n3pay.net/a/<ID>/`. It is short enough to say on the air or write on a QSL card.
+- Every article shows a **cite box** with the ID, permalink, editions, and a *Cite as* line, plus
+  Quarto's BibTeX appendix and Google Scholar meta tags.
+- Every **PDF page footer** carries the ID and permalink, so a single photocopied page can still be
+  traced back to the article.
+- Editions: `https://t.n3pay.net/e/<N>/`, defined by `editions/edition-<N>.json`.
+- `make check` makes sure each folder matches its ID and permalink, and that editions list only real
+  articles. It also warns when an edition contains drafts.
+
+## 3. Site architecture
+
+```
+_quarto.yml               site config (navbar, search, RSS, theme, filter)
+a/_metadata.yml           every article renders to HTML + PDF (Typst)
+a/T0001/index.qmd         one folder per article; its assets live beside it
+a/_snippets/*.qmd         reusable fragments ({{< include >}})
+editions/edition-N.json   edition = ordered list of article IDs (source of truth)
+e/N/index.qmd             GENERATED edition page (tools/editions.py gen)
+filters/article-meta.lua  cite box + PDF footer + edition membership
+styles/                   site.scss (web), print.typ (PDF)
+tools/editions.py         check / gen / pdf / new
+```
+
+| Need | How |
+|------|-----|
+| Browse all articles | `articles.qmd`: a searchable, sortable, filterable table listing with categories and an RSS feed |
+| View an edition | `e/<N>/`: a table of contents generated from the JSON |
+| View one article | `a/<ID>/` |
+| Print an article | Each article renders to PDF through Typst (no LaTeX), linked as "PDF (print)" |
+| Print an edition | `make pdf` merges the cover and contents with each article PDF into `e/<N>/t-n3pay-edition-<N>.pdf`, with bookmarks |
+
+Edition PDFs are built from the individual article PDFs, so each article looks the same in print
+whether you printed it alone or as part of an edition, and its page footer citations still work.
+
+## 4. Quarto features each article demonstrates
+
+| Article | Feature |
+|---------|---------|
+| T0001 Fldigi CW | **Observable JS**: a live Morse timing, length, and bandwidth calculator with a keying plot. **Conditional content** gives the PDF a static table instead. **Tabsets** for Linux, macOS, and Windows setup |
+| T0002 DM-32UV | **Citations and bibliography** (`references.bib`), a **cross-referenced table** (`@tbl-modes`), **footnotes**, **callouts** |
+| T0003 MeshCore | **Mermaid diagram** (figure cross-reference), **code annotations**, a shared **include** snippet, **margin notes** on the web that become a callout in print |
+
+## 5. Workflow
+
+1. `make new`: creates `a/T000N/index.qmd` with `status: draft`.
+2. Write the article. `make preview` shows live HTML.
+3. **Consent check:** everyone named in the article (with their call sign) reviews it before
+   publication. Resolve every `TODO`.
+4. Change it to `status: published`.
+5. Add the ID to `editions/edition-N.json` when the edition is ready.
+6. `make all`, then deploy `_site/`.
+
+Contributions arrive by email, groups.io, or a pull request in the git repository.
+
+## 6. Hosting
+
+- Any static host works: GitHub Pages, Netlify, Cloudflare Pages, or a VPS with nginx.
+- DNS: a `CNAME` record for `t.n3pay.net` pointing at the host.
+- CI: on each push, install Quarto, install `chrome-headless-shell` (needed for Mermaid in PDFs),
+  and run `make all`. Then publish `_site/`.
+
+## 7. Roadmap
+
+- **Now (edition 1):** resolve the TODOs in T0001 to T0003. Get Jim KX0U's text from groups.io
+  message 8572, Devin N6YXL's results, and quotes from the mesh operators.
+- **Next:** a QR code on each PDF linking to the permalink, an events calendar page, comments
+  (giscus), author pages listed by call sign, and a "What are you working on?" form.
+- **Later:** an EPUB for each edition, an audio "read on the net" version, and announcing new
+  articles through N3PAY-BBS on the mesh.

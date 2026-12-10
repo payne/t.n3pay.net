@@ -1,0 +1,28 @@
+/*-- scss:defaults --*/
+$primary: #1d4e89;
+
+/*-- scss:rules --*/
+.article-id-badge {
+  font-family: var(--bs-font-monospace);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.cite-box {
+  border-left: 4px solid $primary;
+  padding: 0.5rem 0.9rem;
+  margin: 0 0 1.5rem 0;
+  font-size: 0.9rem;
+  background: rgba(29, 78, 137, 0.06);
+}
+
+.status-draft {
+  color: #b03a2e;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.edition-toc td:first-child {
+  font-family: var(--bs-font-monospace);
+  white-space: nowrap;
+}

@@ -1,0 +1,157 @@
+---
+article-id: T0003
+title: "Texting without towers: MeshCore, Nebraska Mesh, and the N3PAY-BBS"
+subtitle: "James W8ING, Jim KX0U, John KF0ZGK, and Matt N3PAY are on a statewide LoRa mesh, and now it has a bulletin board"
+author:
+  - name: Matt N3PAY
+    url: https://n3pay.net
+date: 2026-12-09
+status: draft
+categories: [MeshCore, LoRa, mesh, Nebraska Mesh, BBS]
+description: >
+  MeshCore is a lightweight LoRa mesh for text messages. Nebraska Mesh is the
+  volunteer network that carries it across the state, and N3PAY-BBS is a
+  store-and-forward bulletin board you can reach on it.
+citation:
+  type: article-magazine
+  container-title: "t.N3PAY.net"
+  url: https://t.n3pay.net/a/T0003/
+  id: T0003
+# Quarto features on show: Mermaid diagram, code annotations, a shared
+# {{< include >}} snippet, cross-references, and margin content.
+---
+
+::: {.callout-important title="Editor's note: draft"}
+**TODO:** short quotes from James W8ING, Jim KX0U, and John KF0ZGK about their nodes: hardware,
+location (general area only), antenna, and the farthest path they've seen. Matt: add the hardware,
+host computer, and rough location of N3PAY-BBS.
+:::
+
+## What is MeshCore?
+
+[MeshCore](https://github.com/meshcore-dev/MeshCore) is an open-source (MIT-licensed) mesh routing
+protocol for small LoRa radios: Heltec, RAK, and similar boards that cost a few dozen dollars. You
+send short text messages from a phone app. They hop from radio to radio across the mesh, with no cell
+towers, internet, or license needed.^[Hams don't need their license to use the 915 MHz ISM band.
+Many of us still put our call sign in the node name so others know who we are.]
+
+Every MeshCore radio runs firmware for one **role**:
+
+* **Companion.** Your personal node. It pairs with the phone app (Bluetooth, USB, or Wi-Fi) and
+  *does not repeat* other people's traffic.
+* **Repeater.** Mounted high, it relays traffic to extend coverage.
+* **Room server.** A simple shared message board that stores posts.
+
+Separating the roles this way, where only repeaters relay traffic, is the main design difference
+from Meshtastic, in which every node can rebroadcast. MeshCore's README describes its goal as
+"lightweight multi-hop packet routing".
+
+## Nebraska Mesh
+
+[Nebraska Mesh](https://nebraskamesh.net) is a "volunteer-run MeshCore LoRa network" across the state.
+Its slogan is *"Keep Nebraska connected, one node at a time."* For your node to hear anyone, it has to
+use the network's four radio settings (@tbl-nemesh-radio):
+
+{{< include ../_snippets/nebraska-mesh-radio.qmd >}}
+
+::: {.content-visible when-format="html"}
+::: {.column-margin}
+**Mesh etiquette** (from [nebraskamesh.net](https://nebraskamesh.net/mesh-etiquette.html)):
+airtime is shared, open channels are public, expect some lost messages, and *don't stake a life
+on it*. The mesh is not a replacement for 911.
+:::
+:::
+
+::: {.content-visible unless-format="html"}
+::: {.callout-note appearance="simple" icon=false title="Mesh etiquette"}
+From [nebraskamesh.net](https://nebraskamesh.net/mesh-etiquette.html):
+airtime is shared, open channels are public, expect some lost messages, and *don't stake a life
+on it*. The mesh is not a replacement for 911.
+:::
+:::
+
+The network also runs some good tools: a [coverage map](https://oma.meshmapper.net), a live packet
+[Analyzer](https://analyzer.nebraskamesh.net/#/live), a [Self Test](https://selftest.nebraskamesh.net/app)
+that tells you which observers can hear your node, and a [status page](https://status.nebraskamesh.net).
+Members chat on Discord, and the site lists events such as radios in the park and hamfests.
+
+## Who's on it locally
+
+**James, W8ING**, **Jim, KX0U**, **John, KF0ZGK**, and **Matt, N3PAY**, have been enjoying
+the mesh. They swap messages, test coverage, and see how far a few hundred milliwatts will
+go across Nebraska.
+
+**TODO:** one or two sentences from each.
+
+## The N3PAY-BBS: a bulletin board on the mesh
+
+Room servers can store posts, but Matt wanted more, so node **N3PAY-BBS** runs
+[MeshCore-BBS](https://github.com/carsten-walther/MeshCore-BBS) by Carsten Walther. It is an
+MIT-licensed, store-and-forward bulletin board written in Python. It works differently from a room
+server, as @fig-bbs-path shows: the BBS is an ordinary **Companion** radio connected to a computer
+running the BBS software. You talk to it entirely through **direct messages** that start with `!`.
+
+```{mermaid}
+%%| label: fig-bbs-path
+%%| fig-width: 6.5
+%%| fig-cap: "How a message reaches N3PAY-BBS. Only repeaters relay traffic; the BBS is a companion radio connected to a computer that keeps posts and mail in SQLite."
+flowchart LR
+  P["Your phone"] -- Bluetooth --> C["Your<br/>companion"]
+  C -- LoRa --> R["Repeater(s)"]
+  R -- LoRa --> B["N3PAY-BBS<br/>radio"]
+  B -- USB --> H[("MeshCore-BBS<br/>+ SQLite")]
+```
+
+### Try it
+
+Open a direct message to **N3PAY-BBS** in the MeshCore app and send:
+
+```bash
+!help              # <1>
+!rooms             # <2>
+!join lobby        # <3>
+!read 5            # <4>
+!post Hello from the mesh! 73
+!msg KX0U see you at the meeting   # <5>
+!inbox
+!solar             # <6>
+!ping              # <7>
+```
+1. Lists the commands. `!help <command>` gives details on one.
+2. Lists the boards ("rooms") the sysop has set up.
+3. Join a room, then read and post at your own pace.
+4. Read the last *n* posts in the room you've joined.
+5. Private mail. The recipient gets inbox reminders and can answer with `!reply`.
+6. Solar flux, sunspot number, A and K indices, and HF band conditions. A nice touch for hams.
+7. Signal report: SNR and RSSI, hop count, and a 24-hour average. Handy for testing your antenna.
+
+There's more: `!search`, `!who`, `!seen`, `!stats`, `!weather`, and `!undo`. Each user is
+rate-limited to about 10 commands a minute, and extra commands are dropped silently. Posts
+expire after about two weeks.
+
+### Running your own
+
+MeshCore-BBS requires **Python 3.14 or newer** and a MeshCore radio running **Companion**
+firmware (not room server firmware). The radio can connect over USB serial, TCP, or BLE.
+
+```bash
+git clone https://github.com/carsten-walther/MeshCore-BBS.git
+cd MeshCore-BBS
+python -m venv .venv && source .venv/bin/activate   # <1>
+pip install -r requirements.txt
+cp config/config.example.yaml config/config.yaml    # <2>
+python app/main.py                                   # <3>
+```
+1. Use Python 3.14 or newer.
+2. Set the radio parameters to the Nebraska Mesh values in @tbl-nemesh-radio. The project's
+   example config uses European settings, so don't keep them.
+3. For a node that stays up, use the systemd unit or the Docker image
+   (`ghcr.io/carsten-walther/meshcore-bbs`) documented in the README.
+
+## Get on the mesh
+
+1. Buy a supported LoRa board and a **915 MHz** antenna.
+2. Flash **Companion** firmware from the [MeshCore web flasher](https://meshcore.io/flasher).
+3. Enter the four Nebraska Mesh settings in the app, then save.
+4. Say hello on the public channel, then DM **N3PAY-BBS** with `!help`.
+5. Do you have a high spot? Nebraska Mesh has a [repeater guide](https://nebraskamesh.net/help/repeater.html).

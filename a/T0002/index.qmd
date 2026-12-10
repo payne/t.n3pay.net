@@ -1,0 +1,103 @@
+---
+article-id: T0002
+title: "Open firmware turns an $86 Baofeng DM-32UV into a multi-mode digital HT"
+subtitle: "Devin N6YXL and Matt N3PAY try the FOSS DM32-nxdn-p25 firmware: M17, D-STAR, YSF, NXDN, P25, and DMR in one handheld"
+author:
+  - name: Matt N3PAY
+    url: https://n3pay.net
+date: 2026-12-09
+status: draft
+categories: [FOSS, firmware, DMR, M17, Baofeng, DM-32UV]
+description: >
+  Community GPL firmware for the Baofeng DM-32UV adds M17, D-STAR, YSF, NXDN
+  and P25 alongside DMR. What works, what's experimental, and how to flash it
+  from a web browser.
+bibliography: references.bib
+link-citations: true
+citation:
+  type: article-magazine
+  container-title: "t.N3PAY.net"
+  url: https://t.n3pay.net/a/T0002/
+  id: T0002
+# Quarto features on show: citations and bibliography (references.bib),
+# cross-referenced tables (@tbl-modes), footnotes, and callouts.
+---
+
+::: {.callout-important title="Editor's note: draft"}
+Most of the facts below come from the project's own pages and from N3PAY's blog post
+[@n3pay_blog]. **TODO:** add Devin N6YXL's and Matt N3PAY's own on-air results: which modes
+you've used, through which repeaters or hotspots, and any problems.
+:::
+
+## A cheap radio with a surprising second life
+
+The Baofeng DM-32UV is a dual-band DMR handheld that sells for about $86.^[Watch out for the
+look-alike **UV-32**. It is analog FM only and won't run this firmware [@n3pay_blog].] Out of the
+box it does DMR and FM. With the community **DM32-nxdn-p25** firmware [@dm32fw], released under
+the GPL 3.0, the same hardware can also handle M17, D-STAR, YSF (Fusion), NXDN, and P25, and it
+can receive airband AM [@dm32flasher].
+
+Two local hams have been trying it out. **Devin, N6YXL**, and **Matt, N3PAY**, have both been
+using DM-32UVs. Matt wrote up the firmware on his blog [@n3pay_blog].
+
+**TODO (Devin):** a short quote about why you picked this radio and what you've done with it.
+
+## What's in the firmware, and how solid is it?
+
+The project is clear that the firmware is *experimental*. @tbl-modes summarizes the status
+the README reported when this article was written [@dm32readme]. Check the README for the latest.
+
+| Mode | What it is | Status per project README |
+|------|------------|---------------------------|
+| DMR (Tier II) | Digital voice, contacts and talkgroups | TX/RX working; Tier III trunking untested on real systems |
+| P25 Phase 1 | Conventional voice and trunking | TX/RX working; trunking untested on real systems |
+| NXDN 48/96 | Conventional digital voice | Available; a few known issues being measured |
+| YSF (C4FM) | V/D-1, DN, and VW voice | Tested in software; Pi-Star and on-air confirmation pending [@issue64] |
+| M17 | Open Codec2 digital voice | Experimental [@n6jet] |
+| D-STAR | DV simplex only | Experimental; RF tests pending [@dstar_dm32] |
+| FM / AM | Analog voice / airband receive | As stock |
+
+: Modes supported by DM32-nxdn-p25, with the test status from the project's README as of December 2026. {#tbl-modes}
+
+M17 is the mode that matters most to FOSS fans. It is an open digital-voice protocol that uses the
+open Codec2 vocoder, so there are no proprietary codecs involved. N6JET's lab notes cover when M17
+support arrived and how each release is checked against recorded M17 calls through hotspot software
+[@n6jet].
+
+## Flashing it from a web browser
+
+You don't need to install any software. The project's **Web CPS and firmware flasher** runs in Chrome
+or Edge on a desktop computer, using the Web Serial API, together with the radio's normal programming
+cable [@dm32flasher]. Matt flashed his from a Mac mini [@n3pay_blog].
+
+::: {.callout-warning title="Keep the recovery backup"}
+The firmware is marked **experimental**. When the flasher offers a recovery backup of your radio,
+keep it somewhere safe before you flash anything [@n3pay_blog].
+:::
+
+One clever detail is how the project handles the AMBE vocoder that DMR, YSF, NXDN, P25, and D-STAR
+need. That codec is proprietary, so the project doesn't distribute it. Instead, the flasher reads
+it from your own radio's memory, or from an original Baofeng firmware file, and merges it into the
+image in your browser [@n3pay_blog].^[This is a common way for FOSS radio projects to handle
+patent-encumbered codecs: the code is free, and you supply the licensed blob from hardware you
+already own.]
+
+The same site also includes a **codeplug editor** for channels, zones, contacts, and the DMR ID
+database [@dm32flasher].
+
+::: {.callout-caution title="Encryption is not for the ham bands"}
+The firmware supports AES-256 for DMR. In the US, FCC rules prohibit amateur transmissions
+"in codes or ciphers intended to obscure the meaning" of a message [@part97]. Only use
+encryption on services where it is allowed. Don't use it on amateur frequencies.
+:::
+
+## Local angle: where can you use these modes?
+
+**TODO:** Add a short table of local repeaters, reflectors, and hotspots for each mode: local
+DMR repeaters and talkgroups, M17 reflectors people actually use, and YSF rooms. Should we have a
+monthly "M17 night"?
+
+## References
+
+::: {#refs}
+:::

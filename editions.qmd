@@ -1,0 +1,17 @@
+---
+title: "Editions"
+toc: false
+listing:
+  contents: "e/*/index.qmd"
+  type: table
+  sort: "edition desc"
+  fields: [edition, title, date, article-count, description]
+  field-display-names:
+    edition: "#"
+    article-count: "Articles"
+  sort-ui: false
+  filter-ui: false
+---
+
+An edition is a curated set of articles, defined by `editions/edition-<N>.json`. Each edition has
+a web page at `t.n3pay.net/e/<N>/` and a single printable PDF.

@@ -1,0 +1,23 @@
+# Applies to every article under a/<ID>/index.qmd.
+# Each article renders to HTML and to a print-ready PDF (via Typst, no LaTeX needed).
+format:
+  html:
+    toc: true
+    code-annotations: below
+    format-links:
+      - text: PDF (print)
+        href: index.pdf
+        icon: file-pdf
+    appendix-cite-as: display
+  typst:
+    papersize: us-letter
+    margin:
+      x: 0.85in
+      y: 0.8in
+    fontsize: 10.5pt
+    toc: false
+    code-annotations: below
+    include-in-header: ../styles/print.typ
+
+google-scholar: true
+lang: en-US

@@ -1,0 +1,8 @@
+| Setting | Nebraska Mesh value |
+|---------|---------------------|
+| Frequency | **910.525 MHz** (US 915 MHz ISM band) |
+| Bandwidth | **62.5 kHz** ("narrow", adopted October 2025) |
+| Spreading factor | **SF7** (changed from SF9 on 31 May 2026) |
+| Coding rate | **CR8** |
+
+: Nebraska Mesh radio settings, from [nebraskamesh.net](https://nebraskamesh.net/wiki/radio-settings.html). A node on old settings can't hear the network. {#tbl-nemesh-radio}

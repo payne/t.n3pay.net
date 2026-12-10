@@ -1,0 +1,8 @@
+{
+  "edition": 1,
+  "title": "Edition 1 — December 2026",
+  "date": "2026-12-15",
+  "editor": "Matt N3PAY",
+  "intro": "Our first edition: Jim KX0U's idea of using Fldigi CW as a digital mode, FOSS firmware for the Baofeng DM-32UV, and the MeshCore mesh (and BBS) across Nebraska.",
+  "articles": ["T0001", "T0002", "T0003"]
+}

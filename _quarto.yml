@@ -1,0 +1,52 @@
+project:
+  type: website
+  output-dir: _site
+  # Only these are pages. README.md / PLAN.md stay repo docs.
+  render:
+    - index.qmd
+    - articles.qmd
+    - editions.qmd
+    - about.qmd
+    - "a/*/index.qmd"
+    - "e/*/index.qmd"
+  resources:
+    - "editions/*.json"
+
+website:
+  title: "t.N3PAY.net"
+  description: "What local hams are interested in, and what they're doing."
+  site-url: https://t.n3pay.net
+  repo-url: https://github.com/n3pay/t.n3pay.net   # TODO: confirm repo location
+  open-graph: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: articles.qmd
+        text: Articles
+      - href: editions.qmd
+        text: Editions
+      - href: about.qmd
+        text: About & citing
+    right:
+      - icon: rss
+        href: articles.xml
+  page-footer:
+    left: "t.N3PAY.net — local ham radio notes. Cite articles by ID, e.g. **T0001** → t.n3pay.net/a/T0001/"
+    right: "Built with [Quarto](https://quarto.org)"
+
+filters:
+  - filters/article-meta.lua
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/site.scss]
+      dark: [darkly, styles/site.scss]
+    toc: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    code-copy: true
