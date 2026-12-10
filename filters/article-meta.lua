@@ -11,7 +11,9 @@ Edition membership is read from editions/edition-*.json, so the JSON files
 stay the single source of truth.
 ]]
 
-local SITE = "https://t.n3pay.net"
+-- The site's name and address come from the pub: block of the Quarto profile
+-- (_quarto-n3pay.yml, _quarto-ojug.yml), so one source builds both sites.
+local PUB = { name = "t.N3PAY.net", host = "t.n3pay.net", url = "https://t.n3pay.net" }
 
 local function str(x)
   if x == nil then return nil end
@@ -59,7 +61,7 @@ end
 
 local function authors_text(meta)
   local a = meta.author
-  if a == nil then return "t.N3PAY.net" end
+  if a == nil then return PUB.name end
   if pandoc.utils.type(a) == "List" then
     local names = {}
     for _, v in ipairs(a) do
@@ -81,10 +83,15 @@ end
 
 function Pandoc(doc)
   local meta = doc.meta
+  if meta.pub then
+    for _, k in ipairs({ "name", "host", "url" }) do
+      if meta.pub[k] then PUB[k] = str(meta.pub[k]) end
+    end
+  end
   local id = str(meta["article-id"])
   if not id or id == "" then return nil end
 
-  local url = SITE .. "/a/" .. id .. "/"
+  local url = PUB.url .. "/a/" .. id .. "/"
   local eds = editions_containing(id)
   local ed_text = "not yet in an edition"
   if #eds > 0 then
@@ -95,8 +102,8 @@ function Pandoc(doc)
   local status = str(meta["status"]) or "published"
   local year = (str(meta.date) or ""):match("%d%d%d%d") or ""
   local title = str(meta.title) or id
-  local cite = string.format('%s (%s). "%s." t.N3PAY.net, article %s. %s',
-    authors_text(meta), year, title, id, url)
+  local cite = string.format('%s (%s). "%s." %s, article %s. %s',
+    authors_text(meta), year, title, PUB.name, id, url)
 
   -- The cite box (both formats).
   local lines = {
@@ -126,11 +133,11 @@ function Pandoc(doc)
     local footer = string.format([[
 #set page(footer: context [
   #set text(size: 7.5pt, fill: luma(90))
-  t.N3PAY.net · *%s* · #link("%s")[t.n3pay.net/a/%s/]
+  %s · *%s* · #link("%s")[%s/a/%s/]
   #h(1fr)
   %s · page #counter(page).display("1 of 1", both: true)
 ])
-]], id, url, id, typst_escape(status ~= "published" and status:upper() or ed_text))
+]], typst_escape(PUB.name), id, url, PUB.host, id, typst_escape(status ~= "published" and status:upper() or ed_text))
     quarto.doc.include_text("in-header", footer)
   end
 

@@ -1,0 +1,22 @@
+# Site profile: https://t.ojug.org  (select with QUARTO_PROFILE=ojug or `make SITE=ojug`)
+# tools/editions.py and filters/article-meta.lua read the pub: block below.
+project:
+  output-dir: _site-ojug
+
+pub:
+  name: "t.OJUG.org"          # shown in titles, cite boxes, PDF footers
+  host: t.ojug.org
+  url: https://t.ojug.org
+  slug: t-ojug             # edition PDF file names: t-ojug-edition-<N>.pdf
+
+website:
+  title: "t.OJUG.org"
+  site-url: https://t.ojug.org
+  page-footer:
+    left: "t.OJUG.org — local ham radio notes. Cite articles by ID, e.g. **T1** → t.ojug.org/a/T1/"
+
+# Default page title. Only index.qmd leaves its title out, so this is the home page title.
+title: "t.OJUG.org"
+
+citation:
+  container-title: "t.OJUG.org"

@@ -16,8 +16,6 @@ description: >
   Fldigi and announced a new Fldigi CW net on 40 meters.
 citation:
   type: webpage
-  container-title: "t.N3PAY.net"
-  url: https://t.n3pay.net/a/T1/
   id: T1
 # Quarto feature on show: Observable JS (live, in-browser calculator) with
 # conditional content so the PDF gets a static table instead, plus tabsets.
@@ -190,7 +188,7 @@ timing (one dit = 1200 ÷ WPM ms):
 | 25  | 48       | ~100 Hz           | 7.5 s |
 | 30  | 40       | ~120 Hz           | 6.3 s |
 
-Try it online: <https://t.n3pay.net/a/T1/>
+Try it online: [{{< meta pub.host >}}/a/T1/]({{< meta pub.url >}}/a/T1/)
 :::
 
 ## Setting up Fldigi for CW

@@ -2,7 +2,8 @@
 
 A small, volunteer ham radio publication about **what local hams are interested in, and what
 they're doing**, around Bellevue, Omaha, and the rest of Nebraska. It is built with
-[Quarto](https://quarto.org) and published at **https://t.n3pay.net**.
+[Quarto](https://quarto.org) and published at **https://t.n3pay.net**. The same articles are also
+published, under their own name, at **https://t.ojug.org** (see §6).
 
 ## 1. Editorial focus
 
@@ -87,7 +88,7 @@ whether you printed it alone or as part of an edition, and its page footer citat
    publication. Resolve every `TODO`.
 4. Change it to `status: published`.
 5. Add the ID to `editions/edition-N.json` when the edition is ready.
-6. `make all`, then deploy `_site/`.
+6. `make deploy-all` to build and deploy both sites.
 
 Contributions arrive by email, groups.io, or a pull request in the git repository.
 
@@ -97,6 +98,11 @@ Contributions arrive by email, groups.io, or a pull request in the git repositor
   https://t.n3pay.net. Deploy with `make deploy`. Static asset requests are free and unlimited.
 - DNS: n3pay.net is on Cloudflare. `t.n3pay.net` is a Worker custom domain, so its DNS record and
   TLS certificate are managed automatically.
+- **t.ojug.org** is a second, separately branded build of the same source: Worker `t-ojug-org`
+  (`[env.ojug]` in `wrangler.toml`) serves `_site-ojug/`. Deploy with `make deploy SITE=ojug`.
+  It needs the ojug.org zone on the same Cloudflare account. The site name and address come
+  from `_quarto-ojug.yml`, so the cite box, BibTeX, PDF footers, sitemap, and feed all say
+  t.ojug.org. An article therefore has two permalinks, one on each site, with the same ID.
 - Drafts are public so reviewers can read them, but they have `noindex` set until published.
 - Possible next step: run `make deploy` on each push to main from CI, using a Cloudflare API token
   with Workers edit permission.

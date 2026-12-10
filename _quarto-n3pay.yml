@@ -1,0 +1,22 @@
+# Site profile: https://t.n3pay.net  (select with QUARTO_PROFILE=n3pay or `make SITE=n3pay`)
+# tools/editions.py and filters/article-meta.lua read the pub: block below.
+project:
+  output-dir: _site
+
+pub:
+  name: "t.N3PAY.net"          # shown in titles, cite boxes, PDF footers
+  host: t.n3pay.net
+  url: https://t.n3pay.net
+  slug: t-n3pay             # edition PDF file names: t-n3pay-edition-<N>.pdf
+
+website:
+  title: "t.N3PAY.net"
+  site-url: https://t.n3pay.net
+  page-footer:
+    left: "t.N3PAY.net — local ham radio notes. Cite articles by ID, e.g. **T1** → t.n3pay.net/a/T1/"
+
+# Default page title. Only index.qmd leaves its title out, so this is the home page title.
+title: "t.N3PAY.net"
+
+citation:
+  container-title: "t.N3PAY.net"

@@ -3,20 +3,24 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml>=6", "pypdf>=5"]
 # ///
-"""Edition tooling for t.N3PAY.net.
+"""Edition tooling for t.N3PAY.net and t.OJUG.org.
 
   check  validate article IDs and editions/edition-*.json
   gen    write e/<N>/index.qmd for every edition (run before `quarto render`)
-  pdf    merge the rendered cover and article PDFs into _site/e/<N>/t-n3pay-edition-<N>.pdf
+  pdf    merge the rendered cover and article PDFs into <output-dir>/e/<N>/<slug>-edition-<N>.pdf
   redirects  write _site/a/T01/, T001/, T0001/ … pages that redirect to the real /a/T1/
   new    allocate the next article ID and create a/<ID>/index.qmd
 
 editions/edition-<N>.json is the single source of truth for what is in an edition.
+
+The site (name, address, output folder) comes from the Quarto profile named by
+$QUARTO_PROFILE, read from _quarto-<profile>.yml. The default is profile.default in _quarto.yml.
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -27,8 +31,26 @@ ROOT = Path(__file__).resolve().parent.parent
 ARTICLES = ROOT / "a"
 EDITIONS = ROOT / "editions"
 EDITION_PAGES = ROOT / "e"
-SITE = ROOT / "_site"
-BASE_URL = "https://t.n3pay.net"
+
+
+def load_profile() -> tuple[str, dict, Path]:
+    base = yaml.safe_load((ROOT / "_quarto.yml").read_text(encoding="utf-8"))
+    name = os.environ.get("QUARTO_PROFILE") or base.get("profile", {}).get("default")
+    if not name or "," in name:
+        sys.exit(f"QUARTO_PROFILE must name one site profile (got {name!r})")
+    f = ROOT / f"_quarto-{name}.yml"
+    if not f.exists():
+        sys.exit(f"no {f.name}: unknown site profile {name!r}")
+    prof = yaml.safe_load(f.read_text(encoding="utf-8"))
+    out = (prof.get("project") or {}).get("output-dir") or base["project"].get("output-dir", "_site")
+    return name, prof["pub"], ROOT / out
+
+
+PROFILE, PUB, SITE = load_profile()
+BASE_URL = PUB["url"]          # https://t.n3pay.net
+NAME = PUB["name"]             # t.N3PAY.net
+HOST = PUB["host"]             # t.n3pay.net
+SLUG = PUB["slug"]             # t-n3pay  (edition PDF names)
 ID_RE = re.compile(r"^T[1-9]\d*$")   # T1, T2, … T123456: no leading zeros
 
 
@@ -84,9 +106,10 @@ def check() -> int:
             errors.append(f"{qmd}: article-id {aid} does not match folder {qmd.parent.name}")
         elif meta.get("article-number") != int(aid[1:]):
             errors.append(f"{qmd}: article-number should be {int(aid[1:])} (used for numeric sorting)")
-        url = (meta.get("citation") or {}).get("url")
-        if url != f"{BASE_URL}/a/{aid}/":
-            errors.append(f"{qmd}: citation.url should be {BASE_URL}/a/{aid}/")
+        cit = meta.get("citation") or {}
+        for key in ("url", "container-title"):
+            if key in cit:
+                errors.append(f"{qmd}: remove citation.{key}; it comes from the site profile (_quarto-<site>.yml)")
     for ed in load_editions():
         if ed.get("edition") not in (None, ed["_n"]):
             errors.append(f"{ed['_file']}: 'edition' field {ed.get('edition')} != file number {ed['_n']}")
@@ -132,7 +155,7 @@ def gen() -> int:
                     "include-in-header": [
                         {"text": (
                             "#set page(footer: context [#set text(size: 7.5pt, fill: luma(90))\n"
-                            f"t.N3PAY.net · Edition {n} · #link(\"{BASE_URL}/e/{n}/\")[t.n3pay.net/e/{n}/]"
+                            f"{NAME} · Edition {n} · #link(\"{BASE_URL}/e/{n}/\")[{HOST}/e/{n}/]"
                             " #h(1fr) Each article keeps its own ID and page numbers])\n"
                         )},
                     ],
@@ -151,7 +174,7 @@ def gen() -> int:
         body = f"""<!-- GENERATED from editions/{ed['_file']} by tools/editions.py — do not edit; edit the JSON. -->
 
 ::: {{.content-visible when-format="html"}}
-[Download the whole edition (PDF)](t-n3pay-edition-{n}.pdf){{.btn .btn-primary}}
+[Download the whole edition (PDF)]({SLUG}-edition-{n}.pdf){{.btn .btn-primary}}
 [Edition JSON](../../editions/{ed['_file']}){{.btn .btn-outline-secondary}}
 
 ::: {{.edition-toc}}
@@ -167,7 +190,7 @@ def gen() -> int:
 
 {chr(10).join(pdf_rows)}
 
-Every article has a permanent ID. To find one again, go to `t.n3pay.net/a/<ID>/`.
+Every article has a permanent ID. To find one again, go to `{HOST}/a/<ID>/`.
 :::
 """
         (out_dir / "index.qmd").write_text(
@@ -190,7 +213,7 @@ def gen_downloads(arts: dict[str, dict]) -> None:
         ids = ", ".join(f"[{a}](a/{a}/index.qmd)" for a in ed["articles"])
         ed_rows.append(
             f"| **{n}** | [{cell(ed.get('title', f'Edition {n}'))}](e/{n}/index.qmd) | {ed.get('date', '')} "
-            f"| {ids} | [PDF](e/{n}/t-n3pay-edition-{n}.pdf){{.pdf-link}} |"
+            f"| {ids} | [PDF](e/{n}/{SLUG}-edition-{n}.pdf){{.pdf-link}} |"
         )
     art_rows = []
     for aid, m in sorted(arts.items(), key=lambda kv: -int(kv[0][1:])):
@@ -256,11 +279,11 @@ def pdf() -> int:
             w.append(PdfReader(p))
             w.add_outline_item(title=label, page_number=start)
         w.add_metadata({
-            "/Title": f"t.N3PAY.net {ed.get('title', f'Edition {n}')}",
-            "/Author": ed.get("editor", "t.N3PAY.net"),
+            "/Title": f"{NAME} {ed.get('title', f'Edition {n}')}",
+            "/Author": ed.get("editor", NAME),
             "/Subject": f"{BASE_URL}/e/{n}/ · articles {', '.join(ed['articles'])}",
         })
-        out = SITE / "e" / str(n) / f"t-n3pay-edition-{n}.pdf"
+        out = SITE / "e" / str(n) / f"{SLUG}-edition-{n}.pdf"
         with out.open("wb") as fh:
             w.write(fh)
         print(f"wrote {out.relative_to(ROOT)} ({len(w.pages)} pages)")
@@ -269,7 +292,7 @@ def pdf() -> int:
 
 REDIRECT = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>{aid} · t.N3PAY.net</title>
+<title>{aid} · {name}</title>
 <link rel="canonical" href="{url}">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=../{aid}/">
@@ -289,7 +312,7 @@ def redirects() -> int:
             if (ARTICLES / alias.name).exists():
                 continue  # never shadow a real article
             alias.mkdir(parents=True, exist_ok=True)
-            (alias / "index.html").write_text(REDIRECT.format(aid=aid, url=url), encoding="utf-8")
+            (alias / "index.html").write_text(REDIRECT.format(aid=aid, url=url, name=NAME), encoding="utf-8")
             count += 1
     print(f"wrote {count} redirect pages for zero-padded IDs")
     cloudflare_files()
@@ -297,7 +320,7 @@ def redirects() -> int:
 
 
 def cloudflare_files() -> None:
-    """Cloudflare Pages control files in _site/.
+    """Cloudflare control files in the output folder.
     _redirects: real 301s for zero-padded IDs (the HTML pages above are the fallback for other hosts).
     _headers:   X-Robots-Tag: noindex on every draft article (HTML and PDF), and on any edition
                 that contains a draft, until it is set to status: published."""
@@ -316,7 +339,7 @@ def cloudflare_files() -> None:
             headers += [f"/e/{ed['_n']}/*", "  X-Robots-Tag: noindex", ""]
     (SITE / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
     (SITE / "_headers").write_text("\n".join(headers) + "\n", encoding="utf-8")
-    print(f"wrote _site/_redirects ({len(redirects)} rules) and _site/_headers "
+    print(f"wrote {SITE.name}/_redirects ({len(redirects)} rules) and {SITE.name}/_headers "
           f"({headers.count('  X-Robots-Tag: noindex')} noindex paths)")
 
 
@@ -334,10 +357,9 @@ status: draft
 categories: []
 description: >
   One or two sentences for listings and link previews.
+# citation url and container-title come from the site profile (_quarto-<site>.yml).
 citation:
   type: webpage
-  container-title: "t.N3PAY.net"
-  url: {base}/a/{aid}/
   id: {aid}
 ---
 
@@ -353,10 +375,10 @@ def new() -> int:
     d = ARTICLES / aid
     d.mkdir()
     (d / "index.qmd").write_text(
-        TEMPLATE.format(aid=aid, num=num, date=dt.date.today().isoformat(), base=BASE_URL),
+        TEMPLATE.format(aid=aid, num=num, date=dt.date.today().isoformat()),
         encoding="utf-8",
     )
-    print(f"created a/{aid}/index.qmd → {BASE_URL}/a/{aid}/")
+    print(f"created a/{aid}/index.qmd → /a/{aid}/ on every site")
     return 0
 
 

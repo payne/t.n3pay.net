@@ -18,8 +18,6 @@ bibliography: references.bib
 link-citations: true
 citation:
   type: webpage
-  container-title: "t.N3PAY.net"
-  url: https://t.n3pay.net/a/T2/
   id: T2
 # Quarto features on show: citations and bibliography (references.bib),
 # cross-referenced tables (@tbl-modes), footnotes, and callouts.

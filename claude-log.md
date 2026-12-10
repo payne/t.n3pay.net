@@ -162,3 +162,70 @@ the edition page, the article PDF (byline and "Cite as"), and the edition PDF. T
   Then set `status: published`.
 - Confirm `repo-url` in `_quarto.yml`.
 - Optional: deploy automatically from CI on each push.
+
+## Session 2: 2026-12-09
+
+### 1. How to install wfview
+
+**Request:** "How can I install the ham radio application wfview on this computer?"
+**Done:** Answered only. Nothing was installed and no project files changed apart from this log.
+Omarchy is Arch-based, and `yay` is present. wfview is not in the official repos. The AUR has
+`wfview-bin` (3.0, prebuilt), `wfview` (2.25, builds from source), and `wfview-git`.
+Recommended `yay -S wfview-bin`. The user is already in the `uucp` group, so USB serial (CI-V)
+access to the radio should work without changes.
+**Checked:** `pacman -Ss`, `yay -Ss wfview`, and `id -nG` on this machine.
+
+### 2. Serving the site at both t.n3pay.net and t.ojug.org
+
+**Request:** "Can this be deployed on Cloudflare at both t.n3pay.net and t.ojug.org ?"
+**Done:** Answered only. No project files changed apart from this log.
+Yes: add a second `custom_domain` route in `wrangler.toml`. This only works if the ojug.org zone
+is on the same Cloudflare account. Pointed out that the build hard-codes `https://t.n3pay.net`
+(`_quarto.yml` site-url, `filters/article-meta.lua`, `tools/editions.py`, the article `citation.url`
+values, the sitemap and the RSS feed), and that pages have no `<link rel="canonical">`. Suggested
+three options: a 301 redirect from t.ojug.org to t.n3pay.net, serving both domains with a canonical
+tag, or two separate builds.
+**Checked:** read `wrangler.toml`, ran grep over the sources, and looked at `_site/a/T1/index.html`
+(6 hard-coded links, no canonical tag).
+
+### 3. Build a separately branded t.ojug.org from the same source (option 3)
+
+**Request:** "3": two separately branded sites, each with its own citations and PDFs.
+**Done:**
+- **Quarto profiles.** `_quarto-n3pay.yml` (default, `_site/`) and `_quarto-ojug.yml`
+  (`_site-ojug/`) each hold a `pub:` block (name, host, url, slug), plus `website.title`,
+  `site-url`, the page footer, `citation.container-title`, and the home page `title`. These were
+  removed from `_quarto.yml`, which now sets `profile.default: n3pay`.
+- `filters/article-meta.lua` reads `pub` for the cite box, the "Cite as" line, and the PDF footer.
+  `tools/editions.py` loads the profile named by `$QUARTO_PROFILE` for the base URL, name, host,
+  edition PDF name (`<slug>-edition-<N>.pdf`), and output folder.
+- Articles: removed `citation.url` and `citation.container-title` from T1–T3. Quarto derives the URL
+  from `site-url` (tested: `https://<host>/a/T1/`). `make check` now rejects both keys, and the
+  `make new` template leaves them out. T1's "Try it online" link uses shortcodes.
+- Pages (index, about, articles, editions, 404) use `{{< meta pub.* >}}`.
+- `Makefile`: `SITE ?= n3pay` sets `QUARTO_PROFILE`. `make deploy SITE=ojug` runs
+  `wrangler deploy --env ojug`. New target `deploy-all`. `clean` also removes `_site-*`.
+- `wrangler.toml`: `[env.ojug]` adds Worker `t-ojug-org` with custom domain t.ojug.org and assets
+  in `./_site-ojug`. The n3pay Worker is unchanged.
+- `.gitignore` ignores `/_site-*/`. Updated README, PLAN.md §6, and CLAUDE.md.
+**Decisions:**
+- I named the metadata key `pub`, because `brand` is reserved by Quarto (brand.yml) and failed validation.
+- n3pay keeps `_site/` and the existing Worker name, so its deploy is unchanged.
+- Container title via project-level `citation:` in the profile. A Lua filter runs too late to change
+  the citation, and a shortcode in `container-title` is not expanded. A project-level `citation`
+  would have put a cite appendix on every page, so `_quarto.yml` sets `appendix-cite-as: false` and
+  `a/_metadata.yml` turns it back on for articles.
+- The feed title can't use shortcodes, so it is now the site title (`feed: true`). Before, it was
+  "t.N3PAY.net articles".
+- The home page title comes from the profile's `title`. With a shortcode title, Quarto rendered
+  "t.N3PAY.net – t.N3PAY.net". A Lua fix of `title-prefix` didn't work, because the `<title>` is
+  built after filters run.
+**Bug found and fixed:** the resource glob `editions/*.json` matched at any depth, so the ojug build
+copied `_site/editions/` into `_site-ojug/`. It is now anchored as `/editions/*.json`.
+**Checked:** clean builds of n3pay, ojug, then n3pay again. The outputs differ only in the edition
+PDF name. Neither output mentions the other site, and no unexpanded shortcodes remain. The
+cite box, BibTeX, Google Scholar tags, sitemap, feed, article PDF footer, and edition PDF each show
+their own site. The n3pay HTML differs from before only in timestamps and line numbers.
+`wrangler deploy --dry-run` passed for both before the glob fix. After it, both outputs have the same file list. ojug.org's nameservers are Cloudflare
+(raegan/sullivan), but I didn't check that it is on the same account.
+**Not done:** no deploy and no commit. I'm waiting for the user to approve.

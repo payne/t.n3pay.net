@@ -16,8 +16,6 @@ description: >
   store-and-forward bulletin board you can reach on it.
 citation:
   type: webpage
-  container-title: "t.N3PAY.net"
-  url: https://t.n3pay.net/a/T3/
   id: T3
 # Quarto features on show: Mermaid diagram, code annotations, a shared
 # {{< include >}} snippet, cross-references, and margin content.

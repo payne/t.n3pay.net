@@ -1,7 +1,14 @@
 QUARTO ?= quarto
 ED := uv run --script tools/editions.py
 
-.PHONY: all check gen render pdf redirects preview new deploy clean
+# Which site to build: n3pay (t.n3pay.net, into _site/) or ojug (t.ojug.org, into _site-ojug/).
+# Each is a Quarto profile, _quarto-$(SITE).yml, and a Wrangler environment.
+SITE ?= n3pay
+SITES := n3pay ojug
+export QUARTO_PROFILE := $(SITE)
+WRANGLER_ENV := $(if $(filter n3pay,$(SITE)),,--env $(SITE))
+
+.PHONY: all check gen render pdf redirects preview new deploy deploy-all clean
 
 all: check gen render pdf redirects ## full build into _site/
 
@@ -23,11 +30,14 @@ redirects:                         ## /a/T0001/ etc. -> /a/T1/ (after render)
 preview: gen
 	$(QUARTO) preview
 
-deploy: all                        ## build, then upload _site/ to Cloudflare (wrangler.toml)
-	npx -y wrangler@4 deploy
+deploy: all                        ## build, then upload this SITE to Cloudflare (wrangler.toml)
+	npx -y wrangler@4 deploy $(WRANGLER_ENV)
+
+deploy-all:                        ## build and deploy every site, one after the other
+	@set -e; for s in $(SITES); do $(MAKE) --no-print-directory deploy SITE=$$s; done
 
 new:                               ## allocate next article ID
 	$(ED) new
 
 clean:
-	rm -rf _site .quarto e/*/index.qmd downloads.qmd
+	rm -rf _site _site-* .quarto e/*/index.qmd downloads.qmd

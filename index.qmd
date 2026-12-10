@@ -1,5 +1,5 @@
 ---
-title: "t.N3PAY.net"
+# No title here: it comes from the site profile (title: in _quarto-<site>.yml).
 subtitle: "What local hams are interested in, and what they're doing."
 toc: false
 listing:
@@ -29,7 +29,7 @@ listing:
 ## Recent articles
 
 Every article has a short, permanent ID. Cite it as **T1**, or find it again at
-`t.n3pay.net/a/T1/`.
+`{{< meta pub.host >}}/a/T1/`.
 
 ::: {#recent}
 :::

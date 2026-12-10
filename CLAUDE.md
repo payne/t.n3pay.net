@@ -15,6 +15,9 @@ Keep `claude-log.md` up to date in every session:
 ## Project basics
 
 - Quarto website for t.N3PAY.net. Build with `make` (see README.md). Quarto is pinned in `mise.toml`.
+- The same source also builds t.OJUG.org (`make SITE=ojug`). Site names and addresses live only in
+  `_quarto-<site>.yml` (`pub:`). Use `{{< meta pub.host >}}` and the like; never hard-code
+  t.n3pay.net in pages or articles.
 - Article IDs are `T<n>` with no leading zeros. The folder is `a/T<n>/`. `article-number` must equal n.
 - Editions are defined only by `editions/edition-<N>.json`. `e/<N>/index.qmd` is generated: don't edit it.
 - Don't publish an article until everyone named in it has reviewed it.

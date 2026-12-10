@@ -15,9 +15,8 @@ listing:
   sort-ui: [date, title]
   filter-ui: true
   categories: true
-  feed:
-    title: "t.N3PAY.net articles"
+  feed: true   # titled with the site name from the profile (feed titles can't use shortcodes)
 ---
 
 Search, filter, or sort every article ever published. An article's ID never changes:
-`t.n3pay.net/a/<ID>/` always takes you to it, and its PDF is linked from the article page.
+`{{< meta pub.host >}}/a/<ID>/` always takes you to it, and its PDF is linked from the article page.

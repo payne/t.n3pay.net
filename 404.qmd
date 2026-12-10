@@ -3,5 +3,5 @@ title: "Not found"
 toc: false
 ---
 
-That page isn't here. To find an article by its ID, go to `t.n3pay.net/a/T<number>/`, for example
+That page isn't here. To find an article by its ID, go to `{{< meta pub.host >}}/a/T<number>/`, for example
 [T1](a/T1/index.qmd). You can also browse [all articles](articles.qmd) or the [downloads](downloads.qmd).

@@ -1,10 +1,22 @@
-# Cloudflare Workers static assets (free plan) serving https://t.n3pay.net
-# Deploy with `make deploy`. _site/_headers and _site/_redirects are honored.
+# Cloudflare Workers static assets (free plan). One Worker per site, built from the same source.
+#   t.n3pay.net  `make deploy`            (top level: Worker t-n3pay-net, files in _site/)
+#   t.ojug.org   `make deploy SITE=ojug`  (env.ojug: Worker t-ojug-org, files in _site-ojug/)
+#   both         `make deploy-all`
+# Each output folder has its own _headers and _redirects, which Cloudflare honors.
 name = "t-n3pay-net"
 compatibility_date = "2026-12-09"
 routes = [{ pattern = "t.n3pay.net", custom_domain = true }]
 
 [assets]
 directory = "./_site"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+[env.ojug]
+name = "t-ojug-org"
+routes = [{ pattern = "t.ojug.org", custom_domain = true }]
+
+[env.ojug.assets]
+directory = "./_site-ojug"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"

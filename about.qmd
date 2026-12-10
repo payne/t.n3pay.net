@@ -2,7 +2,7 @@
 title: "About & citing"
 ---
 
-**t.N3PAY.net** is a small, volunteer publication about what local amateur radio operators are
+**{{< meta pub.name >}}** is a small, volunteer publication about what local amateur radio operators are
 interested in and what they're doing: nets, digital modes, mesh networks, firmware hacking, field
 operations, exams, and club news from around the Bellevue and Omaha area.
 
@@ -14,11 +14,11 @@ Every article gets a permanent ID when it is created: `T` followed by a number, 
 | You want… | Use |
 |-----------|-----|
 | A short reference, in conversation or on the air | **T3** |
-| A link | `https://t.n3pay.net/a/T3/` |
+| A link | `{{< meta pub.url >}}/a/T3/` |
 | A printout | The **PDF** link on the article page. Every page footer shows the ID and link. |
 | A formal citation | The *Cite as* box at the top of each article, or the BibTeX in its appendix |
 
-Editions live at `https://t.n3pay.net/e/<N>/`.
+Editions live at `{{< meta pub.url >}}/e/<N>/`.
 
 ## Write for us
 

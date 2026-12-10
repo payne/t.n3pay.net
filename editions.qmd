@@ -14,4 +14,4 @@ listing:
 ---
 
 An edition is a curated set of articles, defined by `editions/edition-<N>.json`. Each edition has
-a web page at `t.n3pay.net/e/<N>/` and a single printable PDF.
+a web page at `{{< meta pub.host >}}/e/<N>/` and a single printable PDF.
