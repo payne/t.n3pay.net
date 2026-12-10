@@ -229,3 +229,26 @@ their own site. The n3pay HTML differs from before only in timestamps and line n
 `wrangler deploy --dry-run` passed for both before the glob fix. After it, both outputs have the same file list. ojug.org's nameservers are Cloudflare
 (raegan/sullivan), but I didn't check that it is on the same account.
 **Not done:** no deploy and no commit. I'm waiting for the user to approve.
+
+### 4. Deploy both sites and commit
+
+**Request:** "yes, deploy both and commit. OJUG.org is in my CloudFlare account. It does not yet
+have a DNS record."
+**Done:** Ran `make deploy-all`. t.n3pay.net redeployed as version
+`8c36828a-181e-4457-b8f6-12dae39a8f3c`. t.ojug.org was deployed for the first time as Worker
+`t-ojug-org`, version `110fae14-5d33-4256-a36d-54822765c262`, and Wrangler created its custom
+domain and DNS record. Committed the code as `add00bc`. (The "Not done" line in entry 3 was true
+when written; this entry supersedes it.)
+**Checked (live, both sites):** `/`, `/a/T1/`, the edition PDF, and `/articles.xml` return 200.
+`/a/T0001/` returns a 301 to `/a/T1/` on the same host, and `/nope` returns 404. The cite box
+names its own site, the draft has `X-Robots-Tag: noindex`, and the home page title is correct. The
+t.ojug.org certificate covers `t.ojug.org`.
+My local resolver had cached NXDOMAIN from before the record existed, so I checked t.ojug.org
+through Cloudflare DNS-over-HTTPS (A 104.21.78.202, 172.67.137.113) and with `curl --resolve`.
+
+### Open items after session 2
+- Carried over: the TODOs in T1–T3, review by everyone named in each article before
+  `status: published`, confirming `repo-url`, and optionally deploying from CI on each push.
+- CI deploys would now need `make deploy-all`, or one job per site.
+- Any new hard-coded site name or address in a page breaks the other site. Use `{{< meta pub.* >}}`
+  (see CLAUDE.md).
