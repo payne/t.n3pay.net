@@ -1,0 +1,197 @@
+---
+article-id: T5
+article-number: 5
+title: "RMS Radar: finding Winlink gateways by mode, and why you can send with VARA and pick up with Mercury"
+subtitle: "An unofficial map makes Winlink's Mercury gateways easy to find. Because Winlink's mailboxes live on the Internet, the modem you send with doesn't have to be the one you receive with, except when it does"
+author:
+  - name:
+      literal: "Claude.ai as prompted by Matt N3PAY"
+    url: https://n3pay.net
+date: 2026-12-10
+status: draft
+categories: [Winlink, VARA, Mercury, HF, digital modes, emcomm, open source]
+description: >
+  RMS Radar is an unofficial map of Winlink gateways that you can filter by mode and band,
+  including gateways that run Mercury, the open-source HF modem. Because Winlink stores mail
+  centrally, you can send a message through a VARA HF gateway and download it later through a
+  Mercury gateway. The exception is radio-only messages.
+bibliography: references.bib
+link-citations: true
+citation:
+  type: webpage
+  id: T5
+# Quarto features on show: citations and bibliography (references.bib), a Mermaid diagram,
+# and a cross-referenced table.
+---
+
+::: {.callout-important title="Editor's note: draft"}
+**TODO:**
+
+* Confirm who runs RMS Radar. It's hosted at ku0hn.radio, but the site doesn't name anyone.
+* Try the VARA-to-Mercury round trip on the air and report what happened, including which client
+  and settings worked.
+* Read the Winlink sources that refused automated fetches (winlink.org pages) and check the
+  Hybrid Network details against them.
+* Anyone named here should review the article before it's published.
+:::
+
+## RMS Radar: an unofficial gateway map
+
+Winlink's official list of gateways is the RMS Channels page [@wl_channels]. **RMS Radar**
+[@rmsradar] is a map of Winlink and RadioPost gateways. It is unofficial, and says so:
+
+> Unofficial map. RMS Radar is not affiliated with the Winlink Development Team or ARSFI.
+> [@rmsradar]
+
+The gateway and status data come from "Winlink's public API" [@rmsradar]. What RMS Radar adds is
+a way to search them. The problem is that Winlink "identifies them only by service code". RMS
+Radar "makes those gateways discoverable and rankable by service code, band, and mode"
+[@rmsradar]. You can filter by service, service code, mode, and band, enter your grid square to
+rank gateways by distance, and switch between a map view and a list view. RMS Radar also
+shows each frequency as a **dial** frequency. Winlink stores the USB center frequency, "1.5 kHz
+above the dial", and RMS Radar subtracts the difference for you [@rmsradar_clients].
+
+The most useful thing it does is label **Mercury** gateways. Its client setup page explains that
+the service code `MERCURY` is for "Mercury HF community modems. Winlink advertises these channels
+as VARA; this map labels them Mercury" [@rmsradar_clients]. In the official list, a Mercury
+gateway looks like a VARA gateway. On RMS Radar you can tell them apart.
+
+::: {.callout-tip title="Service codes"}
+A Winlink client shows only gateways with the service codes you've told it about. "Winlink has no
+wildcard" [@rmsradar_clients]. To see Mercury gateways in your client's channel list, add
+`MERCURY` to its service codes. Users on the DigiPi list give the same advice for the official
+RMS Channels page: "enter Mercury as the Service Code" [@digipi_thread].
+:::
+
+## What is Mercury?
+
+Mercury is "a software modem for sending email, files and messages over HF radio" from
+Rhizomatica's HERMES project [@mercury]. Rhizomatica released it in May 2026. It is written in C,
+licensed under the GPL-3.0, and built on the FreeDV data modes. Rhizomatica says it is "nearly at
+parity" with "the commercial alternative" in good conditions and "outperforms the alternative in
+poor SNR conditions" [@mercury_press]. Amateur Radio Newsline reported that its developers call it
+"a replacement for Vara", and that "there is no license fee" [@arnewsline]. The ARRL describes
+it as "compatible with FCC regulations on HF data modes and ID requirements" [@arrl_mercury].
+
+Two facts about Mercury matter here:
+
+1. **It talks to client software like VARA does.** Mercury offers a "VARA-style TCP TNC
+   interface", with a control port and a data port (8300 and 8301 by default), and "existing
+   VARA-aware software can generally talk to Mercury unchanged" [@mercury; @mercury_tnc].
+2. **It doesn't sound like VARA on the air.** Both are OFDM modems, but they use different
+   waveforms, so a Mercury station can't connect to a VARA station [@digipi_thread]. You
+   need a gateway that runs Mercury, which is why a map that labels them is useful.
+
+The ARRL also notes that Mercury "does not have a user interface" and expects you to be
+comfortable editing configuration files [@arrl_mercury].
+
+## Send with VARA, pick up with Mercury
+
+Winlink isn't a radio network with an Internet backup. It is an Internet mail system with radio
+gateways. A gateway (RMS) forwards your message over the Internet to Winlink's central servers,
+the Common Message Server (CMS). Those servers run on "Amazon Web Services that provides a
+geographically-redundant cluster of virtual servers" [@wikipedia_winlink]. The message waits
+there until the recipient connects to *any* gateway, by *any* mode, and downloads it.
+
+As a result, the modem you send with doesn't have to match the one the recipient uses to download.
+@fig-roundtrip shows a message sent by VARA HF and picked up by Mercury:
+
+```{mermaid}
+%%| label: fig-roundtrip
+%%| fig-width: 6.5
+%%| fig-cap: "A conventional Winlink message. The sender and the recipient use different gateways and different modems. The Internet and the CMS connect them."
+flowchart LR
+  A["Sender<br/>Winlink client + VARA HF"] -- "HF: VARA" --> G1["Gateway 1<br/>(VARA HF)"]
+  G1 -- Internet --> CMS[("Winlink CMS")]
+  CMS -- Internet --> G2["Gateway 2<br/>(service code MERCURY)"]
+  G2 -- "HF: Mercury" --> B["Recipient<br/>Winlink client + Mercury"]
+```
+
+The steps:
+
+1. **Send.** Write the message in your Winlink client as a normal, *conventional* message (not
+   radio-only). Connect to a VARA HF gateway and send it. The gateway passes it to the CMS.
+2. **Find a Mercury gateway.** On RMS Radar [@rmsradar], filter by the `MERCURY` service code, choose
+   a band, and enter your grid square to rank the gateways. Use the dial frequency it shows.
+3. **Start Mercury** with your radio interface. Mercury supports DigiRig, CM108-based USB
+   interfaces, and Hamlib CAT control, among others [@mercury].
+4. **Point your client at Mercury.** In your Winlink client's VARA HF settings, use Mercury's
+   address and ports (`localhost`, 8300 and 8301) in place of the VARA modem [@mercury_tnc].
+5. **Connect and download.** The Mercury gateway gets your mail from the CMS, just as a VARA,
+   ARDOP, or PACTOR gateway would.
+
+The recipient can be someone else, or it can be you. Sending a message to your own call sign
+through VARA and then picking it up through Mercury is a good way to test your Mercury setup.
+
+::: {.callout-note title="Which client?"}
+Mercury's documentation doesn't name a supported Winlink client. It promises only that
+"VARA-aware software can generally talk to Mercury unchanged" [@mercury]. Pat and Winlink Express
+both connect to VARA over TCP, so either should work with Mercury's ports. **TODO:** confirm which
+client we tested, and the settings that worked.
+:::
+
+::: {.callout-warning title="Licensing"}
+Mercury gateways are on HF. One example the DigiPi list mentions is on 10.1455 MHz
+[@digipi_thread], in the 30 m band, which needs a General license or higher. Technicians may
+send data on HF only in 28.000–28.300 MHz (see [T1](../T1/)).
+:::
+
+## The edge cases: when this does *not* work
+
+The round trip works because the message waits on the CMS. Anything that keeps it off the CMS
+breaks the trip.
+
+### Radio-only (Hybrid Network) messages
+
+Winlink's Hybrid Network keeps mail moving "whenever Internet connections are damaged or
+inoperable" [@wikipedia_winlink; @wl_hybrid]. To do that, *radio-only* messages skip the
+Internet entirely:
+
+> With this mode, messages are not stored in the CMS, instead they are forwarded to an Hybrid RMS
+> stations that the recipient has previously configured as a Message Pickup Station (MPS).
+> [@w7owo_radioonly]
+
+A radio-only message is stored on one or more particular **Message Pickup Stations**, and the
+recipient has to connect to one of those stations to get it. It can't be picked up from just any
+gateway. It must also be picked up in a **radio-only session**:
+"when you are in a Radio-only session, it will only download Radio-only messages", so if you
+get both kinds of message, you need two sessions [@w7owo_radioonly].
+
+So, if you send a *radio-only* message through VARA, the recipient can pick it up with Mercury
+only if one of their MPS gateways runs Mercury, and that gateway takes part in the Hybrid
+Network, and their client can open a radio-only session through Mercury. The Winlink Express
+radio-only session types listed in @w7owo_radioonly are PACTOR, WINMOR, VARA, and Telnet.
+Mercury isn't one of them. The Hybrid Network also updates its delivery tables only
+about once a day, so a new MPS choice can take up to 24 hours to take effect [@w7owo_radioonly].
+
+### Other edge cases
+
+| Situation | What happens |
+|-----------|--------------|
+| **The sending gateway has lost its Internet connection** | A conventional message can't reach the CMS. It waits at the gateway, or the gateway relays it by radio if it's a Hybrid station. The Mercury gateway has nothing to download until the message arrives at the CMS. |
+| **The Mercury gateway has lost its Internet connection** | It can't fetch your mail from the CMS. Try another Mercury gateway, or a VARA one. |
+| **The CMS itself is unreachable** | A widespread outage stops all conventional mail. Only radio-only Hybrid traffic and peer-to-peer connections still work. |
+| **Peer-to-peer (P2P) messages** | A P2P session connects two stations directly and never touches a gateway or the CMS. Both stations must use the same modem. |
+| **No Mercury gateway you can hear** | Mercury doesn't interoperate with VARA on the air [@digipi_thread], so a VARA-only gateway is no help. Check RMS Radar for band, distance, and how recently the gateway was online. |
+| **Your client doesn't list the gateway** | You haven't added the `MERCURY` service code to your client [@rmsradar_clients]. |
+
+: When "send with VARA, receive with Mercury" fails. {#tbl-edge}
+
+The summary: **conventional messages go to the CMS and can be picked up through any gateway that
+can reach it. Radio-only messages wait on the MPS gateways the recipient chose.** In an
+emergency, when the Internet is down, radio-only messages are the ones still getting
+through, and they're the ones the modem trick doesn't help with.
+
+## Try it
+
+1. Open [RMS Radar](https://rmsradar.ku0hn.radio/), filter for `MERCURY`, and see which gateways
+   you can reach from here.
+2. Install Mercury from its [GitHub releases](https://github.com/Rhizomatica/mercury) and read the
+   [TNC documentation](https://github.com/Rhizomatica/mercury/blob/mercuryv2/docs/TNC.md).
+3. Send a message to yourself through a VARA HF gateway, then pick it up through a Mercury gateway.
+4. Tell us how it went, for a follow-up article.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,166 @@
+---
+article-id: T4
+article-number: 4
+title: "RTTY-45 with Fldigi: copy the ARRL bulletins, with or without a cable"
+subtitle: "Dudley KD0NMD led the 8 December TechNet on radioteletype on 144.930 MHz FM simplex. Here's how to join in, even with only a laptop microphone"
+author:
+  - name:
+      literal: "Claude.ai as prompted by Matt N3PAY"
+    url: https://n3pay.net
+date: 2026-12-10
+status: draft
+categories: [digital modes, RTTY, Fldigi, VHF, nets, ARRL]
+description: >
+  Dudley KD0NMD demonstrated RTTY-45 on the 8 December TechNet, using Fldigi on 144.930 MHz
+  FM simplex. You can copy RTTY, including the ARRL bulletins, with Fldigi and nothing more than
+  your computer's microphone held near the radio's speaker.
+citation:
+  type: webpage
+  id: T4
+---
+
+::: {.callout-important title="Editor's note: draft"}
+Based on Dudley KD0NMD's groups.io announcement of the 8 December 2026 TechNet.
+**TODO:** how the net went (who checked in, who copied by microphone and who by cable, what
+worked and what didn't), a screenshot of Fldigi's waterfall from the net, a link to Dudley's
+groups.io message, and which bulletins Dudley recommends (see the note under "Copy the ARRL
+bulletins"). Dudley KD0NMD should review before publishing.
+:::
+
+> I will host a demonstration and discussion on RTTY - Radio Teletype - for the 8 Dec Technet
+> 8pm. Why is this important? The ARRL will send bulletins with RTTY rather than PSK31. I
+> recommend each of you make time to receive and download the ARRL bulletin.
+>
+> --- Dudley, KD0NMD, on groups.io
+
+## What is RTTY?
+
+Radioteletype is the oldest keyboard-to-keyboard digital mode. It began with mechanical
+teleprinters, and it is still in daily use for contests, DX, and bulletins. The signal
+switches between two audio tones: **mark** and **space**. Each character is a five-bit
+**Baudot** (ITA2) code, sent with a start bit and stop bits.
+
+"RTTY-45" is the standard amateur flavor, and it's the one Fldigi offers under that name:
+
+| Setting | RTTY-45 |
+|---------|---------|
+| Speed | 45.45 baud, about 60 words per minute |
+| Shift | 170 Hz between mark and space |
+| Code | 5-bit Baudot (ITA2), 1.5 stop bits |
+| Bandwidth | roughly 250 Hz |
+
+: RTTY-45 at a glance. {#tbl-rtty45}
+
+Five bits only give 32 codes, so Baudot has no lowercase letters. It also uses two shift codes:
+**LTRS** (letters) and **FIGS** (figures, for numbers and punctuation). If noise destroys a shift
+code, the rest of the word comes out as the wrong set, so `ARRL` might print as `-44)`. Fldigi's
+*unshift on space* option (see the settings below) limits the damage to one word.
+
+## The net
+
+| What | Details |
+|------|---------|
+| Net | TechNet, Tuesday 8 December 2026, 8 pm |
+| Frequency | **144.930 MHz FM simplex** |
+| Software | [Fldigi](http://www.w1hkj.org/), **Op Mode → RTTY → RTTY-45** |
+| Host | Dudley, KD0NMD |
+
+**TODO:** how it went.
+
+## Two ways to take part
+
+### Receive only: the microphone method
+
+You don't need a cable between your radio and computer to *copy* RTTY. Dudley's instructions:
+
+1. Install Fldigi on your computer.
+2. In Fldigi's audio settings, choose your computer's **built-in microphone** for capture and its
+   **speakers** for playback.
+3. Set the computer's microphone level so it picks up the sound in the room.
+4. Tune your radio to **144.930 MHz FM**, and turn the volume up until you can clearly hear the
+   signal, but not so loud that it's painful.
+5. When RTTY comes in, the radio's speaker makes that *diddle-diddle* sound. The microphone hears
+   it, and Fldigi decodes it.
+
+It's lo-fi, but it works, because RTTY's two tones are 170 Hz apart and easy to tell apart, even
+over the air between a speaker and a microphone. Keep the room quiet. Conversation, fans, and
+keyboard clicks all add errors.
+
+### Send and receive: a sound-card interface
+
+If your radio is already connected to your computer for FT8, PSK31, or Winlink (a SignaLink, a
+Digirig, or the radio's own USB audio), you're ready to transmit, too. Choose that interface as
+Fldigi's capture and playback device and set up PTT in **Rig Control** (CAT, RTS/DTR, or VOX).
+On 2 m FM, set the transmit audio level so it doesn't overdrive the radio's microphone input.
+Too much audio overdeviates and distorts the tones.
+
+RTTY is allowed on 2 m for every license class, including Technician. As always, identify with
+your call sign. Fldigi's macros fill in `<MYCALL>` for you.
+
+## Setting up Fldigi for RTTY-45
+
+If you don't have Fldigi yet, get it from <http://www.w1hkj.org/> for Windows or macOS, or install the
+`fldigi` package on Linux. Article [T1](../T1/) has more detail on installing it.
+
+1. **Configure → Config dialog → Soundcard → Devices.** Choose the capture (input) and playback
+   (output) devices: the built-in microphone and speakers, or your radio interface.
+2. **Op Mode → RTTY → RTTY-45.** This sets 45.45 baud and 170 Hz shift.
+3. In **Configure → Config dialog → Modems → RTTY**, check that the settings match
+   @tbl-rtty45, and turn on *unshift on space* (USOS).
+4. Watch the waterfall. An RTTY signal looks like **two parallel traces, 170 Hz apart**. Click
+   between them, so that Fldigi's two red cursor lines sit on the two traces.
+5. If the text is garbage but the cursors are lined up, click **Rev** to swap mark and space.
+   This is the most common problem when copying RTTY.
+6. Use the squelch (**SQL**) so that Fldigi doesn't print random characters from noise between
+   transmissions.
+
+::: {.callout-tip title="Copying tips"}
+* Fldigi's RTTY tuning display (the "X" scope) shows two crossed ellipses when you're tuned in
+  correctly.
+* Leave the radio's own squelch open, or set it just above the noise, so that the start of each
+  transmission isn't cut off.
+* Use **File → Text capture** to save the decoded text to a file. That's an easy way to keep a
+  copy of a bulletin.
+:::
+
+## Copy the ARRL bulletins
+
+Dudley wants everyone to copy and save an ARRL bulletin, sent by the League's station
+**W1AW**. W1AW's [operating schedule](https://www.arrl.org/w1aw-operating-schedule) lists its
+digital bulletin frequencies:
+
+| Band | 80 m | 40 m | 20 m | 17 m | 15 m | 10 m | 6 m | 2 m |
+|------|-----:|-----:|-----:|-----:|-----:|-----:|----:|----:|
+| MHz | 3.5975 | 7.095 | 14.095 | 18.1025 | 21.095 | 28.095 | 50.350 | 147.555 |
+
+: W1AW digital bulletin frequencies. Check the [current schedule](https://www.arrl.org/w1aw-operating-schedule) for times. {#tbl-w1aw}
+
+From Nebraska, the HF frequencies are the ones to try. W1AW's 2 m signal stays in Connecticut. You
+don't need a license or a transmitter to copy W1AW. An HF receiver, or a public web SDR such as a KiwiSDR, with the microphone method above is enough. Set the
+receiver to **USB** and tune so the two tones fall in Fldigi's waterfall. If the text is garbled,
+try **Rev**.
+
+::: {.callout-note title="Baudot, PSK31, or MFSK16?"}
+The ARRL's published schedule
+([digital transmissions](https://www.arrl.org/digital-transmissions)) rotates the bulletins
+among 45.45-baud Baudot (RTTY-45), BPSK31, and MFSK16. The order changes from day to day, and not
+every mode is sent each time. RTTY-45 is a dependable mode to learn, but if a bulletin doesn't
+decode, check whether that slot is PSK31 or MFSK16. Fldigi decodes all three.
+
+**TODO (Dudley):** confirm the ARRL change you mentioned (RTTY rather than PSK31), and add a link
+to the announcement if there is one.
+:::
+
+## Why it matters
+
+* **It's the bulletin mode.** RTTY is one of the modes the ARRL uses for its bulletins, and it's
+  still a favorite for contests and DX.
+* **Copying is free.** All you need is software and a radio. You don't need a cable or a license.
+* **It builds skills for other modes.** The same Fldigi setup, waterfall, and audio levels work
+  for PSK31, MFSK, Olivia, and CW ([T1](../T1/)).
+
+## Get involved
+
+Listen on **144.930 MHz** for the next RTTY session, check in to the TechNet, or ask Dudley,
+KD0NMD, on the air. If you copied a bulletin, send in your Fldigi screenshot or decoded text for a
+follow-up article.

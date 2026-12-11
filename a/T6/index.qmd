@@ -1,0 +1,130 @@
+---
+article-id: T6
+article-number: 6
+title: "Has anyone tried DipStick?"
+subtitle: "New open firmware turns a NanoVNA into a simple handheld antenna analyzer: pick a band and read the SWR. We'd like to hear from anyone who has flashed it"
+author:
+  - name:
+      literal: "Claude.ai as prompted by Matt N3PAY"
+    url: https://n3pay.net
+date: 2026-12-10
+status: draft
+categories: [NanoVNA, antennas, SWR, firmware, FOSS, test equipment]
+description: >
+  DipStick is new GPL firmware that turns the NanoVNA-H4, and other NanoVNAs, into an
+  easy antenna analyzer, with a calibration wizard, band presets, SWR with lengthen or shorten
+  hints, and coax tests. It's only days old. Has anyone tried it?
+bibliography: references.bib
+link-citations: true
+citation:
+  type: webpage
+  id: T6
+---
+
+::: {.callout-important title="Editor's note: draft"}
+**TODO:** reports from readers who have flashed DipStick: which unit, which version, and
+how it compares with the stock firmware or a dedicated antenna analyzer. Add photos of a unit if
+we get them.
+:::
+
+## The question
+
+Plenty of us own a **NanoVNA**. It's cheap and very capable, but the stock screens are
+built for a lab bench, full of traces, markers, and menus. When all you want to know is whether
+your antenna is resonant on 20 meters, that can be a lot to work through on a 4-inch touch
+screen at the base of a tower.
+
+**DipStick** is free firmware that aims to fix that [@dipstick]. Its description:
+
+> Turn a NanoVNA-H4 into an easy, handheld antenna analyzer: hold it with the ports on top, pick a
+> band, read the SWR. [@dipstick]
+
+It's very new. The repository was created on 6 December 2026, and by 10 December it had already
+put out a stream of test releases [@dipstick_releases]. **So, has anyone tried it?**
+
+## What it is
+
+DipStick ("Dude Tested" firmware, with version numbers that start with *DT*) is published on
+GitHub by **HamRadioDude** under the GPL-3.0 [@dipstick]. It is built on DiSlord's
+**NanoVNA-D** firmware [@nanovna_d], which in turn comes from edy555's original NanoVNA
+[@nanovna]. From DT-1.0 on, DipStick draws every screen itself. If you want the stock graphs back,
+you flash NanoVNA-D again [@dipstick].
+
+| Hardware | DipStick build | Status (10 Dec 2026) |
+|----------|----------------|----------------------|
+| NanoVNA-H4 (4" screen) | DipStick DT | DT-1.08 is the latest release, and DT-1.09 is a test build |
+| NanoVNA-H (2.8" screen) | DipStick Lite | Lite 0.10, a pre-release. "Essentially feature-complete", because the chip is nearly full |
+| SYSJOINT NanoVNA-F V2 | DipStick for F V2 | V0.11, experimental |
+| NanoVNA V2_2 (e.g. SAA-2N) | Unofficial port by ukbodypilot [@v2_port] | Download it, and report its bugs, from that project |
+
+: DipStick builds. See the releases page for current versions [@dipstick_releases; @dipstick_changelog]. {#tbl-builds}
+
+## What it does
+
+From the project's feature list [@dipstick]:
+
+* **Portrait, ports on top**, like a handheld analyzer, with large, easy-to-read text.
+* **A calibration wizard**: an arrow points at the port, then you attach OPEN, SHORT, and LOAD.
+  If you attach the wrong standard, it tells you ("That reads like an OPEN"). Calibrations are
+  saved by range: HF, VHF/UHF, LoRa/33 cm, or a single band.
+* **Antenna Check**: a large SWR reading at your target frequency, the best SWR and where it
+  occurs, the impedance, the 2:1 bandwidth, the SWR at both band edges, and a **lengthen /
+  shorten** hint. **MODE** moves the target to the CW, digital, SSB, AM, or FM part of the band
+  plan for your ITU region.
+* **Band presets** from 160 m to 23 cm, plus LoRa, airband, MURS, marine, GMRS/FRS, and CB.
+* **Charts**: SWR, a Smith chart with the 2:1 circle, and R + jX, with a marker.
+* **Cable Check**: the length of a coax run from its velocity factor, its loss on each band, and
+  whether the far end is open or shorted, with the distance to a short.
+* **Coax Test**: measures a cable's impedance (Z0) with the far end open and then shorted,
+  with no length or velocity factor needed. Good for unmarked or homemade feedline.
+* **Multi-band scan** for multiband antennas, and **Tune Mode** for adjusting a tuner, a
+  whip, or a matching network at a single frequency.
+* **Saved results** you can compare with a live sweep: before and after a trim, or a storm.
+
+Sweeps on the H4 use up to 201 points, compared with 401 in stock NanoVNA-D. That's plenty for
+antennas, but not for lab work. USB is unchanged, so NanoVNA-Saver and NanoVNA-App still connect
+and can run full sweeps [@dipstick].
+
+## Before you flash
+
+The README covers installation in detail [@dipstick], and there's a user manual with pictures of
+every screen [@dipstick_manual]. Some points to know first:
+
+* **It's a test release, at your own risk.** The README says flashing can't brick an H4, because
+  update (DFU) mode is built into the chip and can't be erased.
+* **Back up first.** On Windows, use STM32CubeProgrammer. On macOS and Linux, use `dfu-util`:
+
+  ```bash
+  # Back up firmware, settings, and calibrations (H4: 256 KB)
+  dfu-util -d 0483:df11 -a 0 -s 0x08000000:262144 -U h4-backup.bin
+  # Flash DipStick
+  dfu-util -d 0483:df11 -a 0 -s 0x08000000:leave -D NanoVNA-H4_DT-x.y.bin
+  ```
+
+* **Match the file to your unit.** Never put the H file on an H4, or the H4 file on an H.
+* **128 KB H4s are untested.** Some H4s report 128 KB of flash. The README calls these
+  "untested and at your own risk", and an open issue reports calibrations lost at power-off on one
+  of them [@dipstick_issues].
+* **Calibrate it yourself.** The built-in "starter" calibrations give rough readings. Calibrate
+  each range at the end of the cable or adapter you'll actually use.
+* **Getting back to stock** means flashing your backup, or the H4 file from the NanoVNA-D releases
+  [@nanovna_d].
+
+## Tell us
+
+If you've flashed DipStick, or decide to, we'd like to know:
+
+* Which NanoVNA and which DipStick version?
+* How do its SWR and resonance readings compare with the stock firmware, or with a dedicated
+  analyzer such as a RigExpert or MFJ?
+* Is it easier to use in the field, at the base of a vertical or up a ladder?
+* Did Cable Check or Coax Test find anything about your feedline?
+
+Bring it to a net or a club meeting, or send us your notes and photos for a follow-up article. If
+you find bugs, report them on the project's GitHub Issues page [@dipstick_issues], which the
+author asks people to use instead of YouTube comments or email.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

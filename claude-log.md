@@ -252,3 +252,105 @@ through Cloudflare DNS-over-HTTPS (A 104.21.78.202, 172.67.137.113) and with `cu
 - CI deploys would now need `make deploy-all`, or one job per site.
 - Any new hard-coded site name or address in a page breaks the other site. Use `{{< meta pub.* >}}`
   (see CLAUDE.md).
+
+## Session 3: 2026-12-10
+
+### 1. New article T4: RTTY-45 with Fldigi
+
+**Request:** "Create an article about using FLDIGI for RTTY-45", based on Dudley KD0NMD's groups.io
+message about the TechNet on Tuesday 8 Dec 2026 (144.930 MHz FM simplex, Fldigi RTTY-45, receiving
+by computer microphone).
+**Done:** `make new` allocated T4. I wrote `a/T4/index.qmd` (status `draft`). It covers what RTTY-45
+is (@tbl-rtty45), the net details, Dudley's microphone receive method, how to transmit with a
+sound-card interface, Fldigi setup (Rev, unshift on space, squelch, text capture), and W1AW bulletin
+frequencies (@tbl-w1aw). It links to T1.
+**Files:** `a/T4/index.qmd` (new), `claude-log.md`.
+**Decisions:**
+- Dudley's message says the ARRL "will send bulletins with RTTY rather than PSK31". The ARRL's
+  published W1AW schedule (checked on the web today) still rotates among Baudot, BPSK31, and MFSK16. So the
+  article quotes Dudley, describes the published rotation, and has a TODO for Dudley to confirm
+  the change.
+- W1AW frequencies come from arrl.org/w1aw-operating-schedule (page updated March 2026).
+- I didn't add T4 to edition 1. The user didn't ask, and the edition is already set for 15 Dec.
+- I didn't include a link to Dudley's groups.io message, because I don't have its URL. It's a TODO.
+**Checked:** `make all` and `make all SITE=ojug` built with 0 errors. The two table cross-references
+resolve, and the PDF renders. The only n3pay.net link in the ojug T4 page is the author URL, the same as in T3.
+**Not done:** no commit and no deploy.
+
+### 2. New article T5: RMS Radar, and sending with VARA HF but picking up with Mercury
+
+**Request:** an article about RMS Radar (rmsradar.ku0hn.radio), an unofficial map. Show that you
+can send Winlink mail with VARA HF and retrieve it with Mercury, because Winlink is connected
+through the Internet. Cover the edge case where this doesn't work, and cite sources wherever possible.
+**Done:** `make new` allocated T5. Wrote `a/T5/index.qmd` and `a/T5/references.bib` (12
+entries). The article covers what RMS Radar is and the `MERCURY` service code, what Mercury is,
+the round trip through the CMS (a Mermaid diagram, @fig-roundtrip), and the edge cases. The main
+one is radio-only Hybrid Network messages, which are stored on the recipient's Message Pickup
+Stations, not on the CMS, and are only downloaded in a radio-only session. The other cases are
+in @tbl-edge: a gateway or the CMS without Internet, P2P, no Mercury gateway in range, and a
+missing service code.
+**Sources:** RMS Radar home and clients pages, the Mercury README and TNC.md, the Rhizomatica/ARDC
+press release (PDF), arrl.org/mercury, Amateur Radio Newsline (14 May 2026), the DigiPi thread,
+Wikipedia "Winlink", and W7OWO's radio-only PDF. winlink.org and rhizomatica.org returned 403 to
+automated fetches. The winlink.org RMS Channels and Hybrid pages are cited as official pages, but
+I haven't read them. That's a TODO.
+**Decisions:**
+- I didn't name KU0HN as the operator, because the site doesn't say who runs it (TODO).
+- The client setup is hedged. Mercury documents only a "VARA-style" TCP interface (ports
+  8300/8301) and names no Winlink client, so the article says Pat and Winlink Express "should"
+  work, with a TODO to test it on the air.
+- I left out the DigiPi thread's talk of a "Jan 1, 2027" VARA "blackout". It's an unverified
+  forum rumor.
+- Added a licensing warning: the Mercury gateway example is on 30 m, which needs a General license.
+- I didn't add T5 to an edition.
+**Checked:** `make all` and `make all SITE=ojug` built with 0 errors. In the HTML and the PDF, the
+citations, the figure, and the table resolve, and the bibliography renders.
+**Not done:** no commit and no deploy.
+
+### 3. Dipstick article: cancelled
+
+**Request:** "Create an article 'Has anyone tried Dipstick?'" (linking dipstick.io), then deploy
+both sites. Follow-up: "delete the dipstick article because I gave an incorrect reference."
+**Done:** Nothing to delete. I never created the article, and no T6 was allocated. I couldn't
+read dipstick.io: WebFetch and curl failed certificate verification ("unable to get local issuer
+certificate"). Re-fetching with verification turned off was blocked by the permission checker,
+and Chrome didn't show a readable page. A web search found only an unrelated Rust metrics
+library named Dipstick.
+**Decisions:** I didn't deploy, because the deploy was meant to follow the article. Deploying
+now would also put T4 and T5 live before anyone named in them has reviewed them (see
+CLAUDE.md).
+**Files:** `claude-log.md` only. I checked that no file under `a/` or `editions/` mentions Dipstick.
+
+### 4. New article T6 "Has anyone tried DipStick?", and deploy of both sites
+
+**Request:** "Create the dipstick article based on this URL:
+https://github.com/HamRadioDude/NanoVNA-DipStick  Same title." This replaces the dipstick.io link
+from entry 3. The original request also asked to deploy to both sites.
+**Done:** `make new` allocated T6. Wrote `a/T6/index.qmd` and `a/T6/references.bib` (8 entries).
+The article asks readers who have tried DipStick to report back. It describes what DipStick is (GPL-3.0
+NanoVNA firmware by GitHub user HamRadioDude, built on NanoVNA-D), the builds for each unit
+(@tbl-builds), its features, what to know before flashing (backing up with dfu-util, the risk with
+128 KB H4s, calibrating it yourself), and questions for readers. The sources were the README,
+changelog, releases, and issues, read with `gh`. Then I ran `make deploy-all`.
+**Decisions:**
+- The title is spelled "DipStick", as the project writes it. The user wrote "Dipstick".
+- I didn't name a real person for HamRadioDude, only the GitHub handle, because the repo doesn't say who it is.
+- I didn't embed the project's screenshots. I linked to the README and manual.
+- Deploying put T4, T5, and T6 live as drafts (noindex). This is the same as T1–T3 in session 2,
+  because the user asked to deploy both sites. T4 still needs Dudley KD0NMD's review before
+  `status: published`.
+**Deployed:** t.n3pay.net version `95281544-0be5-4387-a0b0-cd5ea26d0ea0`, t.ojug.org version
+`f7b62202-8f9e-46e4-ae0b-e5f2524ca092`.
+**Checked (live, both sites):** /a/T4/, /a/T5/, /a/T6/, and /a/T6/index.pdf return 200 with
+`X-Robots-Tag: noindex`. /a/T0006/ returns 301. The T6 title shows each site's own name.
+**Not done:** no commit.
+
+### Open items after session 3
+- Carried over from session 2: the TODOs in T1–T3, review by everyone named in each article,
+  confirming `repo-url`, and CI deploys.
+- T4: how the net went, a waterfall screenshot, the groups.io link, Dudley's confirmation of the
+  ARRL RTTY change, and Dudley's review. Decide whether T4 goes in edition 1 or 2.
+- T5: who runs RMS Radar, an on-air test of VARA to Mercury (client and settings), checking
+  the winlink.org Hybrid and RMS Channels pages, and an edition.
+- T6: reader reports on DipStick, and an edition.
+- T4–T6 and this log are deployed but not committed.
