@@ -21,6 +21,9 @@ citation:
 
 ::: {.callout-important title="Editor's note: draft"}
 Based on Dudley KD0NMD's groups.io announcement of the 8 December 2026 TechNet.
+Matt N3PAY attended the NET as an observer.  It went very well and was a great introduction to both RTTY-45 and fldigi.
+Several HAMs (KF0HYZ, KA0RG, KD0NMD, and others) were able to exchange messages.  Viewing their screens via zoom helped everyone understand more.
+
 **TODO:** how the net went (who checked in, who copied by microphone and who by cable, what
 worked and what didn't), a screenshot of Fldigi's waterfall from the net, a link to Dudley's
 groups.io message, and which bulletins Dudley recommends (see the note under "Copy the ARRL
