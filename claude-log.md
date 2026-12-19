@@ -407,3 +407,31 @@ search shows all 23 again. A screenshot confirmed the layout.
 ### Open items after session 4
 - Same as after session 3, except that `repo-url` is now confirmed.
 - This session's changes are built locally but not deployed or committed.
+
+## Session 5: 2026-12-19
+
+### 1. Last-commit stamp on the About page
+
+**Request:** "On the about page the datetime stamp in central time (omaha timezone) along with a
+short git hash of the last commit should be displayed near the paragraph on source code."
+**Done:**
+- New shortcode `filters/git-stamp.lua`, registered under `shortcodes:` in `_quarto.yml`.
+  `{{< git-stamp >}}` renders "Last commit: `<short hash>` on YYYY-MM-DD HH:MM CST/CDT." The hash
+  links to the commit on GitHub.
+- `about.qmd`: the shortcode sits right after the "Source code" paragraph.
+**Decisions:**
+- The time is the last commit's commit time, taken from git at render time with
+  `TZ=America/Chicago`, so it matches the hash and shows CST or CDT as appropriate.
+- The GitHub link comes from `git remote get-url origin`, because shortcodes don't see the
+  `website:` block (`website.repo-url` came back empty). If git or the remote isn't available,
+  the hash shows without a link, or a short "unavailable" note shows instead.
+- Uncommitted changes aren't flagged: the stamp names the last commit, as asked.
+**Files:** `filters/git-stamp.lua` (new), `_quarto.yml`, `about.qmd`, `claude-log.md`.
+**Checked:** `make` and `make SITE=ojug` built with no new warnings. Both `about.html` files show
+"Last commit: 78711a5 on 2026-12-19 09:37 CST." with a link to the full commit.
+**Not done:** no deploy, no commit.
+
+### Open items after session 5
+- Same as after session 4.
+- The stamp shows the commit a build was made from, so deploy from a committed tree.
+- This session's changes are built locally but not deployed or committed.

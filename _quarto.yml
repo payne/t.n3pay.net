@@ -53,6 +53,9 @@ filters:
   - filters/article-meta.lua
   - filters/claude-log.lua      # fills ::: {#claude-log} on the About page
 
+shortcodes:
+  - filters/git-stamp.lua       # {{< git-stamp >}}: last commit's time (Omaha) and short hash
+
 format:
   html:
     theme:

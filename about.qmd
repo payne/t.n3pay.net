@@ -11,6 +11,8 @@ operations, exams, and club news from around the Bellevue and Omaha area.
 The source for this site is on GitHub: [github.com/payne/t.n3pay.net](https://github.com/payne/t.n3pay.net).
 It's a [Quarto](https://quarto.org) website.
 
+{{< git-stamp >}}
+
 ## Citing an article
 
 Every article gets a permanent ID when it is created: `T` followed by a number, assigned in order
