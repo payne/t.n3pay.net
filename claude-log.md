@@ -354,3 +354,56 @@ changelog, releases, and issues, read with `gh`. Then I ran `make deploy-all`.
   the winlink.org Hybrid and RMS Channels pages, and an edition.
 - T6: reader reports on DipStick, and an edition.
 - T4–T6 and this log are deployed but not committed.
+
+## Session 4: 2026-12-19
+
+### 1. Link to the GitHub repo on the About page
+
+**Request:** "The about page should contain a link to the github repo where the source code is
+located: https://github.com/payne/t.n3pay.net"
+**Done:** Added a "Source code" section to `about.qmd` that links to the repo. Also changed
+`website.repo-url` in `_quarto.yml` from the unconfirmed `https://github.com/n3pay/t.n3pay.net`
+to `https://github.com/payne/t.n3pay.net` and removed its TODO.
+**Decisions:** The repo URL is hard-coded in `about.qmd`, not taken from `pub:`, because both
+sites (t.n3pay.net and t.ojug.org) build from this one repo.
+**Files:** `about.qmd`, `_quarto.yml`, `claude-log.md`.
+**Checked:** `make` succeeded, and `_site/about.html` contains the link.
+**Not done:** no deploy, no commit.
+
+### 2. Claude.AI log on the About page
+
+**Request:** "At the bottom of the about page put a Claude.AI log in reverse chronological order.
+Use the accordion style where you can open/close all or just an individual question or answer.
+Also a search textfield at the top will hide all but those that contain the substring being
+searched for."
+**Done:**
+- New filter `filters/claude-log.lua`, registered in `_quarto.yml`. It fills an empty
+  `::: {#claude-log}` div with a search box, "Expand all" and "Collapse all" buttons, a match count,
+  and one `<details>` entry per log item, grouped by session, newest first. A small inline
+  script handles the search (case-insensitive substring; it hides non-matching entries and empty
+  sessions and opens the matches) and the buttons.
+- `about.qmd`: new section "Claude.AI log" at the bottom, with the placeholder div.
+- `styles/site.scss`: accordion styles. The search bar sticks to the top while scrolling.
+**Decisions:**
+- The log is built at render time from `claude-log.md` and `t-newsletter-session.md`, so the page
+  can't drift from the files and there's no generated file to keep in sync.
+- The Claude.ai planning chat (`t-newsletter-session.md`) is included as the oldest group,
+  because it came before session 1.
+- The logs are parsed as GitHub-flavored markdown, because they're written for GitHub (lists start
+  right after a "**Decisions:**" line). Under Pandoc markdown those lists ran into the paragraph.
+- Headings inside an entry become bold text, so they don't fill the page's table of contents.
+- The log quotes article syntax. Cites such as `@tbl-builds` become plain text, and the `{` in
+  code spans is HTML-escaped, so Quarto doesn't report missing cross-references or run
+  `{{< meta >}}` shortcodes.
+**Files:** `filters/claude-log.lua` (new), `_quarto.yml`, `about.qmd`, `styles/site.scss`,
+`claude-log.md`.
+**Checked:** `make` and `make SITE=ojug` built with no new warnings. The only remaining warning is a
+"tabset" one, which was there before this change. Both `about.html` files have 23 entries. In
+headless Chromium: 23 entries shown and all closed at the start, "Expand all" opens 23, "Collapse
+all" closes them, searching "DipStick" shows 3 of 23 in one session (all opened), and clearing the
+search shows all 23 again. A screenshot confirmed the layout.
+**Not done:** no deploy, no commit.
+
+### Open items after session 4
+- Same as after session 3, except that `repo-url` is now confirmed.
+- This session's changes are built locally but not deployed or committed.

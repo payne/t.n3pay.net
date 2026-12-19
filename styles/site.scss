@@ -37,3 +37,45 @@ $primary: #1d4e89;
   font-family: bootstrap-icons;
   margin-right: 0.3em;
 }
+
+// Claude.AI log accordion on the About page (filters/claude-log.lua)
+.clog-controls {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.5rem 0;
+  margin-bottom: 0.75rem;
+  background: var(--bs-body-bg);
+}
+.clog-buttons {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.clog-count {
+  margin-left: auto;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.clog-group-title {
+  margin: 1.25rem 0 0.4rem;
+  font-weight: 700;
+  color: $primary;
+}
+details.clog-entry {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.375rem;
+  margin-bottom: 0.4rem;
+  > summary {
+    cursor: pointer;
+    padding: 0.45rem 0.75rem;
+    font-weight: 600;
+  }
+  &[open] > summary {
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+  }
+  .clog-body {
+    padding: 0.6rem 0.9rem 0.2rem;
+  }
+}

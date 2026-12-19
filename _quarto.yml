@@ -22,7 +22,7 @@ profile:
 
 website:
   description: "What local hams are interested in, and what they're doing."
-  repo-url: https://github.com/n3pay/t.n3pay.net   # TODO: confirm repo location
+  repo-url: https://github.com/payne/t.n3pay.net
   open-graph: true
   search:
     location: navbar
@@ -51,6 +51,7 @@ appendix-cite-as: false
 
 filters:
   - filters/article-meta.lua
+  - filters/claude-log.lua      # fills ::: {#claude-log} on the About page
 
 format:
   html:
