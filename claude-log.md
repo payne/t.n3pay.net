@@ -435,3 +435,25 @@ short git hash of the last commit should be displayed near the paragraph on sour
 - Same as after session 4.
 - The stamp shows the commit a build was made from, so deploy from a committed tree.
 - This session's changes are built locally but not deployed or committed.
+
+## Session 6: 2026-12-19
+
+### 1. Newsletter note on the About page
+
+**Request:** Add notes to the about page: N3PAY is starting a local ham radio newsletter; draft
+transmissions are online now; a transmission becomes official only when each local person
+mentioned approves it; the goal is community engagement and excitement about ham radio, not
+perfection or lots of work; the byline is "Claude.ai as prompted by Matt N3PAY."
+**Done:** New "A note from N3PAY" section in `about.qmd`, right after the opening paragraph,
+written in Matt's first-person voice and close to the request's wording. It explains that
+"transmissions" is the newsletter's name for articles.
+**Decisions:** Placed near the top so readers see the draft status first. Added one sentence
+inviting corrections, in keeping with "perfection is not the goal." No site name is hard-coded, so
+the same text works on t.OJUG.org.
+**Files:** `about.qmd`, `claude-log.md`.
+**Checked:** `make` and `make SITE=ojug` built; the new section is in both `about.html` files.
+**Not done:** no deploy, no commit.
+
+### Open items after session 6
+- Same as after session 5.
+- This session's change is built locally but not deployed or committed.

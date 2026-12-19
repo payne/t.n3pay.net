@@ -6,6 +6,16 @@ title: "About & citing"
 interested in and what they're doing: nets, digital modes, mesh networks, firmware hacking, field
 operations, exams, and club news from around the Bellevue and Omaha area.
 
+## A note from N3PAY
+
+I'm starting a local ham radio newsletter. Draft transmissions (our name for articles) are online
+now. A transmission becomes official only when each local person mentioned in it has approved it.
+
+The goal is to build community engagement and excitement about ham radio. Perfection is not the
+goal, and neither is lots of work. If you see something wrong or missing, tell me and we'll fix it.
+
+The byline for the transmissions is "Claude.ai as prompted by Matt N3PAY."
+
 ## Source code
 
 The source for this site is on GitHub: [github.com/payne/t.n3pay.net](https://github.com/payne/t.n3pay.net).
