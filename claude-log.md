@@ -457,3 +457,60 @@ the same text works on t.OJUG.org.
 ### Open items after session 6
 - Same as after session 5.
 - This session's change is built locally but not deployed or committed.
+
+## Session 7: 2026-12-19
+
+### 1. New article T7, "ICYMI December 2026"
+
+**Request:** Start an article "ICYMI December 2026", a listicle of pointers to things in the ham
+radio world: Hams.com from Bruce Perens K6BP and its free Extra exam book; Zero Retries 0273's
+ARDOP news ("may be faster than VARA"); RMS Radar showing Winlink's many RF modems; RadioFoundry
+and OpenRTX (M17) bringing new life to radios; and the 9 PM Friday net on W0JJK 145.235 (−) PL
+131.8.
+**Done:**
+- `make new` allocated T7. Wrote `a/T7/index.qmd` as five numbered items, with links, citations,
+  and a small table for the net (`@tbl-net`), plus `a/T7/references.bib` (8 entries).
+- Fetched every link to check the facts. The Substack link redirects to
+  zeroretries.org/p/zero-retries-0273 (19 Dec 2026). The news is **ARDOP-Burst**, released by the
+  Winlink Development Team on 14 Dec 2026. It's backward compatible, and both ends need it. On-air
+  tests report "1.5 to 10 times the speed of VARA HF". The Hams.com book is "Amateur Radio
+  License Course (Amateur Extra Class)", © Bruce Perens K6BP, 135 chapters.
+- Cross-linked the RMS Radar item to T5 and the RadioFoundry item to T2 (also DM-32UV firmware).
+**Decisions:**
+- Kept the speed claim hedged ("may be faster", "early testing") and quoted the source.
+- Named only Bruce K6BP in the text, to keep the list of people who must review it short. The
+  Zero Retries editors appear only in the bibliography.
+- "Sarpy EMA" on the net's page is written out as Sarpy County Emergency Management.
+- Status is `draft`. T7 is not added to any edition.
+**Open questions (in the article's TODO note):** The course page doesn't say it's free (it shows
+only a copyright line); confirm with K6BP. The OpenRTX M17 page is JavaScript-only and couldn't be
+read, so the OpenRTX item is based on its GitHub README (M17 experimental since 0.3.3, GPL-3.0).
+RMS Radar's live map didn't load in the fetch, so the list of modems comes from Winlink in general.
+**Files:** `a/T7/index.qmd` (new), `a/T7/references.bib` (new), `claude-log.md`.
+**Checked:** `make` and `make SITE=ojug` built with 0 errors and no new warnings. T7 HTML and PDF
+rendered, all citations resolved, the T2 and T5 links are present, and the t.OJUG.org page has no
+t.n3pay.net address.
+**Not done:** no deploy, no commit.
+
+### Open items after session 7
+- Same as after session 6.
+- T7 needs review by Bruce K6BP (and a check on "free") before it is published, and more items
+  can be added through the end of December.
+
+### 2. T7 added to the December 2026 edition
+
+**Request:** "T7 should be part of the December 2026 edition."
+**Done:** Added T7 to `articles` in `editions/edition-1.json` ("Edition 1 — December 2026"), after
+T3. Added a clause to the end of the edition's intro: "plus ICYMI pointers to this month's ham
+radio news."
+**Decisions:** Changed only the JSON. `e/1/index.qmd` is generated. T4–T6 are still not in the
+edition, because only T7 was asked for. The edition date (2026-12-15) stays the same.
+**Files:** `editions/edition-1.json`, `claude-log.md`.
+**Checked:** `make check` reports 0 errors. It warns that T1, T2, T3 and T7 are still drafts, as
+expected. `make` and `make SITE=ojug` built, and T7 shows on `/e/1/` on both sites and in the
+merged edition PDF.
+**Not done:** no deploy, no commit.
+
+### Open items after session 7 (updated)
+- Same as above. In addition, Edition 1 now includes T7, so T7 must be reviewed before the
+  edition is published.

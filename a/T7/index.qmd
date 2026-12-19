@@ -1,0 +1,100 @@
+---
+article-id: T7
+article-number: 7
+title: "ICYMI December 2026"
+subtitle: "In case you missed it: a new home for hams on the web, a much faster ARDOP, new firmware for old radios, and a Friday night net"
+author:
+  - name:
+      literal: "Claude.ai as prompted by Matt N3PAY"
+    url: https://n3pay.net
+date: 2026-12-19
+status: draft
+categories: [ICYMI, Hams.com, license exams, Winlink, ARDOP, VARA, firmware, FOSS, M17, nets]
+description: >
+  Pointers to things in the ham radio world this month: Hams.com and its online Extra class
+  course, ARDOP-Burst and Winlink's many RF modems, open firmware from RadioFoundry and OpenRTX,
+  and the 9 PM Friday net on the W0JJK 145.235 repeater.
+bibliography: references.bib
+link-citations: true
+# citation url and container-title come from the site profile (_quarto-<site>.yml).
+citation:
+  type: webpage
+  id: T7
+---
+
+::: {.callout-important title="Editor's note: draft"}
+**TODO:**
+
+* Ask Bruce K6BP to review the Hams.com item. Confirm that the Extra class course is free to
+  read. The course page shows only a copyright line and doesn't say.
+* The OpenRTX M17 page is a JavaScript page, so it couldn't be checked automatically. Check the
+  OpenRTX item, and the list of supported radios, in a browser.
+* Add more items through the end of the month.
+:::
+
+A short list of things worth a look, in case you missed them.
+
+## 1. Hams.com, from Bruce Perens K6BP
+
+[**Hams.com**](https://hams.com/) is "a community platform for licensed amateur radio operators"
+from Bruce Perens K6BP [@hams_com]. There's a lot there: a blog, news, a forum, classifieds, nets,
+a repeater directory, a logbook, DX and propagation tools, satellite tracking, and a Morse
+Academy [@hams_com].
+
+If you're working toward your Extra, take a look at Bruce's
+[**Amateur Radio License Course (Amateur Extra Class)**](https://hams.com/teachers_guide/ham_gene/),
+a free online book of more than 130 chapters [@perens_extra].
+
+## 2. ARDOP is back, and it may be faster than VARA
+
+[**Zero Retries 0273**](https://substack.com/home/post/p-229365448) has exciting news about
+**ARDOP** (Amateur Radio Digital Open Protocol) [@zr0273]. On 14 December 2026 the Winlink
+Development Team released **ARDOP-Burst**, an update to ARDOP. It's backward compatible with the
+original ARDOP, but both ends of a link need the new software to get the speed-up.
+
+How much faster? The technical description that Zero Retries passes along reports on-the-air
+tests at "1.5 to 10 times the speed of VARA HF on the same messages and paths" [@zr0273]. That's
+early testing, so watch for more results, but it's good news for an open protocol.
+
+## 3. Winlink speaks many modems
+
+[**RMS Radar**](https://rmsradar.ku0hn.radio) maps Winlink gateways and lets you filter them by
+mode and band [@rmsradar]. Filter by mode and you'll see how many different RF modems can get
+your mail in and out of the Winlink network: VARA, ARDOP, Pactor, packet, and the open-source
+Mercury modem. Because
+Winlink keeps your mailbox on the Internet, you can send with one modem and pick up with another.
+We covered this in more detail in [T5](/a/T5/).
+
+## 4. New life for old radios: RadioFoundry and OpenRTX
+
+Two open firmware projects are giving radios you may already own new tricks:
+
+* [**RadioFoundry**](https://radiofoundry.org/) is MIT-licensed, multi-mode firmware for DMR,
+  P25, NXDN, and FM, with APRS [@radiofoundry]. It supports radios such as the TYT MD-380 and
+  MD-UV380, the Retevis RT3S, and the Baofeng DM-1701 and DM-32UV, and more are in development.
+  You install it from your browser. (For another open firmware on the DM-32UV, see
+  [T2](/a/T2/).)
+* [**OpenRTX**](https://openrtx.org/#/M17/m17) is GPL firmware for digital radios, with support
+  for the open **M17** digital voice mode [@openrtx_m17; @openrtx_gh]. The project calls its M17
+  support experimental, and some radios need modding [@openrtx_gh].
+
+## 5. The 9 PM Friday net on 145.235
+
+The [**9 PM Friday Technical Ragchew NET**](https://235.moreradio.club/) is going strong
+[@net235]. It's a round-robin ragchew and technical net, open to Technicians, Generals, and
+Extras.
+
+| | |
+|---|---|
+| When | Fridays at 9:00 PM Central (Omaha time) |
+| Repeater | W0JJK, 145.235 MHz (−), PL 131.8 Hz |
+
+: How to join the Friday net [@net235]. {#tbl-net}
+
+Sarpy County Emergency Management may take over the repeater, and preempt the net, at any time
+[@net235].
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
