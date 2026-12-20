@@ -1,0 +1,40 @@
+---
+title: "The Saturday Night Live model"
+---
+
+## Three ways to make something good
+
+There's an old story that there are many ways to get to quality, and that you can see three of them
+in comedy:
+
+1. **Monty Python.** Rehearse endlessly, and get it right in one take.
+2. **Best in Show.** Film days (or weeks) of footage, then put the best version of the movie
+   together in the editing room.
+3. **Saturday Night Live.** Do what you can until it's due on Saturday night. Then the show goes on.
+
+None of these is the right way. Each one fits a different situation.
+
+## This newsletter follows the Saturday Night Live model
+
+**{{< meta pub.name >}}** doesn't wait until everything is perfect. Each month we do what we can, and
+when the month ends, the edition goes out.
+
+The short-term goal is to learn about what local hams are doing by using
+[Claude.ai](https://claude.ai) to write about it. Learning by writing works whether or not an AI
+helps: you don't have to use one.
+
+All (well, most) local hams are welcome to write. If you'd like to, send a note to N3PAY
+([QRZ](https://www.qrz.com/db/N3PAY)).
+
+## How a month goes
+
+1. **Partway through the month,** transmissions (our name for articles) go up on the site as drafts.
+2. **An announcement email** goes out inviting feedback, following the notice-and-objection policy
+   on the [About page](about.qmd).
+3. **At the end of the month,** the drafts are published and collected into an
+   [edition](editions.qmd).
+
+## Where we hope it goes
+
+We hope local ham club newsletters will pick up some of these transmissions and republish them.
+The [About page](about.qmd) explains how to cite them.

@@ -754,5 +754,35 @@ Nothing was changed; the answer was given and the fix left to Matt.
 **Checked:** `make check`: 0 errors. `make` builds. T1–T4, T6 and T7 are in `_site/a/`; T5 is not.
 `_headers` has 7 noindex paths.
 
+### 3. Edition 1 gets T1–T7
+
+**Request:** "Edition 1 should have articles T1 through T7"
+**Done:** Set `articles` in `editions/edition-1.json` to T1–T7, in number order (ICYMI, T7, stays
+last). Added T4 (RTTY bulletins), T5 (RMS Radar / Winlink) and T6 (DipStick) to the intro.
+**Decisions:** Kept the one-line `articles` array format so the diff stays small. T5 is now
+`status: draft` (changed in commit b5525ad), so it doesn't hold back the edition.
+**Files:** `editions/edition-1.json`, `claude-log.md`.
+**Checked:** `make check`: 0 errors (warnings only that T1–T7 are still `draft`). `make` builds;
+the edition PDF and `_site/e/1/index.html` include all seven articles.
+
+### 4. "The Saturday Night Live model" page
+
+**Request:** Add a top-level menu item, "The Saturday Night Live model". The page tells the story of
+three approaches to quality (Monty Python: rehearse, one take; Best in Show: lots of footage, made in
+the editing room; Saturday Night Live: do what you can until it's due), says the newsletter follows
+the SNL model, gives the goal (learn what local hams are doing by writing about it with Claude.ai; AI
+not required; most local hams welcome to write), the monthly cycle (draft mid-month, announcement
+email per the About page policy, edition at month end), and the hope that club newsletters
+republish articles.
+**Done:** New page `saturday-night-live.qmd`. Added it to the `render:` list and to the navbar after
+"About & citing".
+**Decisions:** The site name comes from `{{< meta pub.name >}}`, so the t.OJUG.org build says
+t.OJUG.org. For "welcome to write", the contact is the same N3PAY QRZ link the About page uses. The
+page links to the About page for the notice-and-objection policy and for citing, and to Editions.
+The three approaches are told as "an old story", not as history.
+**Files:** `saturday-night-live.qmd`, `_quarto.yml`, `claude-log.md`.
+**Checked:** `make check`: 0 errors. `make` and `make SITE=ojug` build. `_site/saturday-night-live.html`
+exists, the navbar links to it, and the OJUG build shows t.OJUG.org.
+
 ### Open items after session 10
 - Unchanged from session 8.

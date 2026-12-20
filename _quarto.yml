@@ -7,6 +7,7 @@ project:
     - articles.qmd
     - editions.qmd
     - about.qmd
+    - saturday-night-live.qmd
     - downloads.qmd
     - 404.qmd
     - "a/*/index.qmd"
@@ -39,6 +40,8 @@ website:
         text: Downloads (PDF)
       - href: about.qmd
         text: About & citing
+      - href: saturday-night-live.qmd
+        text: The Saturday Night Live model
     right:
       - icon: rss
         href: articles.xml
