@@ -943,3 +943,15 @@ records. It is the user's own entry, and the user supplied the image.
 **Checked:** T8 renders by itself (`-M draft:false`) with no warnings. The HTML has the image and
 its alt text. The PDF is 3 pages with 1 image, and a page image showed the callout, screenshot
 and "Figure 1" caption laid out properly. `make`: 0 errors, and T8 is still not deployed.
+
+### 5. Add T8 to edition 1; commit, push, deploy
+
+**Request:** "Add T8 to edition 1, commit and push then run `make deploy`"
+**Done:** Appended T8 to `articles` in `editions/edition-1.json`, and added "GMRS as a first step
+toward a ham license (Aaron KC0WIH)" to the edition intro, just before the ICYMI mention.
+**Decisions:** Updated the intro too, because it lists every article. Kept the `articles` array on
+one line, as before.
+**Files:** `editions/edition-1.json`, `claude-log.md`.
+**Checked:** `make`: built 16 files, edition PDF is 29 pages. `make check`: 0 errors (warnings:
+T7 and T8 are still `draft`). T8 appears on the edition 1 page. Then committed, pushed and ran
+`make deploy` (result below).
