@@ -197,6 +197,47 @@ def check() -> int:
     return 1 if errors else 0
 
 
+# Callsigns: one or two letters, a digit, then one to four letters (KX0U, W0PYA, KF0ZGK, W1AW).
+# A slashed zero (Ø) counts as 0. Tokens of that shape that aren't callsigns go in NOT_CALLSIGNS.
+CALLSIGN_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{1,2}[0-9][A-Z]{1,4}(?![A-Za-z0-9])")
+NOT_CALLSIGNS = {
+    "A1A", "A2A", "A3E", "F1B", "F1D", "F2A", "F3E", "G3E", "J2A", "J2B", "J3E",  # emission designators
+    "C4FM", "P2P", "RT3S",  # a digital mode, peer-to-peer, a radio model
+}
+
+
+def callsigns_in(aid: str) -> set[str]:
+    """Callsigns in an article's title, subtitle, description and body (not its author line)."""
+    text = (ARTICLES / aid / "index.qmd").read_text(encoding="utf-8")
+    meta = front_matter(ARTICLES / aid / "index.qmd")
+    body = re.sub(r"^---\s*\n.*?\n---\s*\n", "", text, count=1, flags=re.S)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    text = "\n".join([str(meta.get(k) or "") for k in ("title", "subtitle", "description")] + [body])
+    return {c for c in CALLSIGN_RE.findall(text.replace("Ø", "0")) if c not in NOT_CALLSIGNS}
+
+
+def gen_callsigns(arts: dict[str, dict]) -> None:
+    """e/_callsigns.md: for every edition (newest first), its callsigns A–Z, each linked to QRZ.
+    editions.qmd includes it."""
+    out = []
+    for ed in reversed(load_editions()):
+        if held(ed, arts):
+            continue
+        where: dict[str, list[str]] = {}
+        for aid in ed["articles"]:
+            for c in callsigns_in(aid):
+                where.setdefault(c, []).append(aid)
+        links = [f'[{c}](https://www.qrz.com/db/{c} "In {", ".join(where[c])}")' for c in sorted(where)]
+        title = ed.get("title", f"Edition {ed['_n']}")
+        out.append(f"### [{title}](e/{ed['_n']}/index.qmd) {{.unlisted}}\n\n"
+                   + (f"::: {{.callsign-list}}\n{chr(10).join(f'- {x}' for x in links)}\n:::\n" if links
+                      else "No callsigns.\n"))
+    page = ("<!-- GENERATED from editions/*.json and the articles by tools/editions.py — do not edit. -->\n\n"
+            + "\n".join(out))
+    (EDITION_PAGES / "_callsigns.md").write_text(page, encoding="utf-8")
+    print(f"wrote e/_callsigns.md ({len(out)} editions)")
+
+
 def gen() -> int:
     arts = load_articles()
     for ed in load_editions():
@@ -267,6 +308,7 @@ Every article has a permanent ID. To find one again, go to `{HOST}/a/<ID>/`.
         )
         print(f"wrote {out_dir.relative_to(ROOT)}/index.qmd ({len(ed['articles'])} articles)")
     gen_downloads(arts)
+    gen_callsigns(arts)
     return 0
 
 

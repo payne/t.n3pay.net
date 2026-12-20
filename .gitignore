@@ -2,6 +2,7 @@
 /_site/
 /_site-*/
 /e/*/index.qmd
+/e/_callsigns.md
 /downloads.qmd
 **/*.quarto_ipynb
 **/index_files/

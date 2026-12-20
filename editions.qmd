@@ -2,6 +2,7 @@
 title: "Editions"
 toc: false
 listing:
+  id: edition-list   # placed by the ::: {#edition-list} div below
   contents: "e/*/index.qmd"
   type: table
   sort: "edition desc"
@@ -15,3 +16,13 @@ listing:
 
 An edition is a curated set of articles, defined by `editions/edition-<N>.json`. Each edition has
 a web page at `{{< meta pub.host >}}/e/<N>/` and a single printable PDF.
+
+::: {#edition-list}
+:::
+
+## Callsigns in each edition
+
+Every callsign mentioned in an edition's articles, A to Z. Each links to its page on
+[QRZ.com](https://www.qrz.com). Point at one to see which articles mention it.
+
+{{< include e/_callsigns.md >}}

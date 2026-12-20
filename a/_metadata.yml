@@ -9,6 +9,7 @@ format:
         href: index.pdf
         icon: file-pdf
     appendix-cite-as: [display, bibtex]
+    include-after-body: ../includes/text-search.html   # search field (find in article)
   typst:
     papersize: us-letter
     margin:

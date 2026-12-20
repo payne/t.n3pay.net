@@ -1,0 +1,246 @@
+<!--
+  text-search.html: a visible search field for the Articles page and every article page.
+  Included with include-after-body by articles.qmd and a/_metadata.yml (HTML only).
+
+  * Articles page: searches the full text of every article (Quarto's search.json) and lists
+    the matching articles with snippets. Each result links to the article with ?find=<term>.
+  * Article page: finds and highlights the term in this article, with previous/next and a
+    match count, and links to the same search across all articles.
+  Matching is plain, case-insensitive text (good for callsigns like KX0U); Ø matches 0.
+-->
+<script>
+(function () {
+  "use strict";
+  var main = document.getElementById("quarto-document-content");
+  if (!main) return;
+  var offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+  var root = offsetMeta ? offsetMeta.getAttribute("content") : "./";
+  var isArticle = /\/a\/T\d+\/(index\.html)?$/.test(location.pathname);
+  var params = new URLSearchParams(location.search);
+  var initial = (params.get("find") || "").trim();
+
+  // Case-insensitive, and a slashed zero (Ø) matches 0, as callsigns are written both ways.
+  // Each character folds to one character, so positions in the folded text match the original.
+  function fold(s) { return s.toLowerCase().replace(/\u00f8/g, "0"); }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // The search box itself.
+  var box = el("form", "tsearch");
+  box.setAttribute("role", "search");
+  box.addEventListener("submit", function (ev) { ev.preventDefault(); });
+  var label = el("label", "tsearch-label",
+    isArticle ? "Find in this article" : "Search inside all articles");
+  var input = el("input", "form-control tsearch-input");
+  input.type = "search";
+  input.id = "tsearch-input";
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.placeholder = "Callsign, name, or any word";
+  label.htmlFor = input.id;
+  var row = el("div", "tsearch-row");
+  row.appendChild(input);
+  box.appendChild(label);
+  box.appendChild(row);
+  var status = el("div", "tsearch-status");
+  status.setAttribute("aria-live", "polite");
+
+  function setUrl(term) {
+    var u = new URL(location.href);
+    if (term) u.searchParams.set("find", term); else u.searchParams.delete("find");
+    history.replaceState(null, "", u);
+  }
+
+  var timer = null;
+  function debounce(fn) {
+    return function () { clearTimeout(timer); timer = setTimeout(fn, 200); };
+  }
+
+  if (isArticle) {
+    // ---- Article page: highlight matches in this page ----
+    var prev = el("button", "btn btn-sm btn-outline-secondary", "▲");
+    var next = el("button", "btn btn-sm btn-outline-secondary", "▼");
+    prev.type = next.type = "button";
+    prev.title = "Previous match (Shift+Enter)";
+    next.title = "Next match (Enter)";
+    prev.setAttribute("aria-label", prev.title);
+    next.setAttribute("aria-label", next.title);
+    row.appendChild(prev);
+    row.appendChild(next);
+    var all = el("a", "tsearch-all", "Search all articles →");
+    box.appendChild(status);
+    box.appendChild(all);
+
+    var hits = [];
+    var current = -1;
+
+    function clear() {
+      main.querySelectorAll("mark.tsearch-hit").forEach(function (m) {
+        var parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+      hits = [];
+      current = -1;
+    }
+
+    function highlight(term) {
+      var needle = fold(term);
+      var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentElement;
+          if (!p || p.closest("script, style, .tsearch, mark.tsearch-hit")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return fold(n.nodeValue).indexOf(needle) >= 0
+            ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var text = node.nodeValue, lower = fold(text);
+        var frag = document.createDocumentFragment();
+        var pos = 0, i;
+        while ((i = lower.indexOf(needle, pos)) >= 0) {
+          if (i > pos) frag.appendChild(document.createTextNode(text.slice(pos, i)));
+          var m = el("mark", "tsearch-hit", text.slice(i, i + needle.length));
+          frag.appendChild(m);
+          hits.push(m);
+          pos = i + needle.length;
+        }
+        if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+
+    function go(step) {
+      if (!hits.length) return;
+      if (current >= 0) hits[current].classList.remove("tsearch-current");
+      current = (current + step + hits.length) % hits.length;
+      var m = hits[current];
+      m.classList.add("tsearch-current");
+      var d = m.closest("details");
+      while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      m.scrollIntoView({ block: "center", behavior: "smooth" });
+      status.textContent = (current + 1) + " of " + hits.length;
+    }
+
+    function run() {
+      var term = input.value.trim();
+      clear();
+      setUrl(term);
+      all.href = root + "articles.html" + (term ? "?find=" + encodeURIComponent(term) : "");
+      if (!term) { status.textContent = ""; return; }
+      highlight(term);
+      status.textContent = hits.length
+        ? hits.length + (hits.length === 1 ? " match" : " matches") + " — press Enter for the next"
+        : "No matches in this article. Try searching all articles.";
+    }
+
+    input.addEventListener("input", debounce(run));
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); clearTimeout(timer); if (!hits.length) run(); go(ev.shiftKey ? -1 : 1); }
+      if (ev.key === "Escape") { input.value = ""; run(); }
+    });
+    prev.addEventListener("click", function () { go(-1); });
+    next.addEventListener("click", function () { go(1); });
+
+    var header = document.getElementById("title-block-header");
+    if (header && header.parentNode) header.parentNode.insertBefore(box, header.nextSibling);
+    else main.insertBefore(box, main.firstChild);
+    all.href = root + "articles.html";
+    if (initial) { input.value = initial; run(); if (hits.length) go(1); }
+  } else {
+    // ---- Articles page: full-text search across every article ----
+    var results = el("ol", "tsearch-results list-unstyled");
+    box.appendChild(status);
+    box.appendChild(results);
+    var index = null;
+
+    function load() {
+      if (index) return Promise.resolve(index);
+      return fetch(root + "search.json").then(function (r) { return r.json(); }).then(function (data) {
+        var pages = {};
+        data.forEach(function (d) {
+          var m = /^a\/(T\d+)\//.exec(d.href);
+          if (!m) return;
+          var page = d.href.split("#")[0];
+          var p = pages[page] || (pages[page] = { id: m[1], href: page, title: d.title, parts: [] });
+          p.parts.push({ href: d.href, section: d.section || "", text: (d.title || "") + "\n" + (d.text || "") });
+        });
+        index = Object.keys(pages).map(function (k) { return pages[k]; });
+        index.sort(function (a, b) { return Number(b.id.slice(1)) - Number(a.id.slice(1)); });
+        return index;
+      });
+    }
+
+    function snippet(text, i, len) {
+      var start = Math.max(0, i - 60), end = Math.min(text.length, i + len + 60);
+      var li = el("li", "tsearch-snippet");
+      li.appendChild(document.createTextNode((start > 0 ? "…" : "") + text.slice(start, i).replace(/\s+/g, " ")));
+      li.appendChild(el("mark", null, text.slice(i, i + len)));
+      li.appendChild(document.createTextNode(text.slice(i + len, end).replace(/\s+/g, " ") + (end < text.length ? "…" : "")));
+      return li;
+    }
+
+    function run() {
+      var term = input.value.trim();
+      setUrl(term);
+      results.textContent = "";
+      if (!term) { status.textContent = ""; return; }
+      load().then(function (pages) {
+        if (input.value.trim() !== term) return;
+        var needle = fold(term);
+        var found = 0;
+        results.textContent = "";
+        pages.forEach(function (p) {
+          var count = 0, snips = [];
+          p.parts.forEach(function (part) {
+            var lower = fold(part.text), i = lower.indexOf(needle);
+            while (i >= 0) {
+              count++;
+              if (snips.length < 3) snips.push(snippet(part.text, i, needle.length));
+              i = lower.indexOf(needle, i + needle.length);
+            }
+          });
+          if (!count) return;
+          found++;
+          var li = el("li", "tsearch-result");
+          var a = el("a", null);
+          a.href = root + p.href + "?find=" + encodeURIComponent(term);
+          a.appendChild(el("span", "article-id-badge", p.id));
+          a.appendChild(document.createTextNode(" " + p.title));
+          li.appendChild(a);
+          li.appendChild(el("span", "tsearch-count", " — " + count + (count === 1 ? " match" : " matches")));
+          var ul = el("ul", "tsearch-snippets list-unstyled");
+          snips.forEach(function (s) { ul.appendChild(s); });
+          li.appendChild(ul);
+          results.appendChild(li);
+        });
+        status.textContent = found
+          ? found + (found === 1 ? " article mentions " : " articles mention ") + "“" + term + "”"
+          : "No article mentions “" + term + "”.";
+      }).catch(function () {
+        status.textContent = "Search isn't available right now.";
+      });
+    }
+
+    input.addEventListener("input", debounce(run));
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); clearTimeout(timer); run(); }
+      if (ev.key === "Escape") { input.value = ""; run(); }
+    });
+
+    var listing = document.querySelector(".quarto-listing");
+    if (listing && listing.parentNode) listing.parentNode.insertBefore(box, listing);
+    else main.appendChild(box);
+    if (initial) { input.value = initial; run(); }
+  }
+})();
+</script>

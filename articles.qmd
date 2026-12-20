@@ -1,6 +1,9 @@
 ---
 title: "All articles"
 toc: false
+format:
+  html:
+    include-after-body: includes/text-search.html   # full-text search field
 listing:
   contents: "a/*/index.qmd"
   type: table

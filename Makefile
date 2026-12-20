@@ -43,4 +43,4 @@ publish:                           ## mark drafts published when due (DATE=YYYY-
 	$(ED) publish $(DATE)
 
 clean:
-	rm -rf _site _site-* .quarto e/*/index.qmd downloads.qmd
+	rm -rf _site _site-* .quarto e/*/index.qmd e/_callsigns.md downloads.qmd

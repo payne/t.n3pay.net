@@ -798,5 +798,57 @@ exists, the navbar links to it, and the OJUG build shows t.OJUG.org.
 **Checked:** `make check`: 0 errors (warnings only that articles are still `draft`). `make` builds;
 `_site/e/1/index.html` shows December 31, 2026.
 
+### 2. Search field on the Articles page and article pages
+
+**Request:** "Add a search text field to both the https://t.n3pay.net/articles page and each HTML
+version of an article this way people can quickly search for things (like their callsigns)."
+**Done:** New `includes/text-search.html` (an inline script), included with `include-after-body`
+by `articles.qmd` and, for HTML only, by `a/_metadata.yml`. Styles in `styles/site.scss`.
+- Articles page: a "Search inside all articles" box above the listing. It searches the full text
+  of every article in Quarto's `search.json` and lists each matching article with its match count
+  and up to three snippets. Each result links to the article with `?find=<term>`.
+- Article pages: a "Find in this article" box under the title block. It highlights every match,
+  shows "1 of N", and Enter / ▼ / Shift+Enter / ▲ step through them (opening any `<details>`
+  that holds one). A "Search all articles →" link carries the term to the Articles page.
+- The term is kept in the address (`?find=`), so a search can be shared or bookmarked.
+**Decisions:** Plain case-insensitive substring matching, because callsigns are the main use and
+word stemming would get in the way. A slashed zero (Ø) matches 0, because T1 writes "KXØU".
+Used `?find=` and not `?q=`, so Quarto's own navbar search highlighting doesn't also run. The
+navbar search (magnifier icon) was left as is. The listing's own Filter box only searches the
+shown columns, so it stays too. Results are built with `textContent`, not `innerHTML`. The box is
+hidden when printing, and the Typst PDFs don't get it. Edition pages weren't asked for, so they
+don't have it.
+**Files:** `includes/text-search.html` (new), `articles.qmd`, `a/_metadata.yml`,
+`styles/site.scss`, `claude-log.md`.
+**Checked:** `make` and `make SITE=ojug`: 0 errors. Tested with headless Chromium on a local copy of
+`_site/`. `articles.html?find=KX0U` lists T3 and T1 with snippets. `a/T1/?find=KX0U` highlights 7
+matches ("1 of 7"), including "KXØU". A term that isn't there shows "No matches in this article".
+Screenshots looked right. The home page doesn't get the script.
+
+### 3. Callsigns for each edition on the Editions page
+
+**Request:** "For each edition listed on https://t.n3pay.net/editions include an alphabitized list
+of all callsigns mentioned. Each call sign should link to the person's QRZ page."
+**Done:** `make gen` (`tools/editions.py`, new `gen_callsigns`) now writes `e/_callsigns.md`.
+For each edition, newest first, it has a heading that links to the edition and lists the
+callsigns from its articles A to Z. Each one links to `https://www.qrz.com/db/<CALL>`, and its
+tooltip names the articles it's in. `editions.qmd` has a new section, "Callsigns in each
+edition", that includes the file. The listing now has `id: edition-list` and a placeholder div,
+so the editions table stays above the new section. Edition 1 lists 13: K6BP, KA0RG, KD0NMD,
+KF0HYZ, KF0ZGK, KX0U, N3PAY, N6JET, N6YXL, W0JJK, W0PYA, W1AW, W8ING.
+**Decisions:** Callsigns are found with a pattern (one or two letters, a digit, one to four
+letters), with Ø read as 0. Tokens of that shape that aren't callsigns (A1A, J2A, C4FM, P2P,
+RT3S, and other emission designators) are in `NOT_CALLSIGNS` in `tools/editions.py`. Add to it
+if a non-callsign shows up. The search covers each article's title, subtitle, description and
+body, but not its author line or HTML comments. So "Claude.ai as prompted by Matt N3PAY" alone
+doesn't add N3PAY. Station and repeater callsigns (W1AW, W0JJK) are listed too, because they're
+callsigns with QRZ pages. Held-back editions are skipped. The file is generated, so it's in
+`.gitignore` and removed by `make clean`. The list is only on the Editions page, as asked, and
+not on each edition's own page.
+**Files:** `tools/editions.py`, `editions.qmd`, `styles/site.scss`, `.gitignore`, `Makefile`,
+`README.md`, `claude-log.md`.
+**Checked:** `make` and `make SITE=ojug`: 0 errors. In `_site/editions.html` the table comes
+first, then the callsign section with 13 QRZ links. Checked in a headless Chromium screenshot.
+
 ### Open items after session 11
 - Unchanged from session 8.
