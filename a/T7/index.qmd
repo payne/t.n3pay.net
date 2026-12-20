@@ -8,7 +8,7 @@ author:
       literal: "Claude.ai as prompted by Matt N3PAY"
     url: https://n3pay.net
 date: 2026-12-19
-status: rough-draft
+status: draft
 draft: true
 categories: [ICYMI, Hams.com, license exams, Winlink, ARDOP, VARA, firmware, FOSS, M17, nets]
 description: >

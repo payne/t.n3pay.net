@@ -9,6 +9,7 @@ author:
     url: https://n3pay.net
 date: 2026-12-09
 status: draft
+draft: true
 categories: [MeshCore, LoRa, mesh, Nebraska Mesh, BBS]
 description: >
   MeshCore is a lightweight LoRa mesh for text messages. NebraskaMesh.net is the
@@ -95,10 +96,10 @@ through the OMA<>LNK, Daphne - Gretna, PT01, and ~JSR5 (DAD5) repeaters to N3PAY
 
 ## The N3PAY-BBS: a bulletin board on the mesh
 
-Room servers can store posts, but Matt wanted more, so node **N3PAY-BBS** runs
+Room servers can store posts, but Jim KX0U and Matt N3PAY wondered if more could be done, so node **N3PAY-BBS** runs
 [MeshCore-BBS](https://github.com/carsten-walther/MeshCore-BBS) by Carsten Walther. It is an
 MIT-licensed, store-and-forward bulletin board written in Python. It works differently from a room
-server, as @fig-bbs-path shows: the BBS is an ordinary **Companion** radio connected to a computer
+server, as @fig-bbs-path shows: the BBS is an ordinary **Companion** radio connected to a linux computer
 running the BBS software. You talk to it entirely through **direct messages** that start with `!`.
 
 ```{mermaid}
@@ -158,10 +159,18 @@ python app/main.py                                   # <3>
 3. For a node that stays up, use the systemd unit or the Docker image
    (`ghcr.io/carsten-walther/meshcore-bbs`) documented in the README.
 
-## Get on the mesh
+## Call to Action: Get on the mesh
 
-1. Buy a supported LoRa board and a **915 MHz** antenna.
+There's a fantastic opportunity at the upcoming AksarbenARC.org meeting on 8 January 2027.  James W8ING (and perhaps other NebraskaMesh.net users) will lead a discussion about MeshCore.
+
+### Get in on the fun!
+
+1. [Monitor traffic for free on the NebraskaMesh.net](https://analyzer.nebraskamesh.net/#/live) instance of [CoreScope](https://github.com/Kpa-clawbot/CoreScope).
+1. [Look at estimates of NebraskaMesh.net's coverage](https://oma.meshmapper.net/?preset=all&m=std&l=rep.rcov.nz&cm=std&lat=40.80801&lon=-96.69966&zoom=11.00).
+1. Buy a supported LoRa board and a **915 MHz** antenna.  N3PAY really likes his [Seeed Studio Wio Tracker L1 Pro](https://www.amazon.com/dp/B0H2GRDBFL).  There are dozens of choices out there.  I suggest you get the same one a friend recommends.
 2. Flash **Companion** firmware from the [MeshCore web flasher](https://meshcore.io/flasher).
 3. Enter the four Nebraska Mesh settings in the app, then save.
 4. Say hello on the public channel, then DM **N3PAY-BBS** with `!help`.
-5. Do you have a high spot? Nebraska Mesh has a [repeater guide](https://nebraskamesh.net/help/repeater.html).
+5. Do you have a high spot? Nebraska Mesh has a [repeater guide](https://nebraskamesh.net/help/repeater.html).  Matt N3PAY enjoy's his [SenseCAP Solar Node](https://www.amazon.com/dp/B0FMDHBWX8) that is named [N3PAY-R@110Pacific](https://analyzer.nebraskamesh.net/#/nodes/9bab4813).
+
+

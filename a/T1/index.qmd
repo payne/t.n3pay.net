@@ -9,6 +9,7 @@ author:
     url: https://n3pay.net
 date: 2026-12-09
 status: draft
+draft: true
 categories: [digital modes, CW, Fldigi, HF, Technician, nets]
 description: >
   Technicians can't use FT8 or PSK31 on 80, 40, or 15 meters, but they can use CW.

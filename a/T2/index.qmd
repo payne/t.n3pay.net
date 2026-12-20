@@ -9,6 +9,7 @@ author:
     url: https://n3pay.net
 date: 2026-12-09
 status: draft
+draft: true
 categories: [FOSS, firmware, DMR, M17, Baofeng, DM-32UV]
 description: >
   Community GPL firmware for the Baofeng DM-32UV adds M17, D-STAR, YSF, NXDN

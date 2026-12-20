@@ -9,6 +9,7 @@ author:
     url: https://n3pay.net
 date: 2026-12-10
 status: draft
+draft: true
 categories: [digital modes, RTTY, Fldigi, VHF, nets, ARRL]
 description: >
   Dudley KD0NMD demonstrated RTTY-45 on the 8 December TechNet, using Fldigi on 144.930 MHz
