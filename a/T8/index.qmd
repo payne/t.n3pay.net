@@ -62,7 +62,7 @@ at big-box stores. The big difference is what GMRS lets you do:
 ::: {.callout-tip title="Editor's note: a local GMRS net"}
 Every Friday at 8 p.m., Foster WSBR588 hosts a net on the
 [Bellevue, NE GMRS repeater](https://www.repeaterbook.com/gmrs/location_search.php?state_id=31&type=city&loc=Bellevue)
-at 462.600 MHz, tone 141.3 Hz. Once you're licensed, it's a good place for a first check-in.
+at 462.600 MHz, tone 141.3. Once you're licensed, it's a good place for a first check-in.
 :::
 
 ## One License, \$45, Ten Years—and the Whole Family Is Covered
