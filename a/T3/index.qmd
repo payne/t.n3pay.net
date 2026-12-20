@@ -11,7 +11,7 @@ date: 2026-12-09
 status: draft
 categories: [MeshCore, LoRa, mesh, Nebraska Mesh, BBS]
 description: >
-  MeshCore is a lightweight LoRa mesh for text messages. Nebraska Mesh is the
+  MeshCore is a lightweight LoRa mesh for text messages. NebraskaMesh.net is the
   volunteer network that carries it across the state, and N3PAY-BBS is a
   store-and-forward bulletin board you can reach on it.
 citation:
@@ -46,7 +46,7 @@ Separating the roles this way, where only repeaters relay traffic, is the main d
 from Meshtastic, in which every node can rebroadcast. MeshCore's README describes its goal as
 "lightweight multi-hop packet routing".
 
-## Nebraska Mesh
+## NebraskaMesh.net
 
 [Nebraska Mesh](https://nebraskamesh.net) is a "volunteer-run MeshCore LoRa network" across the state.
 Its slogan is *"Keep Nebraska connected, one node at a time."* For your node to hear anyone, it has to
@@ -81,7 +81,17 @@ Members chat on Discord, and the site lists events such as radios in the park an
 the mesh. They swap messages, test coverage, and see how far a few hundred milliwatts will
 go across Nebraska.
 
+::: {.callout-important title="Editor's note: draft"}
 **TODO:** one or two sentences from each.
+:::
+
+## How far does it go?
+
+It is easy to reach MeshCore devices in the Lincoln area, thanks to the
+[NebraskaMesh.net](https://nebraskamesh.net) network of repeaters. @fig-path shows one example.
+
+![The route shown after sending the `Path` command in the #lnktst channel: 4 hops and 61 miles,
+through the OMA<>LNK, Daphne - Gretna, PT01, and ~JSR5 (DAD5) repeaters to N3PAY.](MeshCorePath.jpg){#fig-path fig-align="center" width="45%" fig-alt="A dark MeshCore app map of the Omaha area. A blue line runs from the OMA<>LNK repeater near Waverly northeast through Daphne - Gretna and PT01, then back west to N3PAY. A banner reads 4 hops, 61 mi."}
 
 ## The N3PAY-BBS: a bulletin board on the mesh
 

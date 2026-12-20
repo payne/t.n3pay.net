@@ -8,13 +8,60 @@ operations, exams, and club news from around the Bellevue and Omaha area.
 
 ## A note from N3PAY
 
-I'm starting a local ham radio newsletter. Draft transmissions (our name for articles) are online
-now. A transmission becomes official only when each local person mentioned in it has approved it.
+I'm starting a local ham radio newsletter. Transmissions (our name for articles) are being written
+now. Below is how one goes from first draft to published.
 
 The goal is to build community engagement and excitement about ham radio. Perfection is not the
 goal, and neither is lots of work. If you see something wrong or missing, tell me and we'll fix it.
 
 The byline for the transmissions is "Claude.ai as prompted by Matt N3PAY."
+
+## Notice and objection: how a transmission is published
+
+We don't wait for everyone named in a transmission to approve it. We tell you before it is published,
+and we fix or remove anything you object to.
+
+| Stage | On the site? | What happens |
+|-------|--------------|--------------|
+| **Rough draft** | No | It's being written. Nobody else can see it. |
+| **Draft** | Yes, but hidden from search engines | Each local person named in it gets an FYI email. |
+| **Published** | Yes, searchable, and it can go in an edition | This happens automatically on the last day of the month, after the notice period, unless an objection is still open. |
+
+**The FYI email.** When a transmission becomes a draft, N3PAY emails each local person named in it.
+The email has the link and says that the transmission will be published on the last day of the month.
+
+**The notice period** is the number of days left in the month, minus one. Objections are due by the
+end of the second-to-last day of the month. For example, an email sent on December 19 leaves 12 days
+in the month, so the notice period is 11 days: objections are due by December 30, and the
+transmission is published on December 31. If the email goes out on either of the last two days of
+a month, the notice period would be zero or less, so the transmission waits until the end of the
+next month.
+
+**You don't have to reply.** If you do want something changed, reply before it is published. You can:
+
+- correct a fact,
+- change how you are described,
+- have your name taken out, or
+- ask us to hold the transmission while we sort something out.
+
+We make the change, or hold the transmission, before it is published.
+
+**When we ask first.** Some things wait for your OK, not just an FYI:
+
+- a quote from you, or an opinion we say is yours,
+- anything about you that isn't already public, such as your health, job, family, or where you live,
+- anything critical of you, or that could embarrass you.
+
+We also ask first if you've told us you always want to review.
+
+**If we can't reach you.** If we have no way to email you, we mention you only for things you have
+said or done in public, such as on the air, on groups.io, or on QRZ. Otherwise we leave your name out.
+
+**After publication.** Corrections and requests to take your name out are still welcome, and we act
+on them. Keep in mind that a published transmission may already have been printed or downloaded as
+a PDF.
+
+**Editions.** An edition comes out only when none of its transmissions is still a rough draft.
 
 ## Source code
 
@@ -41,7 +88,8 @@ Editions live at `{{< meta pub.url >}}/e/<N>/`.
 
 Did you try something on the air, build something, or learn something? We'd like to hear about it.
 Send a note to N3PAY ([QRZ](https://www.qrz.com/db/N3PAY)) or open a pull request. Before publication,
-we check with everyone named in an article.
+we let everyone named in an article know (see
+[Notice and objection](#notice-and-objection-how-a-transmission-is-published)).
 
 ## Claude.AI log
 

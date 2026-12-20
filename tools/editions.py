@@ -8,8 +8,11 @@
   check  validate article IDs and editions/edition-*.json
   gen    write e/<N>/index.qmd for every edition (run before `quarto render`)
   pdf    merge the rendered cover and article PDFs into <output-dir>/e/<N>/<slug>-edition-<N>.pdf
-  redirects  write _site/a/T01/, T001/, T0001/ … pages that redirect to the real /a/T1/
+  redirects  write _site/a/T01/, T001/, T0001/ … pages that redirect to the real /a/T1/,
+             remove rough drafts and held-back editions from the output, and write _headers
   new    allocate the next article ID and create a/<ID>/index.qmd
+  publish [YYYY-MM-DD]  set status: published on every draft that is due (see publish_date);
+         the date defaults to today in Omaha. Run daily by .github/workflows/publish.yml.
 
 editions/edition-<N>.json is the single source of truth for what is in an edition.
 
@@ -18,12 +21,14 @@ $QUARTO_PROFILE, read from _quarto-<profile>.yml. The default is profile.default
 """
 from __future__ import annotations
 
+import calendar
 import datetime as dt
 import json
 import os
 import re
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import yaml
 
@@ -94,9 +99,69 @@ def load_editions() -> list[dict]:
     return sorted(eds, key=lambda d: d["_n"])
 
 
+STATUSES = ("rough-draft", "draft", "published")
+
+
+def is_rough(meta: dict) -> bool:
+    """Rough drafts are not deployed. Quarto skips them because they also set draft: true."""
+    return meta.get("status") == "rough-draft"
+
+
+def held(ed: dict, arts: dict[str, dict]) -> bool:
+    """An edition is held back (not deployed) while any of its articles is a rough draft."""
+    return any(is_rough(arts.get(a, {})) for a in ed["articles"])
+
+
+TZ = "America/Chicago"   # "the last day of the month" means in Omaha
+
+
+def month_end(d: dt.date) -> dt.date:
+    return d.replace(day=calendar.monthrange(d.year, d.month)[1])
+
+
+def publish_date(notified: dt.date) -> dt.date:
+    """Notice-and-objection policy (About page): the notice period is the number of days left in
+    the month minus one, and publication is on the last day of the month. If that period would
+    be zero or less (FYI sent on either of the last two days), it waits until the next month's end."""
+    end = month_end(notified)
+    if (end - notified).days - 1 >= 1:
+        return end
+    return month_end(end + dt.timedelta(days=1))
+
+
+def has_todo(aid: str) -> bool:
+    return "TODO" in (ARTICLES / aid / "index.qmd").read_text(encoding="utf-8")
+
+
 def check() -> int:
     errors, warnings = [], []
     arts = load_articles()
+    today = dt.datetime.now(ZoneInfo(TZ)).date()
+    for aid, meta in arts.items():
+        status = meta.get("status", "published")
+        if status not in STATUSES:
+            errors.append(f"{aid}: status '{status}' must be one of {', '.join(STATUSES)}")
+        if (status == "rough-draft") != (meta.get("draft") is True):
+            errors.append(f"{aid}: set 'draft: true' exactly when status is rough-draft "
+                          f"(status is '{status}', draft is {meta.get('draft')!r})")
+        notified, hold = meta.get("notified"), meta.get("hold", False)
+        if "notified" in meta and (not isinstance(notified, dt.date) or isinstance(notified, dt.datetime)):
+            errors.append(f"{aid}: notified must be a date like 2026-12-19 (got {notified!r})")
+            notified = None
+        if not isinstance(hold, bool):
+            errors.append(f"{aid}: hold must be true or false (got {hold!r})")
+        if status == "rough-draft" and notified:
+            errors.append(f"{aid}: a rough draft can't have 'notified'; set status: draft first")
+        if status == "draft":
+            if not notified:
+                warnings.append(f"{aid}: draft has no 'notified' date, so it won't be published automatically")
+            elif hold is True:
+                warnings.append(f"{aid}: on hold; it won't be published until 'hold' is removed")
+            else:
+                when = publish_date(notified)
+                todo = " (but it still has a TODO, which blocks it)" if has_todo(aid) else ""
+                warnings.append(f"{aid}: will be published on {when}{todo}" if when > today
+                                else f"{aid}: was due on {when}; run `make publish`{todo}")
     for qmd in sorted(ARTICLES.glob("T*/index.qmd")):
         meta = front_matter(qmd)
         aid = str(meta.get("article-id", ""))
@@ -122,6 +187,8 @@ def check() -> int:
                 errors.append(f"{ed['_file']}: unknown article {aid}")
             elif arts[aid].get("status", "published") != "published":
                 warnings.append(f"{ed['_file']}: {aid} is still '{arts[aid]['status']}'")
+        if held(ed, arts):
+            warnings.append(f"{ed['_file']}: held back (not deployed) while it contains a rough draft")
     for w in warnings:
         print("warning:", w)
     for e in errors:
@@ -145,6 +212,7 @@ def gen() -> int:
             "edited-by": ed.get("editor", ""),
             "article-count": len(ed["articles"]),
             "toc": False,
+            **({"draft": True} if held(ed, arts) else {}),
             "format": {
                 "html": {"format-links": False, **({"include-in-header": {"text": '<meta name="robots" content="noindex">'}}
                          if any(arts[x].get("status", "published") != "published" for x in ed["articles"]) else {})},
@@ -209,6 +277,8 @@ def gen_downloads(arts: dict[str, dict]) -> None:
 
     ed_rows = []
     for ed in reversed(load_editions()):
+        if held(ed, arts):
+            continue
         n = ed["_n"]
         ids = ", ".join(f"[{a}](a/{a}/index.qmd)" for a in ed["articles"])
         ed_rows.append(
@@ -217,6 +287,8 @@ def gen_downloads(arts: dict[str, dict]) -> None:
         )
     art_rows = []
     for aid, m in sorted(arts.items(), key=lambda kv: -int(kv[0][1:])):
+        if is_rough(m):
+            continue
         status = m.get("status", "published")
         flag = "" if status == "published" else f" [{status}]{{.status-draft}}"
         art_rows.append(
@@ -263,6 +335,9 @@ def pdf() -> int:
     rc = 0
     for ed in load_editions():
         n = ed["_n"]
+        if held(ed, arts):
+            print(f"edition {n}: held back (contains a rough draft); no PDF")
+            continue
         cover = SITE / "e" / str(n) / "index.pdf"
         parts = [(f"Edition {n}: contents", cover)] + [
             (f"{aid} · {arts[aid].get('title', '')}", SITE / "a" / aid / "index.pdf")
@@ -304,7 +379,9 @@ def redirects() -> int:
     """Zero-padded spellings (T01, T001, T0001) forward to the real page, so a mistyped
     citation still lands. Only up to four digits; nobody pads further than that."""
     count = 0
-    for aid in load_articles():
+    for aid, meta in load_articles().items():
+        if is_rough(meta):
+            continue
         n = aid[1:]
         url = f"{BASE_URL}/a/{aid}/"
         for width in range(len(n) + 1, 5):
@@ -315,8 +392,23 @@ def redirects() -> int:
             (alias / "index.html").write_text(REDIRECT.format(aid=aid, url=url, name=NAME), encoding="utf-8")
             count += 1
     print(f"wrote {count} redirect pages for zero-padded IDs")
+    prune_held()
     cloudflare_files()
     return 0
+
+
+def prune_held() -> None:
+    """Quarto's draft-mode leaves an empty HTML stub and still renders the full PDF for a draft.
+    Remove the whole output folder of every rough draft and held-back edition, so none of it
+    is deployed (the URL is then a 404)."""
+    import shutil
+
+    arts = load_articles()
+    gone = [SITE / "a" / aid for aid, m in arts.items() if is_rough(m)]
+    gone += [SITE / "e" / str(ed["_n"]) for ed in load_editions() if held(ed, arts)]
+    for d in gone:
+        shutil.rmtree(d, ignore_errors=True)
+    print(f"removed {len(gone)} rough-draft / held-back folders from {SITE.name}/")
 
 
 def cloudflare_files() -> None:
@@ -327,6 +419,8 @@ def cloudflare_files() -> None:
     arts = load_articles()
     redirects, headers = [], []
     for aid in sorted(arts, key=lambda a: int(a[1:])):
+        if is_rough(arts[aid]):
+            continue
         n = aid[1:]
         for width in range(len(n) + 1, 5):
             alias = f"T{n.zfill(width)}"
@@ -335,6 +429,8 @@ def cloudflare_files() -> None:
         if arts[aid].get("status", "published") != "published":
             headers += [f"/a/{aid}/*", "  X-Robots-Tag: noindex", ""]
     for ed in load_editions():
+        if held(ed, arts):
+            continue
         if any(arts.get(a, {}).get("status", "published") != "published" for a in ed["articles"]):
             headers += [f"/e/{ed['_n']}/*", "  X-Robots-Tag: noindex", ""]
     (SITE / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
@@ -353,7 +449,11 @@ author:
       literal: "Claude.ai as prompted by Matt N3PAY"
     url: https://n3pay.net
 date: {date}
-status: draft
+status: rough-draft   # rough-draft (not deployed) → draft (public, noindex) → published
+draft: true           # keep exactly while status is rough-draft; `make check` enforces this
+# When it becomes a draft: remove draft: true, set status: draft, send the FYI emails, then add
+#   notified: YYYY-MM-DD   (date the emails went out; it is published automatically when due)
+#   hold: true             (only while an objection is open)
 categories: []
 description: >
   One or two sentences for listings and link previews.
@@ -382,9 +482,36 @@ def new() -> int:
     return 0
 
 
+def publish(today: str | None = None) -> int:
+    """Set status: published on every draft whose publish_date has come, unless it is on hold or
+    still has a TODO. Changes only the status line, so the rest of the front matter is untouched."""
+    day = dt.date.fromisoformat(today) if today else dt.datetime.now(ZoneInfo(TZ)).date()
+    done = []
+    for aid, meta in sorted(load_articles().items(), key=lambda kv: int(kv[0][1:])):
+        notified = meta.get("notified")
+        if meta.get("status") != "draft" or not isinstance(notified, dt.date) or meta.get("hold") is True:
+            continue
+        if publish_date(notified) > day:
+            continue
+        if has_todo(aid):
+            print(f"{aid}: due, but not published because it still has a TODO")
+            continue
+        qmd = ARTICLES / aid / "index.qmd"
+        text, n = re.subn(r"^status:[ \t]*draft[ \t]*(#.*)?$", "status: published", qmd.read_text(encoding="utf-8"),
+                          count=1, flags=re.M)
+        if n != 1:
+            print(f"{aid}: due, but no 'status: draft' line found to change")
+            continue
+        qmd.write_text(text, encoding="utf-8")
+        done.append(aid)
+        print(f"{aid}: published (notified {notified}, due {publish_date(notified)})")
+    print(f"{day}: {len(done)} article(s) published" + (f": {' '.join(done)}" if done else ""))
+    return 0
+
+
 if __name__ == "__main__":
-    cmds = {"check": check, "gen": gen, "pdf": pdf, "redirects": redirects, "new": new}
-    if len(sys.argv) != 2 or sys.argv[1] not in cmds:
+    cmds = {"check": check, "gen": gen, "pdf": pdf, "redirects": redirects, "new": new, "publish": publish}
+    if len(sys.argv) not in (2, 3) or sys.argv[1] not in cmds or (len(sys.argv) == 3 and sys.argv[1] != "publish"):
         print(__doc__)
         sys.exit(2)
-    sys.exit(cmds[sys.argv[1]]())
+    sys.exit(cmds[sys.argv[1]](*sys.argv[2:]))

@@ -82,11 +82,18 @@ whether you printed it alone or as part of an edition, and its page footer citat
 
 ## 5. Workflow
 
-1. `make new`: creates `a/TN/index.qmd` with `status: draft`.
+1. `make new`: creates `a/TN/index.qmd` with `status: rough-draft` and `draft: true` (not deployed).
 2. Write the article. `make preview` shows live HTML.
-3. **Consent check:** everyone named in the article (with their call sign) reviews it before
-   publication. Resolve every `TODO`.
-4. Change it to `status: published`.
+3. **Notice and objection** (see the About page): resolve every `TODO`, set `status: draft`, and
+   remove `draft: true`. Deploy, so the draft is online (noindex). Email an FYI to each local person
+   named in it, then add `notified: <date the emails went out>` and push. Quotes, attributed
+   opinions, non-public information, and anything critical need an explicit OK first.
+4. Publication is automatic: on the last day of the month, the daily workflow sets
+   `status: published` and deploys. The notice period is the days left in the month minus one, so
+   objections are due by the second-to-last day. If the emails go out on either of the last two
+   days of a month, publication waits until the next month's end. While an objection is open, set
+   `hold: true`. A draft with a `TODO` is never published automatically. `make check` lists when
+   each draft will be published.
 5. Add the ID to `editions/edition-N.json` when the edition is ready.
 6. `make deploy-all` to build and deploy both sites.
 
@@ -104,8 +111,10 @@ Contributions arrive by email, groups.io, or a pull request in the git repositor
   from `_quarto-ojug.yml`, so the cite box, BibTeX, PDF footers, sitemap, and feed all say
   t.ojug.org. An article therefore has two permalinks, one on each site, with the same ID.
 - Drafts are public so reviewers can read them, but they have `noindex` set until published.
-- Possible next step: run `make deploy` on each push to main from CI, using a Cloudflare API token
-  with Workers edit permission.
+- **Automatic publishing:** `.github/workflows/publish.yml` runs daily at 11:17 UTC. It runs
+  `make publish`, and if any draft was published, it builds and deploys both sites with a
+  Cloudflare API token (repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`),
+  then pushes the status change to main. Other changes are still deployed by hand.
 
 ## 7. Roadmap
 

@@ -514,3 +514,217 @@ merged edition PDF.
 ### Open items after session 7 (updated)
 - Same as above. In addition, Edition 1 now includes T7, so T7 must be reviewed before the
   edition is published.
+
+## Session 8: 2026-12-19
+
+### 1. Discuss the review policy for taking articles out of draft
+
+**Request:** "help me think about the policy to take articles out of draft. Is it really needed
+to get the approval of every local person mentioned? Would an FYI email to them when the article
+first goes from rough-draft status to draft status be enough?" The email would say the article is
+in draft and will be taken out of draft automatically at the end of the month.
+**Done:** Discussion only. Read the current rule (`CLAUDE.md`, `PLAN.md` section 5, the draft
+notes in T1–T7). Suggested a notice-and-objection policy with a minimum notice period, a short
+list of cases that still need an explicit OK, a record of who was notified and when, and a
+correction/takedown promise after publication. Pointed out that there is no `rough-draft` status
+today and that drafts are already deployed publicly (noindex), so people can see a draft before
+the FYI goes out.
+**Files:** `claude-log.md`.
+**Decisions:** None yet. The policy change is the user's call; no rules were edited.
+**Checked:** n/a (no code changes).
+
+### Open items after session 8
+- Same as after session 7.
+- Decide on the review policy (approval vs. FYI with an objection window). If it changes, update
+  `CLAUDE.md`, `PLAN.md`, the draft notes in the articles, and maybe `make check`.
+
+### 2. All articles set to rough-draft
+
+**Request:** "make all articles rough-draft status as part of session 8."
+**Done:** Changed `status: draft` to `status: rough-draft` in T1–T7. Also changed the template
+that `make new` uses (`tools/editions.py`), so new articles start as `rough-draft`.
+**Decisions:**
+- No build code changed. The filter and `tools/editions.py` treat any status other than
+  `published` as unpublished, so `rough-draft` gets the same handling as `draft`: noindex meta
+  tag, `X-Robots-Tag` in `_headers`, the status label, and the `make check` warning.
+- `rough-draft` articles are still built and deployed (public, noindex). Leaving them out of the
+  build was only suggested in item 1 and has not been decided.
+- Left the "Editor's note: draft" callout titles alone.
+**Files:** `a/T1/index.qmd` to `a/T7/index.qmd`, `tools/editions.py`, `claude-log.md`.
+**Checked:** `make check` reports 0 errors and warns that T1, T2, T3 and T7 in edition 1 are
+'rough-draft'. `make` and `make SITE=ojug` built with 0 errors. `_site/_headers` lists all 7
+articles, T4's HTML has the noindex tag, and the articles page shows "rough-draft" 7 times.
+**Not done:** no deploy, no commit.
+
+### Open items after session 8 (updated)
+- Same as above. If the FYI policy is adopted, decide whether `rough-draft` articles are left out
+  of the deployed site, and update `CLAUDE.md` and `PLAN.md` to describe the new status.
+
+### 3. Notice-and-objection policy; rough drafts not deployed
+
+**Request:** "yes, add a notice and objection policy. Put all of this in the about page." The
+"yes" answered the question at the end of item 2: rough-draft articles are left out of the
+deployed site.
+**Done:**
+- `about.qmd`: new section "Notice and objection: how a transmission is published". It covers the
+  three stages (rough draft, draft, published), the FYI email when a transmission becomes a draft,
+  publication at the end of the month and at least 14 days after the email, what people can ask
+  for (correct, re-describe, remove their name, hold), the cases that need an explicit OK (quotes and
+  attributed opinions, non-public information, anything critical; anyone who asks to always
+  review), people we can't reach, corrections after publication, and editions. Rewrote the N3PAY
+  note, which said each person had to approve. Changed "Write for us" to link to the policy.
+- Rough drafts are not deployed. Each one also has `draft: true`, so Quarto leaves it out of
+  listings, search, the sitemap and the feed. Quarto's draft mode still writes an empty HTML stub
+  and the full Typst PDF, so the new `prune_held()` in `tools/editions.py` (run by `make redirects`,
+  the last step of `make`) deletes their output folders. That makes the URLs 404s.
+- An edition that contains a rough draft is held back. Its generated page gets `draft: true`, no
+  edition PDF is merged, it is left off the downloads page, and its output folder is deleted.
+  Rough drafts are also left off the downloads page, `_headers` and `_redirects`.
+- `make check`: error if `status` is not rough-draft, draft or published, or if `draft: true` is
+  not set exactly when the status is rough-draft. It warns when an edition is held back.
+- `make new` template: `status: rough-draft` and `draft: true`, with comments.
+- `CLAUDE.md`: the "everyone named must review" rule is replaced by the status ladder and the
+  notice-and-objection rule. `PLAN.md` (workflow) and `README.md` (deploy notes) updated to match.
+**Decisions:**
+- Used Quarto's `draft: true` (draft-mode gone is the default) rather than my own filtering of
+  listings, and kept `status` as the main field. `make check` keeps the two in step.
+- Hid whole editions, not just the rough-draft articles in them, so an edition never appears with
+  some of its contents missing.
+- 14 days as the minimum notice, as suggested in item 1.
+- Left the "Editor's note: draft" callouts in T1–T7 alone, even though they still say people
+  "should review before publishing".
+**Errors:** While testing the `make check` error, I ran `git checkout` on T6, which put it back to
+`status: draft`. I set it back to rough-draft and checked that all seven articles have
+`rough-draft` and `draft: true`.
+**Files:** `about.qmd`, `tools/editions.py`, `a/T1/index.qmd` to `a/T7/index.qmd`, `CLAUDE.md`,
+`PLAN.md`, `README.md`, `claude-log.md`.
+**Checked:** Clean `make` and `make SITE=ojug` builds exit 0, and `make check` reports 0 errors. A
+test that removed `draft: true` from T6 gave the expected error. Both output folders have no files
+under `a/` or `e/`. The sitemap, feed, listings and search have no T1–T7 entries. The home, articles
+and editions pages show "No matching items". The About page shows the policy on both sites. The only
+build warning ("couldn't recognize format, using default tabset rendering") also appears in a build
+of the previous commit.
+**Not done:** no deploy, no commit. The next `make deploy-all` will take T1–T7 and edition 1 off
+both live sites.
+
+### Open items after session 8 (final)
+- Same as after session 7, except that review by everyone named is replaced by the notice-and-
+  objection policy.
+- To bring a transmission back online: set `status: draft`, remove `draft: true`, send the FYI
+  emails, and record when they were sent (a `notified:` field was suggested but not added).
+- Edition 1 (T1, T2, T3, T7) stays held back until all four are at least drafts. Its December date
+  and "end of month" publication need a decision.
+- The "Editor's note: draft" callouts in T1–T7 still describe the old review rule.
+- The home and editions pages show "No matching items" while nothing is deployed.
+
+### 4. Notice period: days left in the month minus one
+
+**Request:** "Set the notice period to the number of days left in the month minus one."
+**Done:** Replaced the 14-day minimum with that rule in `about.qmd` (stage table, FYI email, and a
+new "notice period" paragraph with a worked example), `CLAUDE.md` and `PLAN.md`.
+**Decisions:**
+- Read "days left" as the days after the email (December has 31 days, so an email on Dec 19 leaves
+  12). Minus one makes the second-to-last day of the month the objection deadline, and publication
+  is on the last day. Example on the page: email Dec 19, 11-day notice period, objections due
+  Dec 30, published Dec 31.
+- If the email goes out on either of the last two days of a month, the rule gives 0 days or less.
+  I chose to have such a transmission wait until the end of the next month. The user didn't say
+  what to do in that case.
+**Files:** `about.qmd`, `CLAUDE.md`, `PLAN.md`, `claude-log.md`.
+**Checked:** `make` exits 0. The built About page has the worked example.
+**Not done:** no deploy, no commit.
+
+### Open items after session 8 (updated)
+- Same as the final list above. Edition 1: under the new rule, if its articles become drafts
+  and the emails go out by Dec 29, they can be published on Dec 31.
+
+### 5. Can JavaScript publish articles automatically?
+
+**Request:** "Can javascript be used to automatically "publish" articles by displaying them
+without me actively running `make deploy` or anything?"
+**Done:** Discussion only. Explained that browser JavaScript could show a draft after a date, but
+can't change the `X-Robots-Tag` header, the feed, the sitemap, listings, edition PDFs, or the
+DRAFT footer in article PDFs, and search engines may never see a noindex that JavaScript removes.
+Recommended a scheduled GitHub Actions workflow on the last day of each month that marks drafts
+published, commits, builds both sites, and deploys with a Cloudflare API token. It would need a
+`notified:` date and a `hold:` flag in front matter. Checked: no `.github/` folder exists yet, and
+the remote is GitHub (payne/t.n3pay.net).
+**Files:** `claude-log.md`.
+**Checked:** n/a.
+
+### 6. Automatic publishing with a scheduled GitHub workflow
+
+**Request:** "yes", to setting up the workflow from item 5, along with the `notified:` and `hold:`
+front matter fields and `make check` rules for them.
+**Done:**
+- `tools/editions.py`:
+  - `publish_date(notified)`: the last day of that month if the notice period (days left minus
+    one) is at least 1, otherwise the last day of the next month.
+  - `publish [YYYY-MM-DD]`: changes `status: draft` to `status: published` (only that line) on
+    every draft with a `notified:` date, no `hold: true`, no `TODO` in the file, and a
+    publication date on or before the given day. The day defaults to today in America/Chicago.
+  - `check` now errors on a `notified` that isn't a date, a `hold` that isn't true/false, and
+    `notified` on a rough draft. It also says when each draft will be published, or why it won't.
+  - The `make new` template has comments that explain `notified` and `hold`.
+- `Makefile`: `make publish` (`DATE=` to try a date).
+- `.github/workflows/publish.yml` (new). It runs daily at 11:17 UTC (5:17 a.m. CST) and can also be
+  started by hand. It runs `make publish`. If anything changed, it commits locally, installs
+  Quarto with mise, runs `make deploy-all` with the `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID` secrets, then pulls with rebase and pushes to main. A manual run with
+  "deploy" ticked deploys even when nothing is due.
+- `README.md` (new "Automatic publishing" section), `PLAN.md` (workflow steps 3–4; hosting),
+  `CLAUDE.md` (new rule: publishing is automatic; don't set `published` by hand unless asked).
+**Decisions:**
+- Runs daily rather than only on the last day, because cron can't name "the last day". It
+  publishes anything whose date has passed, so a missed run catches up the next day.
+- Deploys before pushing. If the deploy fails, nothing is pushed, and the next run tries again.
+- A `TODO` blocks automatic publishing, so an unfinished editor's note is never published.
+- Actions pinned to commit hashes (checkout v7.0.1, setup-uv v10.4.2, mise-action v5.6.2). The
+  published IDs go through an env variable, not straight into the shell command. Both changes fix
+  zizmor findings.
+**Checked:**
+- On a scratch copy of the articles (T4 Dec 19 with a TODO, T6 Dec 29, T5 Dec 30, T7 on hold, T3
+  rough draft with `notified`), `check` gave the expected warnings and the T3 error.
+  `publish 2026-12-30` changed nothing. `2026-12-31` published only T6, and T4 was blocked by its
+  TODO. `2027-01-31` published T5.
+- `publish_date` checked for Dec 19/29/30/31, Feb 26/27 2027 and Feb 27/28 2028 (leap year).
+- In the real repo: `make publish` published nothing, `make check` reports 0 errors, and `make`
+  and `make SITE=ojug` build.
+- The workflow YAML parses. zizmor leaves one warning (artipacked): the checkout keeps its token
+  because the workflow pushes. That is intended.
+- The workflow itself has not run. It needs to be pushed and given the two secrets first.
+**Files:** `.github/workflows/publish.yml` (new), `tools/editions.py`, `Makefile`, `README.md`,
+`PLAN.md`, `CLAUDE.md`, `claude-log.md`.
+**Not done:** no commit, no push, no deploy, no secrets set.
+
+### Open items after session 8 (final, updated)
+- Add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, push, and do a
+  test run from the Actions tab with "deploy" ticked.
+- GitHub turns off scheduled workflows in a public repo after 60 days with no activity, and the
+  workflow commits only when it publishes. Check that it is still enabled if the repo goes quiet.
+- Remaining items from the earlier lists: Edition 1 (T1, T2, T3, T7) is held until all four are at
+  least drafts; the "Editor's note: draft" callouts still describe the old rule and contain TODOs,
+  which also block automatic publishing; the home and editions pages are empty while nothing is
+  deployed.
+
+## Session 9: 2026-12-19
+
+### 1. T3: path map in "How far does it go?"
+
+**Request:** In T3's "How far does it go?" section, center the image `MeshCorePath.jpg`, with a note
+that MeshCore devices in the Lincoln area are easy to reach thanks to NebraskaMesh.net's network.
+The image is a screen grab of the result of the `Path` command in the #lnktst channel.
+**Done:** The empty section now has one sentence about reaching Lincoln-area devices through the
+NebraskaMesh.net repeaters, and a cross-referenced figure (`#fig-path`, `fig-align="center"`,
+`width="45%"`). The caption says it came from `Path` in #lnktst and gives what the screenshot shows:
+4 hops, 61 miles, through OMA<>LNK, Daphne - Gretna, PT01 and ~JSR5 (DAD5) to N3PAY. It has alt
+text too.
+**Decisions:** Width 45% because the screenshot is a tall phone image (591×1280). At full width it
+would fill more than a screen. The hop list and distance come from the screenshot only. Nothing
+else was added about range.
+**Files:** `a/T3/index.qmd`, `claude-log.md`. (`a/T3/MeshCorePath.jpg` was added by Matt.)
+**Checked:** `make` builds. In `_site/a/T3/index.html` the figure has the
+`quarto-figure-center` class, and the image is copied to `_site/a/T3/`. `make check`: 0 errors.
+
+### Open items after session 9
+- Unchanged from session 8.

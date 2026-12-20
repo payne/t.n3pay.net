@@ -20,7 +20,18 @@ Keep `claude-log.md` up to date in every session:
   t.n3pay.net in pages or articles.
 - Article IDs are `T<n>` with no leading zeros. The folder is `a/T<n>/`. `article-number` must equal n.
 - Editions are defined only by `editions/edition-<N>.json`. `e/<N>/index.qmd` is generated: don't edit it.
-- Don't publish an article until everyone named in it has reviewed it.
+- Article status: `rough-draft` (not deployed; also set `draft: true`, which `make check` enforces)
+  → `draft` (public, noindex) → `published`. Follow the notice-and-objection policy on the About
+  page (`about.qmd`). When an article becomes a `draft`, each local person named in it gets an FYI
+  email. The notice period is the number of days left in the month minus one (objections are due by
+  the second-to-last day). It is published on the last day of the month unless an objection is still
+  open. If the email goes out on either of the last two days of a month, it waits until the end of
+  the next month. Quotes, opinions attributed to someone, non-public information, and
+  anything critical of someone need that person's explicit OK. An edition is held back while any of
+  its articles is a `rough-draft`.
+- Publishing is automatic: a draft with `notified: YYYY-MM-DD` and no `hold: true` or `TODO` is set
+  to `published` by `make publish`. The daily `.github/workflows/publish.yml` runs it and deploys.
+  Don't set `status: published` by hand unless asked.
 - Articles are attributed to "Claude.ai as prompted by Matt N3PAY". In front matter, use
   `author: - name: {literal: "Claude.ai as prompted by Matt N3PAY"}` so citation tools don't split
   the name. `make new` does this. Edition `editor` stays "Matt N3PAY".

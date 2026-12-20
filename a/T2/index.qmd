@@ -23,10 +23,9 @@ citation:
 # cross-referenced tables (@tbl-modes), footnotes, and callouts.
 ---
 
-::: {.callout-important title="Editor's note: draft"}
+::: {.callout-important title="Editor's note"}
 Most of the facts below come from the project's own pages and from N3PAY's blog post
-[@n3pay_blog]. **TODO:** add Devin N6YXL's and Matt N3PAY's own on-air results: which modes
-you've used, through which repeaters or hotspots, and any problems.
+[@n3pay_blog]. 
 :::
 
 ## A cheap radio with a surprising second life
@@ -40,7 +39,7 @@ can receive airband AM [@dm32flasher].
 Two local hams have been trying it out. **Devin, N6YXL**, and **Matt, N3PAY**, have both been
 using DM-32UVs. Matt wrote up the firmware on his blog [@n3pay_blog].
 
-**TODO (Devin):** a short quote about why you picked this radio and what you've done with it.
+When you see Devin, ask him about why he picked this radio and what he's done with it.
 
 ## What's in the firmware, and how solid is it?
 
@@ -93,9 +92,7 @@ encryption on services where it is allowed. Don't use it on amateur frequencies.
 
 ## Local angle: where can you use these modes?
 
-**TODO:** Add a short table of local repeaters, reflectors, and hotspots for each mode: local
-DMR repeaters and talkgroups, M17 reflectors people actually use, and YSF rooms. Should we have a
-monthly "M17 night"?
+A search on [RepeaterBook.com](https://www.repeaterbook.com/search/radius_result.php?service=amateur&inputMode=location&city=68144&lat=&long=&distance=50&Dunit=m&band%5B%5D=4&band%5B%5D=16&freq=&mode%5B%5D=2&mode%5B%5D=4&mode%5B%5D=8&mode%5B%5D=32&mode%5B%5D=64&status_id=%25) shows almost 30 repeaters in our area that use digital modes.  Modes include DMR, D-STAR, YSF, and P-25.
 
 ## References
 

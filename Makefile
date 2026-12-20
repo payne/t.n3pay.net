@@ -8,7 +8,7 @@ SITES := n3pay ojug
 export QUARTO_PROFILE := $(SITE)
 WRANGLER_ENV := $(if $(filter n3pay,$(SITE)),,--env $(SITE))
 
-.PHONY: all check gen render pdf redirects preview new deploy deploy-all clean
+.PHONY: all check gen render pdf redirects preview new publish deploy deploy-all clean
 
 all: check gen render pdf redirects ## full build into _site/
 
@@ -38,6 +38,9 @@ deploy-all:                        ## build and deploy every site, one after the
 
 new:                               ## allocate next article ID
 	$(ED) new
+
+publish:                           ## mark drafts published when due (DATE=YYYY-MM-DD to try a date)
+	$(ED) publish $(DATE)
 
 clean:
 	rm -rf _site _site-* .quarto e/*/index.qmd downloads.qmd

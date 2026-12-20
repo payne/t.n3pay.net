@@ -62,6 +62,25 @@ Cloudflare account. You need to be logged in with `npx wrangler login`.
   drafts. Draft HTML pages also carry a robots meta tag. Set `status: published` and redeploy to let
   search engines index them.
 
+`rough-draft` articles (`status: rough-draft` plus `draft: true`) are not deployed at all. They are
+left out of listings, search, the sitemap and the feed. `make` deletes their output folders, and also
+the folders of any edition that contains one. `make preview` still shows them while you write.
+
+## Automatic publishing
+
+A draft with `notified: YYYY-MM-DD` (the date the FYI emails went out) is published on the last
+day of the month, following the notice-and-objection policy on the About page. `hold: true` stops
+it, and so does any `TODO` left in the article. `make check` shows each draft's publication date.
+
+- `make publish` changes `status: draft` to `status: published` on every draft that is due today
+  (Omaha time). `make publish DATE=2026-12-31` shows what a given day would do. It only edits files;
+  deploy afterwards.
+- `.github/workflows/publish.yml` runs `make publish` every day. When something is published, it
+  builds and deploys both sites, then pushes the change to main. It needs two repository secrets:
+  `CLOUDFLARE_API_TOKEN` (a token made from the "Edit Cloudflare Workers" template) and
+  `CLOUDFLARE_ACCOUNT_ID`. You can also start it from the Actions tab, and tick "deploy" to deploy
+  even when nothing is due.
+
 ## Key URLs
 
 | | |

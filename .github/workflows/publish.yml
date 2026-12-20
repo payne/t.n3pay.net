@@ -1,0 +1,81 @@
+# Notice-and-objection policy (About page), automated.
+#
+# Every day, `make publish` marks as published each draft whose notice period is over: it has a
+# `notified:` date, no `hold: true`, no TODO, and the publication date (the last day of the
+# month, in Omaha) has come. If anything was published, this builds and deploys both sites, then
+# pushes the status change to main.
+#
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   a token with the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  the account that owns the t-n3pay-net and t-ojug-org Workers
+#
+# Run it by hand from the Actions tab ("Run workflow"). Tick "deploy" to build and deploy even
+# when nothing is due.
+name: Publish due drafts
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 11:17 UTC every day: 5:17 a.m. CST in Omaha
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Build and deploy both sites even if nothing was published"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        # Keeps the token so the last step can push. No artifacts are uploaded.
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951   # v10.4.2
+
+      - name: Mark due drafts as published
+        id: pub
+        run: |
+          make publish
+          if git diff --quiet -- a/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            ids=$(git diff --name-only -- a/ | sed -E 's#a/(T[0-9]+)/.*#\1#' | sort -u | tr '\n' ' ')
+            echo "ids=${ids% }" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit locally (the build stamps the page with the last commit)
+        if: steps.pub.outputs.changed == 'true'
+        env:
+          IDS: ${{ steps.pub.outputs.ids }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Publish $IDS: notice period is over" \
+            -m "Done by .github/workflows/publish.yml under the notice-and-objection policy."
+
+      - name: Install Quarto (version pinned in mise.toml)
+        if: steps.pub.outputs.changed == 'true' || inputs.deploy
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01   # v5.6.2
+
+      - name: Build and deploy both sites
+        if: steps.pub.outputs.changed == 'true' || inputs.deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: make deploy-all
+
+      # Pushed only after a good deploy. If the deploy fails, nothing is pushed, and the next
+      # day's run publishes and tries again.
+      - name: Push the status change
+        if: steps.pub.outputs.changed == 'true'
+        run: |
+          git pull --rebase origin main   # in case someone pushed while this ran
+          git push origin HEAD:main

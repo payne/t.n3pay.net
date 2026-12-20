@@ -8,7 +8,8 @@ author:
       literal: "Claude.ai as prompted by Matt N3PAY"
     url: https://n3pay.net
 date: 2026-12-10
-status: draft
+status: rough-draft
+draft: true
 categories: [Winlink, VARA, Mercury, HF, digital modes, emcomm, open source]
 description: >
   RMS Radar is an unofficial map of Winlink gateways that you can filter by mode and band,

@@ -19,14 +19,8 @@ citation:
   id: T4
 ---
 
-::: {.callout-important title="Editor's note: draft"}
-Based on Dudley KD0NMD's groups.io announcement of the 8 December 2026 TechNet.
 
-**TODO:** 
-Perhaps add a screenshot of Fldigi's waterfall from the net, a link to Dudley's
-groups.io message, and which bulletins Dudley recommends (see the note under "Copy the ARRL
-bulletins"). Dudley KD0NMD should review before publishing.
-:::
+Based on [Dudley KD0NMD's groups.io announcement of the 8 December 2026 TechNet](https://bellevuearc.groups.io/g/main/topic/technet_tuesday_radio/122580018).
 
 > I will host a demonstration and discussion on RTTY - Radio Teletype - for the 8 Dec Technet
 > 8pm. Why is this important? The ARRL will send bulletins with RTTY rather than PSK31. I
@@ -68,8 +62,6 @@ code, the rest of the word comes out as the wrong set, so `ARRL` might print as 
 | Frequency | **144.930 MHz FM simplex** |
 | Software | [Fldigi](http://www.w1hkj.org/), **Op Mode → RTTY → RTTY-45** |
 | Host | Dudley, KD0NMD |
-
-**TODO:** how it went.
 
 ## Two ways to take part
 
@@ -151,8 +143,6 @@ among 45.45-baud Baudot (RTTY-45), BPSK31, and MFSK16. The order changes from da
 every mode is sent each time. RTTY-45 is a dependable mode to learn, but if a bulletin doesn't
 decode, check whether that slot is PSK31 or MFSK16. Fldigi decodes all three.
 
-**TODO (Dudley):** confirm the ARRL change you mentioned (RTTY rather than PSK31), and add a link
-to the announcement if there is one.
 :::
 
 ## Why it matters
