@@ -728,3 +728,31 @@ else was added about range.
 
 ### Open items after session 9
 - Unchanged from session 8.
+
+## Session 10: 2026-12-19
+
+### 1. Question: `status: draft` together with `draft: true`?
+
+**Request:** "Is it ok to have status: draft and draft: true? Or does status: draft imply draft: true"
+**Answer:** No, and no. `draft: true` is Quarto's own flag. It keeps the page from being rendered
+and deployed, so it must be set only for `rough-draft`. `status: draft` means public with noindex,
+so it must not have `draft: true`. `tools/editions.py` (`check`) enforces this: `draft: true`
+exactly when status is `rough-draft`.
+**Found:** T1, T2, T3, T4, T6 and T7 now all have `status: draft` with `draft: true` (T6 in an
+uncommitted change, as `True`), so `make check` reports 6 errors. Session 9 ended with 0 errors.
+Nothing was changed; the answer was given and the fix left to Matt.
+**Files:** `claude-log.md`.
+**Checked:** Ran `make check`.
+
+### 2. Remove `draft: true` from the drafts
+
+**Request:** "Remove all of the `draft: true`"
+**Done:** Deleted the `draft: true` line from T1, T2, T3, T4, T6 and T7, all `status: draft`.
+**Decisions:** Kept it in T5 because T5 is `status: rough-draft`, which needs it.
+**Files:** `a/T1/index.qmd`, `a/T2/index.qmd`, `a/T3/index.qmd`, `a/T4/index.qmd`,
+`a/T6/index.qmd`, `a/T7/index.qmd`, `claude-log.md`.
+**Checked:** `make check`: 0 errors. `make` builds. T1–T4, T6 and T7 are in `_site/a/`; T5 is not.
+`_headers` has 7 noindex paths.
+
+### Open items after session 10
+- Unchanged from session 8.

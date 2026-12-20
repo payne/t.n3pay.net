@@ -9,7 +9,6 @@ author:
     url: https://n3pay.net
 date: 2026-12-10
 status: draft
-draft: true
 categories: [NanoVNA, antennas, SWR, firmware, FOSS, test equipment]
 description: >
   DipStick is new GPL firmware that turns the NanoVNA-H4, and other NanoVNAs, into an

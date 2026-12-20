@@ -9,7 +9,6 @@ author:
     url: https://n3pay.net
 date: 2026-12-09
 status: draft
-draft: true
 categories: [MeshCore, LoRa, mesh, Nebraska Mesh, BBS]
 description: >
   MeshCore is a lightweight LoRa mesh for text messages. NebraskaMesh.net is the
