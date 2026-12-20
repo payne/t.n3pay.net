@@ -955,3 +955,5 @@ one line, as before.
 **Checked:** `make`: built 16 files, edition PDF is 29 pages. `make check`: 0 errors (warnings:
 T7 and T8 are still `draft`). T8 appears on the edition 1 page. Then committed, pushed and ran
 `make deploy` (result below).
+**Result:** Pushed as c5d49f9. `make deploy` uploaded 20 changed files (68 already there) to
+t.n3pay.net, Cloudflare version 7c620562-1b3d-4b20-8f72-bce311ad4e7a.
