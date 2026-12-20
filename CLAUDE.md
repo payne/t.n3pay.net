@@ -35,3 +35,6 @@ Keep `claude-log.md` up to date in every session:
 - Articles are attributed to "Claude.ai as prompted by Matt N3PAY". In front matter, use
   `author: - name: {literal: "Claude.ai as prompted by Matt N3PAY"}` so citation tools don't split
   the name. `make new` does this. Edition `editor` stays "Matt N3PAY".
+- Contributed articles keep the contributor's byline in the same form, e.g. T8:
+  `literal: "Gemini as prompted by Aaron KC0WIH"`. Keep their text; change only formatting, and
+  put questions in the editor's note.

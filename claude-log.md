@@ -852,3 +852,94 @@ first, then the callsign section with 13 QRZ links. Checked in a headless Chromi
 
 ### Open items after session 11
 - Unchanged from session 8.
+
+## Session 12: 2026-12-20
+
+### 1. T8 from Aaron KC0WIH's GMRS article
+
+**Request:** "Create the next article from ~/Downloads/kc0wih.md. Author is Aaron KC0WIH using
+Gemini."
+**Done:**
+- Read the file: a GMRS article ("GMRS Radio: The First Step on Your Amateur Radio Journey?") with
+  a five-step licensing sidebar and two sources (a Reddit thread and a Retevis blog post).
+- `make new` allocated T8. `a/T8/index.qmd`: author `literal: "Gemini as prompted by Aaron
+  KC0WIH"`, URL his QRZ page. Status `rough-draft` with `draft: true`. Dated 2026-12-20.
+  Categories GMRS, licensing, getting started, outdoors. I wrote the subtitle and description.
+- Kept Aaron's text word for word. Formatting changes only: dropped the bold on headings, turned
+  the quoted lists into plain lists, made the sidebar a callout, and kept the `\$` escapes so
+  Pandoc doesn't treat the dollar amounts as math. The Sources list is a plain list, not a
+  bibliography, because the text has no in-line citations.
+- Added an "Editor's note: draft" callout with TODOs. Its TODO also blocks automatic publishing.
+- `CLAUDE.md`: a new rule that contributed articles keep the contributor's byline in the same form
+  and their text, with questions going in the editor's note. `about.qmd`: the byline sentence now
+  says contributed transmissions name the contributor and the AI tool.
+**Decisions:**
+- Byline written as "Gemini as prompted by Aaron KC0WIH", to match the house form "Claude.ai as
+  prompted by Matt N3PAY". `literal` keeps citation tools from splitting the name.
+- The fee: a web search found that ARRL reports an FCC order released 3 Dec 2026 (FCC 26-85)
+  raising amateur application fees from \$35 to \$45, effective 30 days after Federal Register
+  publication. The search didn't confirm that GMRS is included or that the increase has taken
+  effect. I didn't change Aaron's "\$45". The TODO asks to confirm it, and to cite ARRL or the FCC
+  in place of the Reddit thread.
+- Not added to any edition.
+**Noticed:** Since session 8, the user's sessions 9–11 made T1–T7 drafts and put them in edition 1.
+So `make` now deploys T1–T7 (noindex) and removes only T8. `make check` warns that T1–T7 have no
+`notified` date, so none of them will be published automatically yet.
+**Files:** `a/T8/index.qmd` (new), `CLAUDE.md`, `about.qmd`, `claude-log.md`.
+**Checked:**
+- Rendered T8 by itself with `-M draft:false`, with no warnings. HTML: the byline, sidebar
+  callout, \$45 and \$4.50 render as text (no math), and the FRN Financial step shows its `|`
+  separators. PDF: 2 pages, with ROUGH-DRAFT in the footer.
+- Then `make` and `make SITE=ojug`: 0 errors, and T8's output folder is removed on both sites.
+**Not done:** no commit, no deploy, no email to Aaron.
+
+### Open items after session 12
+- Same as after session 11.
+- T8: confirm the GMRS fee and its effective date (\$35 or \$45), maybe replace the Reddit source,
+  and have Aaron KC0WIH check the layout. Then make it a draft, send the FYI, and add `notified:`.
+- T1–T7 need `notified:` dates once the FYI emails go out (the BARC notice), or they won't be
+  published automatically on 31 Dec.
+
+### 2. T8: editor's note about the Friday GMRS net
+
+**Request:** Add an editor's note to T8 saying that every Friday at 8 pm the Bellevue, NE GMRS
+repeater (462.600, tone 141.3, RepeaterBook link) has a net hosted by Foster WSBR588.
+**Done:** Added an "Editor's note: a local GMRS net" callout (tip style) right after the "What Is
+GMRS?" section, which ends with the repeater-access bullet. It links to RepeaterBook and suggests
+the net for a first check-in. Added a TODO line to the draft note: Foster WSBR588 is named, so
+Foster gets the FYI email too.
+**Decisions:**
+- Wrote "462.600 MHz, tone 141.3 Hz". I didn't check the repeater details against RepeaterBook;
+  they come from the user.
+- The Editions page callsign list (session 11) matches only amateur-style callsigns, so it won't
+  list a GMRS callsign like WSBR588. Not changed.
+**Files:** `a/T8/index.qmd`, `claude-log.md`.
+**Checked:** T8 renders by itself (`-M draft:false`) with no warnings. The callout, name, frequency
+and tone, and link are in the HTML. `make`: 0 errors, and T8 is still not deployed.
+
+### 3. Question: how to serve the site locally
+
+**Request:** "What is the make command to serve this site locally?"
+**Answer:** `make preview` (or `make preview SITE=ojug`), which runs `quarto preview` after
+`gen`. Quarto preview shows rough drafts too.
+**Files:** `claude-log.md`.
+
+### Open items after session 12 (updated)
+- As above. In addition, T8's FYI goes to both Aaron KC0WIH and Foster WSBR588.
+
+### 4. T8: second editor's note, about GMRS.app, with a screenshot
+
+**Request:** Add a second editor's note, in a different place, saying that https://gmrs.app looks
+up a GMRS call sign from a ham call sign or the other way round. Include the user's screenshot.
+**Done:** Copied the screenshot (1284×508 PNG of GMRS.app searching N3PAY, which shows WSBN258 and
+N3PAY for the same license holder) to `a/T8/gmrs-app-n3pay.png`. Added the callout "Editor's note:
+look up a GMRS call sign from a ham call sign" after the licensing sidebar, just before Sources.
+It sits there because step 5 of the sidebar is getting your new call sign. The note has a caption
+and alt text that transcribes the screenshot.
+**Decisions:** The first editor's note (the Friday net) stays after "What Is GMRS?", so the two
+notes are in different places. The screenshot shows N3PAY's name, city and ZIP from the public FCC
+records. It is the user's own entry, and the user supplied the image.
+**Files:** `a/T8/index.qmd`, `a/T8/gmrs-app-n3pay.png` (new), `claude-log.md`.
+**Checked:** T8 renders by itself (`-M draft:false`) with no warnings. The HTML has the image and
+its alt text. The PDF is 3 pages with 1 image, and a page image showed the callout, screenshot
+and "Figure 1" caption laid out properly. `make`: 0 errors, and T8 is still not deployed.

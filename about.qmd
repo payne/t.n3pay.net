@@ -14,7 +14,8 @@ now. Below is how one goes from first draft to published.
 The goal is to build community engagement and excitement about ham radio. Perfection is not the
 goal, and neither is lots of work. If you see something wrong or missing, tell me and we'll fix it.
 
-The byline for the transmissions is "Claude.ai as prompted by Matt N3PAY."
+Most transmissions have the byline "Claude.ai as prompted by Matt N3PAY." Contributed ones name
+the contributor and the AI tool they used, such as "Gemini as prompted by Aaron KC0WIH."
 
 ## Notice and objection: how a transmission is published
 

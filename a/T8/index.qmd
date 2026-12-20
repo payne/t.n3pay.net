@@ -1,0 +1,137 @@
+---
+article-id: T8
+article-number: 8
+title: "GMRS Radio: The First Step on Your Amateur Radio Journey?"
+subtitle: "No test, one license for the whole family, and a natural path to a ham ticket"
+author:
+  - name:
+      literal: "Gemini as prompted by Aaron KC0WIH"
+    url: https://www.qrz.com/db/KC0WIH
+date: 2026-12-20
+status: draft   # rough-draft (not deployed) → draft (public, noindex) → published
+# When it becomes a draft: remove draft: true, set status: draft, send the FYI emails, then add
+#   notified: YYYY-MM-DD   (date the emails went out; it is published automatically when due)
+#   hold: true             (only while an objection is open)
+categories: [GMRS, licensing, getting started, outdoors]
+description: >
+  GMRS needs no exam, and one license covers your immediate family for ten years. That makes it
+  an easy way to get family and friends on the air, and a stepping stone to amateur radio.
+# citation url and container-title come from the site profile (_quarto-<site>.yml).
+citation:
+  type: webpage
+  id: T8
+---
+
+::: {.callout-important title="Editor's note: draft"}
+Contributed by Aaron KC0WIH, written with Google Gemini. The text is Aaron's; only the formatting
+was changed for this site.
+
+**TODO:**
+
+* **The fee.** An FCC order released 3 December 2026 (FCC 26-85) raises the amateur application
+  fee from \$35 to \$45, effective 30 days after it is published in the Federal Register
+  ([ARRL](https://www.arrl.org/news/fcc-increases-amateur-application-fees-for-inflation)).
+  Confirm that the GMRS fee also rises to \$45 and when the increase takes effect. Until it does,
+  the fee is \$35 (about \$3.50 a year). Consider citing the ARRL story or the FCC order in place
+  of the Reddit thread.
+* Aaron KC0WIH to review the final layout.
+* Foster WSBR588 is named in the GMRS net note, so Foster gets the FYI email too.
+:::
+
+If you have ever wanted to get your family, friends, or outdoor crew into two-way radio without
+immediately asking everyone to study for a licensing exam, **GMRS (General Mobile Radio Service)**
+might be the best entry point available today. While most of us in the Bellevue Amateur Radio Club
+already enjoy the deep technical playground of ham radio, we also know that not every spouse, kid,
+neighbor, or hiking buddy is ready to memorize band plans and Ohm's Law just to stay in touch at a
+campground. That is exactly where GMRS shines.
+
+## What Is GMRS?
+
+GMRS is a licensed, UHF two-way radio service operating in the 462 MHz and 467 MHz range—sharing
+many of its channels with the license-free "blister-pack" FRS (Family Radio Service) radios you see
+at big-box stores. The big difference is what GMRS lets you do:
+
+* **Higher power:** Handheld GMRS radios can transmit up to 5 watts, while mobile and base units
+  can run up to 50 watts—far more punch than typical FRS walkie-talkies.
+* **Removable antennas:** Unlike FRS radios with permanently attached antennas, GMRS radios let you
+  upgrade to better whip or vehicle-mounted mag-mount antennas for dramatically improved
+  performance.
+* **Repeater access:** Just like our 2m and 70cm amateur repeaters, GMRS allows the use of
+  high-site repeaters to extend range across an entire town, valley, or trail system.
+
+::: {.callout-tip title="Editor's note: a local GMRS net"}
+Every Friday at 8 p.m., Foster WSBR588 hosts a net on the
+[Bellevue, NE GMRS repeater](https://www.repeaterbook.com/gmrs/location_search.php?state_id=31&type=city&loc=Bellevue)
+at 462.600 MHz, tone 141.3 Hz. Once you're licensed, it's a good place for a first check-in.
+:::
+
+## One License, \$45, Ten Years—and the Whole Family Is Covered
+
+Here is the part that usually surprises newcomers: getting a GMRS license requires **no test**. You
+simply register in the FCC's CORES system, submit an online application in the Universal Licensing
+System (ULS), and pay the **\$45 application fee**. Once granted, your license is good for
+**10 years** and covers you **and your immediate family members** regardless of age.
+
+For roughly \$4.50 a year, one household license puts everyone in your family on the air legally.
+(Note: friends outside your immediate family need their own license to transmit, except in an
+emergency.)
+
+## Built for Camping, Trails, and Outdoor Events
+
+Because it is simple to use and rugged, GMRS has become a favorite for real-world outdoor
+adventures:
+
+* **Camping and hiking:** When cell service drops out at state parks or in the backcountry, GMRS
+  keeps your group connected across campsites and trailheads.
+* **Road trips and off-roading:** Vehicle convoys and overlanding groups rely on GMRS to coordinate
+  stops, road hazards, and detours without fumbling with phones.
+* **Community events and neighborhood prep:** From coordinating family outings at busy parks to
+  having a reliable backup communications plan when the grid goes down, GMRS gives non-hams a
+  dependable tool they will actually keep charged and ready to use.
+
+## A Natural Stepping Stone to Amateur Radio
+
+Think of GMRS as the "gateway drug" to ham radio. When someone gets their first GMRS handheld and
+realizes how satisfying it is to make a crisp simplex contact, hit a local repeater, and learn basic
+radio etiquette—like identifying with a call sign—the curiosity almost always follows: *How far can
+I reach? What happens if I build my own antenna? What are those other frequencies?*
+
+Before long, that same person is asking about Technician exam study guides, sitting in on a local
+club meeting, and showing up at a Volunteer Examiner session ready to earn their first amateur
+radio ticket. For club members, encouraging family and friends to start with GMRS is a practical,
+low-friction way to build real radio confidence—and grow the next generation of amateur radio
+operators.
+
+::: {.callout-note title="Sidebar: How to Get Your GMRS License in 5 Quick Steps"}
+*Requirements: At least 18 years old, not a representative of a foreign government, and have a
+permanent personal email address handy (best done on a desktop browser).*
+
+1. **Create an FCC Account (CORES):** Go to the FCC Commission Registration System (CORES),
+   register a username (your email) and password, and verify your email.
+2. **Get Your FRN:** Log in to CORES, select **Register New FRN** as an **Individual**, and enter
+   your personal details (including SSN/TIN) to receive your 10-digit FCC Registration Number
+   (FRN). *(Already have an FRN from an amateur license? Skip to Step 3!)*
+3. **Submit the Application (ULS):** Log in to the FCC Universal Licensing System (ULS) License
+   Manager using your FRN and password. Click **Apply for a New License**, select
+   **ZA – General Mobile Radio Service (GMRS)** from the dropdown, complete the short
+   questionnaire, certify, electronically sign, and submit.
+4. **Pay the Fee (Within 10 Days):** Return to CORES, choose
+   **Manage Existing FRNs \| FRN Financial \| Bills and Fees**, click **FRN Financial** →
+   **View/Make Payments**, and pay the **\$45** fee.
+5. **Watch Your Email:** The FCC no longer mails paper licenses. Most GMRS call signs are granted
+   within **48–72 hours**—you'll get an email with your new call sign and a link to download your
+   PDF authorization from ULS.
+:::
+
+::: {.callout-tip title="Editor's note: look up a GMRS call sign from a ham call sign"}
+Once you have your GMRS call sign, try [GMRS.app](https://gmrs.app). Type in a ham call sign and it
+shows the same person's GMRS call sign, or type in a GMRS call sign to find their ham call sign.
+Here it is with N3PAY:
+
+![GMRS.app search for N3PAY, showing GMRS call sign WSBN258 and ham call sign N3PAY for the same license holder.](gmrs-app-n3pay.png){fig-alt="Screenshot of GMRS.app with N3PAY in the search box. Two result cards: WSBN258 (Payne, Matt, Omaha, NE 68124, ZA) and N3PAY (Payne, Matt, Omaha, NE 68124, HV G KF0OWB). Below them: Ever wondered if that ham is also on GMRS?"}
+:::
+
+## Sources
+
+1. [Amateur and other personal radio service application fee to rise to \$45](https://www.reddit.com/r/amateurradio/comments/1yc5xfv/amateur_and_other_personal_radio_service/)
+2. [How to Get a GMRS License in 2026 | 3 Easy Steps Guide - Retevis](https://www.retevis.com/blog/how-to-get-a-gmrs-license-3-easy-steps-guide)
