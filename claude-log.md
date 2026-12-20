@@ -786,3 +786,17 @@ exists, the navbar links to it, and the OJUG build shows t.OJUG.org.
 
 ### Open items after session 10
 - Unchanged from session 8.
+
+## Session 11: 2026-12-19
+
+### 1. Edition 1 publish date
+
+**Request:** "Set the publish date of the latest edition to Dec 31, 2026."
+**Done:** Changed `date` in `editions/edition-1.json` (the only edition) from 2026-12-15 to 2026-12-31.
+**Decisions:** Edited only the JSON; `e/1/index.qmd` is generated.
+**Files:** `editions/edition-1.json`, `claude-log.md`.
+**Checked:** `make check`: 0 errors (warnings only that articles are still `draft`). `make` builds;
+`_site/e/1/index.html` shows December 31, 2026.
+
+### Open items after session 11
+- Unchanged from session 8.
