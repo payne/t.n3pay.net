@@ -991,8 +991,28 @@ KC0WIH. Committed and pushed together with the fee footnote (item 1), then ran `
 **Files:** `a/T8/index.qmd`, `claude-log.md`.
 **Checked:** No "TODO" left in T8. `make check`: "T8: will be published on 2026-12-31", 0 errors.
 
+### 3. T5: editor's note pointing to Matt AL0R's comments
+
+**Request:** "In T5 add an editor's note that Matt AL0R makes excellent points about this article
+in https://bellevuearc.groups.io/g/main/message/8762"
+**Done:** Added a note callout, "Editor's note: reader comments", right after T5's draft note:
+"Matt AL0R makes excellent points about this article in a post to the Bellevue Amateur Radio
+Club's groups.io list", with the post linked.
+**Decisions:**
+- Made it a separate callout, not part of the draft note, so it stays when T5 is published.
+- Didn't read the post. Fetching it redirected to a groups.io check page, so it may be visible only
+  to list members. The note doesn't quote or summarize AL0R; "excellent points" is the editor's
+  view.
+- AL0R is now named in T5, so he should get the FYI email when T5's notices go out (T5's TODO
+  already says anyone named should review it).
+**Files:** `a/T5/index.qmd`, `claude-log.md`.
+**Checked:** `make`: 0 errors. The note and link are in the T5 HTML, and the note is in the PDF.
+`make check`: 0 errors. Not committed or deployed (not asked).
+
 ### Open items after session 13
 - As after session 12, except that T8 is now scheduled to publish on 2026-12-31 (notified
   2026-12-21). If Aaron KC0WIH or Foster WSBR588 objects by 12/30, add `hold: true`.
 - T8: the exact date the GMRS fee increase takes effect is still unconfirmed (footnote says
   "early 2027").
+- T5: send Matt AL0R the FYI email with T5's other notices. The note change is not yet committed
+  or deployed.

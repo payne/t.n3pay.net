@@ -35,6 +35,11 @@ citation:
 * Anyone named here should review the article before it's published.
 :::
 
+::: {.callout-note title="Editor's note: reader comments"}
+Matt AL0R makes excellent points about this article in
+[a post to the Bellevue Amateur Radio Club's groups.io list](https://bellevuearc.groups.io/g/main/message/8762).
+:::
+
 ## RMS Radar: an unofficial gateway map
 
 Winlink's official list of gateways is the RMS Channels page [@wl_channels]. **RMS Radar**
