@@ -1007,12 +1007,12 @@ Club's groups.io list", with the post linked.
   already says anyone named should review it).
 **Files:** `a/T5/index.qmd`, `claude-log.md`.
 **Checked:** `make`: 0 errors. The note and link are in the T5 HTML, and the note is in the PDF.
-`make check`: 0 errors. Not committed or deployed (not asked).
+`make check`: 0 errors. Then, at the user's "yes", committed and pushed as 9407784 and ran
+`make deploy` (Cloudflare version 3958ed63-d79a-49a8-bc00-a619ad47c832).
 
 ### Open items after session 13
 - As after session 12, except that T8 is now scheduled to publish on 2026-12-31 (notified
   2026-12-21). If Aaron KC0WIH or Foster WSBR588 objects by 12/30, add `hold: true`.
 - T8: the exact date the GMRS fee increase takes effect is still unconfirmed (footnote says
   "early 2027").
-- T5: send Matt AL0R the FYI email with T5's other notices. The note change is not yet committed
-  or deployed.
+- T5: send Matt AL0R the FYI email with T5's other notices.
