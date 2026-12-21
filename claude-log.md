@@ -1010,9 +1010,29 @@ Club's groups.io list", with the post linked.
 `make check`: 0 errors. Then, at the user's "yes", committed and pushed as 9407784 and ran
 `make deploy` (Cloudflare version 3958ed63-d79a-49a8-bc00-a619ad47c832).
 
+### 4. FYI emails sent
+
+**Request:** "I've send emails to Aaron, Foster and Matt Al0R"
+**Done:** Recorded it. Aaron KC0WIH and Foster WSBR588 are T8's notices (T8 already has
+`notified: 2026-12-21`). Matt AL0R's is for T5. No article changed: T5 has no `notified:` date
+yet, and the user was asked whether to add one.
+**Decisions:** T5 names no other local person (call signs in it: AL0R and N3PAY). Even with a
+`notified:` date, T5's TODO list would still stop it publishing.
+**Files:** `claude-log.md`.
+
+### 5. T5: notified date
+
+**Request:** "yes" (to adding `notified: 2026-12-21` to T5).
+**Done:** Added `notified: 2026-12-21` to T5's front matter.
+**Files:** `a/T5/index.qmd`, `claude-log.md`.
+**Checked:** `make check`: "T5: will be published on 2026-12-31 (but it still has a TODO, which
+blocks it)", 0 errors. Committed and pushed at the user's "yes"; not deployed, because no page
+changes until T5 is published.
+
 ### Open items after session 13
 - As after session 12, except that T8 is now scheduled to publish on 2026-12-31 (notified
   2026-12-21). If Aaron KC0WIH or Foster WSBR588 objects by 12/30, add `hold: true`.
 - T8: the exact date the GMRS fee increase takes effect is still unconfirmed (footnote says
   "early 2027").
-- T5: send Matt AL0R the FYI email with T5's other notices.
+- T5: notified 2026-12-21 (Matt AL0R). It's due 2026-12-31, but its TODO list blocks publication
+  until the items are done and the list is removed.
