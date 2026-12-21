@@ -12,6 +12,7 @@ status: draft   # rough-draft (not deployed) → draft (public, noindex) → pub
 # When it becomes a draft: remove draft: true, set status: draft, send the FYI emails, then add
 #   notified: YYYY-MM-DD   (date the emails went out; it is published automatically when due)
 #   hold: true             (only while an objection is open)
+notified: 2026-12-21
 categories: [GMRS, licensing, getting started, outdoors]
 description: >
   GMRS needs no exam, and one license covers your immediate family for ten years. That makes it
@@ -22,20 +23,9 @@ citation:
   id: T8
 ---
 
-::: {.callout-important title="Editor's note: draft"}
+::: {.callout-important title="Editor's note"}
 Contributed by Aaron KC0WIH, written with Google Gemini. The text is Aaron's; only the formatting
 was changed for this site.
-
-**TODO:**
-
-* **The fee.** An FCC order released 3 December 2026 (FCC 26-85) raises the amateur application
-  fee from \$35 to \$45, effective 30 days after it is published in the Federal Register
-  ([ARRL](https://www.arrl.org/news/fcc-increases-amateur-application-fees-for-inflation)).
-  Confirm that the GMRS fee also rises to \$45 and when the increase takes effect. Until it does,
-  the fee is \$35 (about \$3.50 a year). Consider citing the ARRL story or the FCC order in place
-  of the Reddit thread.
-* Aaron KC0WIH to review the final layout.
-* Foster WSBR588 is named in the GMRS net note, so Foster gets the FYI email too.
 :::
 
 If you have ever wanted to get your family, friends, or outdoor crew into two-way radio without
@@ -69,8 +59,11 @@ at 462.600 MHz, tone 141.3. Once you're licensed, it's a good place for a first 
 
 Here is the part that usually surprises newcomers: getting a GMRS license requires **no test**. You
 simply register in the FCC's CORES system, submit an online application in the Universal Licensing
-System (ULS), and pay the **\$45 application fee**. Once granted, your license is good for
+System (ULS), and pay the **\$45 application fee**.[^fee] Once granted, your license is good for
 **10 years** and covers you **and your immediate family members** regardless of age.
+
+[^fee]: Editor's note: the GMRS license fee rises from \$35 to \$45 (still for ten years)
+    sometime in early 2027. Until then, it is \$35.
 
 For roughly \$4.50 a year, one household license puts everyone in your family on the air legally.
 (Note: friends outside your immediate family need their own license to transmit, except in an

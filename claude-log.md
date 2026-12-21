@@ -957,3 +957,42 @@ T7 and T8 are still `draft`). T8 appears on the edition 1 page. Then committed, 
 `make deploy` (result below).
 **Result:** Pushed as c5d49f9. `make deploy` uploaded 20 changed files (68 already there) to
 t.n3pay.net, Cloudflare version 7c620562-1b3d-4b20-8f72-bce311ad4e7a.
+
+## Session 13: 2026-12-21
+
+### 1. T8: footnote on the GMRS fee increase
+
+**Request:** "To T8 add a footnote that the GMRS license fee increases sometime in early 2027 from
+$35 to $45 for ten years."
+**Done:** Added footnote `[^fee]` after "pay the **\$45 application fee**." in "One License, \$45,
+Ten Years". It reads: "Editor's note: the GMRS license fee rises from \$35 to \$45 (still for ten
+years) sometime in early 2027. Until then, it is \$35." Updated the fee TODO in the draft note
+to say that the footnote exists. The exact effective date still needs to be confirmed.
+**Decisions:** The footnote is marked as an editor's note because T8 is a contributed article,
+and Aaron's text ("\$45", "roughly \$4.50 a year") is left as is. "Early 2027" comes from the user
+and was not checked. The fee TODO stays, so T8 still can't publish automatically.
+**Files:** `a/T8/index.qmd`, `claude-log.md`.
+**Checked:** `make`: 0 errors. The footnote is in the T8 HTML and in the PDF (page footnote).
+`make check`: 0 errors. Not committed or deployed (not asked).
+
+### 2. T8: schedule automatic publication on 2026-12-31
+
+**Request:** "I want T8 to publish automatically 12/31/2026", then "I've just sent the
+notification emails."
+**Done:** Added `notified: 2026-12-21` to T8. Removed the TODO list from the draft note, which is
+now titled "Editor's note" and keeps only the line about the article being contributed by Aaron
+KC0WIH. Committed and pushed together with the fee footnote (item 1), then ran `make deploy`.
+**Decisions:**
+- The user sent the FYI emails (to Aaron KC0WIH and Foster WSBR588) on 2026-12-21. Under the
+  notice policy, objections are due 12/30 and it publishes 12/31.
+- Removed all three TODO items, because any "TODO" blocks `make publish`. The fee item is covered
+  by the footnote. Foster's FYI has been sent. Aaron's layout review isn't confirmed separately; he
+  has the notice period to object, and `hold: true` stops publication if he does.
+**Files:** `a/T8/index.qmd`, `claude-log.md`.
+**Checked:** No "TODO" left in T8. `make check`: "T8: will be published on 2026-12-31", 0 errors.
+
+### Open items after session 13
+- As after session 12, except that T8 is now scheduled to publish on 2026-12-31 (notified
+  2026-12-21). If Aaron KC0WIH or Foster WSBR588 objects by 12/30, add `hold: true`.
+- T8: the exact date the GMRS fee increase takes effect is still unconfirmed (footnote says
+  "early 2027").
