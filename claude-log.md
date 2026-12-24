@@ -1062,5 +1062,17 @@ copy written as `{{< meta pub.url >}}/a/T6/dipstick-for-dipsticks.pdf`.
 **Checked:** `make`: the PDF is in `_site/a/T6/` (identical to the source), the note and link are
 in the HTML and in T6's PDF. `make check`: 0 errors. Not committed or deployed yet.
 
+### 2. Commit, push, deploy
+
+**Request:** "commit, push, and make deploy"
+**Done:** Committed and pushed as d3d25d2, then ran `make deploy` (Cloudflare version
+03891b3d-d856-43a3-85e3-e09fcd8f05cf).
+**Checked:** Right after the deploy the PDF returned 404 and the old T6 page was served; about 20
+seconds later both were live. The PDF served at t.n3pay.net/a/T6/dipstick-for-dipsticks.pdf is
+byte-identical to the repo copy, and the T6 page shows the update note. t.ojug.org was not
+deployed (not asked).
+**Files:** `claude-log.md`.
+
 ### Open items after session 14
-- As after session 13. T6's update note is not yet committed or deployed.
+- As after session 13. T6's update note is live on t.n3pay.net, but not on t.ojug.org
+  (`make deploy SITE=ojug`).
