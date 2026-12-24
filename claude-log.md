@@ -1036,3 +1036,31 @@ changes until T5 is published.
   "early 2027").
 - T5: notified 2026-12-21 (Matt AL0R). It's due 2026-12-31, but its TODO list blocks publication
   until the items are done and the list is removed.
+
+## Session 14: 2026-12-24
+
+### 1. T6: note about the free DipStick book
+
+**Request:** "To article T6 add a note that the creater of DipStick announced in a recent
+[video](https://www.youtube.com/shorts/_gXOri2CSQs) that there is now a [free PDF book about
+DipStick](https://hamradiodude.com/documents/dipstick-for-dipsticks.pdf). Local cache of this PDF
+is here: FILL IN THE URL."
+**Done:** Downloaded the PDF (59 pages, "DipStick for Dipsticks", for DipStick 2.01, HRD
+Industries) to `a/T6/dipstick-for-dipsticks.pdf`, and listed it under `resources:` in T6's front
+matter so Quarto copies it to `_site/a/T6/`. Added a note callout, "Update, 24 December 2026: a
+free DipStick book", after T6's draft note, with both of the user's links and a link to the local
+copy written as `{{< meta pub.url >}}/a/T6/dipstick-for-dipsticks.pdf`.
+**Decisions:**
+- Read the book's license page first: "Read it, print it for yourself and pass it on. It may not
+  be sold…". Hosting a free copy fits that; the note says so.
+- Absolute link via `pub.url` (not a relative link) so it also works in the article PDF and on
+  t.ojug.org. Because of that Quarto didn't copy the file on its own, hence `resources:`.
+- Separate callout, not part of the draft note, so it stays when T6 is published.
+- Checked the video via YouTube oEmbed: "A Gift For The Fans of NanoVNA Dipstick", channel Dude
+  Tested. Didn't watch it; the note relies on the user's description.
+**Files:** `a/T6/index.qmd`, `a/T6/dipstick-for-dipsticks.pdf` (new, 2.5 MB), `claude-log.md`.
+**Checked:** `make`: the PDF is in `_site/a/T6/` (identical to the source), the note and link are
+in the HTML and in T6's PDF. `make check`: 0 errors. Not committed or deployed yet.
+
+### Open items after session 14
+- As after session 13. T6's update note is not yet committed or deployed.

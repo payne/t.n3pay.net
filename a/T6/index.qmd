@@ -16,6 +16,8 @@ description: >
   hints, and coax tests. It's only days old. Has anyone tried it?
 bibliography: references.bib
 link-citations: true
+resources:
+  - dipstick-for-dipsticks.pdf
 citation:
   type: webpage
   id: T6
@@ -25,6 +27,14 @@ citation:
 **TODO:** reports from readers who have flashed DipStick: which unit, which version, and
 how it compares with the stock firmware or a dedicated antenna analyzer. Add photos of a unit if
 we get them.
+:::
+
+::: {.callout-note title="Update, 24 December 2026: a free DipStick book"}
+DipStick's creator announced in a recent [video](https://www.youtube.com/shorts/_gXOri2CSQs)
+that there is now a [free PDF book about DipStick](https://hamradiodude.com/documents/dipstick-for-dipsticks.pdf),
+*DipStick for Dipsticks*, written for DipStick 2.01. The book says it may be passed on but not
+sold. A local copy is here:
+[{{< meta pub.host >}}/a/T6/dipstick-for-dipsticks.pdf]({{< meta pub.url >}}/a/T6/dipstick-for-dipsticks.pdf).
 :::
 
 ## The question
