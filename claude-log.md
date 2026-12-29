@@ -1151,9 +1151,14 @@ T2, T4, T8 and T9, and skips T3, T5, T6 and T7 because of their TODOs. Not commi
 **Done:** Deleted `General_Exams_2027.docx` (it was never committed). Committed and pushed this
 session's work, then ran `make deploy` for t.n3pay.net.
 **Files:** `claude-log.md`.
+**Correction:** the deploy failed: Wrangler isn't logged in on this machine ("set a
+CLOUDFLARE_API_TOKEN"), so nothing was uploaded and T9 is a 404 on t.n3pay.net. The work itself is in
+76e6213. A second commit, fbcfde2, added only `a/T9/index.html` and `a/T9/index.pdf`, temporary files
+from a build that was running at the same time. They were removed in the next commit.
 
 ### Open items after session 15
 - As after session 14, except that every article now has a `notified:` date.
 - T3, T5, T6 and T7 still have TODOs, which stop them publishing on 31 December.
 - Replace the approximate `notified:` dates if the exact ones turn up.
 - Run `./tools/install-tools.sh` on this machine.
+- Deploy t.n3pay.net: run `npx wrangler login`, then `make deploy` (T9 is not live yet).
