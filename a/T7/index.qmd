@@ -9,6 +9,7 @@ author:
     url: https://n3pay.net
 date: 2026-12-19
 status: draft
+notified: 2026-12-21   # approximate: N3PAY says "earlier this month"
 categories: [ICYMI, Hams.com, license exams, Winlink, ARDOP, VARA, firmware, FOSS, M17, nets]
 description: >
   Pointers to things in the ham radio world this month: Hams.com and its online Extra class

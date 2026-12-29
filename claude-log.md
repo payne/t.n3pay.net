@@ -1076,3 +1076,84 @@ deployed (not asked).
 ### Open items after session 14
 - As after session 13. T6's update note is live on t.n3pay.net, but not on t.ojug.org
   (`make deploy SITE=ojug`).
+
+## Session 15: 2026-12-28
+
+### 1. T9 from Aaron KC0WIH's General exam article
+
+**Request:** "turn General_Exams_2027.docx into T9 author is "Claude.ai as prompted by Aaron
+KC0WIH""
+**Done:** `make new` allocated T9. Converted the Word file with Quarto's Pandoc into
+`a/T9/index.qmd`: byline `literal: "Claude.ai as prompted by Aaron KC0WIH"`, URL Aaron's QRZ page,
+status `rough-draft` with `draft: true`, and an editor's note saying the article is contributed.
+**Decisions:**
+- Kept the text word for word. Formatting only: the document's heading was split at its colon into
+  title and subtitle, headings lost their bold and moved up one level, the A–D choices became
+  lettered lists, and the comparison became a Markdown table. I wrote the description and categories.
+- Rough draft, as T8 was at first. Not added to an edition.
+- Left the Word file untracked in the repo root.
+**Fact check** (against NCVEC's 2027-2031 pool and the 2023-2027 pool with 6th errata): all four
+sample questions and answers match, as do G1C10 and G6A01, the 415 total, 15 vs 11 digital
+questions, the new and dropped topics, and direction finding being new in the syllabus. A web search
+summary of ARRL's announcement gives the same 24 December release date and the 432/31/48/about 200
+figures. NCVEC's own file is dated 23 December. No corrections needed.
+**Errors:** Quarto, mise and uv weren't installed or on the PATH, so I used Quarto 1.11.9 (the pinned
+version) and uv from a temporary folder. Two parallel builds first failed on Quarto's shared Sass
+cache ("database is locked"); the rerun worked.
+**Files:** `a/T9/index.qmd` (new), `claude-log.md`.
+**Checked:** Built in temporary copies of the repo: `make` and `make SITE=ojug` succeed, and T9 is
+left out of both sites. T9 by itself (`-M draft:false`) renders with no warnings: four lettered
+lists and the table in the HTML, and a 3-page PDF, looked at page by page. `make check`: 0 errors.
+**Not done:** no commit, no deploy, no email.
+
+### 2. Install script for Quarto, mise and uv
+
+**Request:** "Create a shell script to install Quatro, mise and uv properly."
+**Done:** Added `tools/install-tools.sh` (macOS). It installs mise and uv with Homebrew, the Quarto
+version pinned in `mise.toml` with mise, and `chrome-headless-shell` for Mermaid in PDFs. It adds
+`mise activate zsh` to `~/.zshrc` if it isn't there, then prints the versions and runs `make check`.
+It skips whatever is already installed. The README's Requirements section points to it.
+**Decisions:** Homebrew was already on this machine. Quarto comes from mise, not Homebrew, so the
+version stays the one in `mise.toml`, the same as the GitHub workflow uses.
+**Files:** `tools/install-tools.sh` (new), `README.md`, `claude-log.md`.
+**Checked:** Ran it twice in a temporary home folder with a stand-in for `brew` (real mise, uv, Quarto
+and Chrome downloads). The first run installed everything, the second changed nothing, and a new zsh
+there found Quarto 1.11.9. The real `brew install` step was not tested, and the script has not been
+run on the user's own account.
+
+### 3. T9: draft, in edition 1
+
+**Request:** "Add T9 to edition 1. Set it as draft to automatically change with the other articles
+that are part of edition 1."
+**Done:** T9 is now `status: draft` (`draft: true` removed), listed in `editions/edition-1.json`, and
+mentioned in the edition intro.
+**Decisions:** Did not add `notified:`. It records the date the FYI email went out, and the user
+hasn't said that Aaron KC0WIH was emailed about T9. Without it T9 won't publish automatically.
+**Files:** `a/T9/index.qmd`, `editions/edition-1.json`, `claude-log.md`.
+**Checked:** `make` and `make SITE=ojug` (in temporary copies): 0 errors. T9 is on both sites with
+noindex and on the edition 1 page; the edition PDF is 32 pages. Not committed, pushed or deployed.
+
+### 4. Notified dates for T1–T4, T6, T7 and T9
+
+**Request:** "I have emailed Aaron. Yes T1-T4, T6, and T7 have been emailed earlier this month."
+**Done:** Added `notified: 2026-12-28` to T9, and `notified: 2026-12-21` to T1–T4, T6 and T7.
+**Decisions:** No exact dates were given. 21 December (when T5's and T8's emails went out) stands in
+for "earlier this month", with a comment in each file saying it's approximate. Any date up to 29
+December gives the same publication date. T9 uses today, because the article was made today.
+Left the TODOs in T3, T5, T6 and T7 alone: whether to do or drop them is the user's call.
+**Files:** `a/T1`–`a/T4`, `a/T6`, `a/T7`, `a/T9` (`index.qmd`), `claude-log.md`.
+**Checked:** `make check`: 0 errors. `make publish DATE=2026-12-31` in a temporary copy publishes T1,
+T2, T4, T8 and T9, and skips T3, T5, T6 and T7 because of their TODOs. Not committed or pushed.
+
+### 5. Commit, push, deploy; delete the Word file
+
+**Request:** "yes, commit push and deploy. Delete the word file."
+**Done:** Deleted `General_Exams_2027.docx` (it was never committed). Committed and pushed this
+session's work, then ran `make deploy` for t.n3pay.net.
+**Files:** `claude-log.md`.
+
+### Open items after session 15
+- As after session 14, except that every article now has a `notified:` date.
+- T3, T5, T6 and T7 still have TODOs, which stop them publishing on 31 December.
+- Replace the approximate `notified:` dates if the exact ones turn up.
+- Run `./tools/install-tools.sh` on this machine.

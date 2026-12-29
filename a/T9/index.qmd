@@ -1,0 +1,148 @@
+---
+article-id: T9
+article-number: 9
+title: "General Exams 2027"
+subtitle: "A Quick Dive into the 2027 Amateur Radio General Exam Changes"
+author:
+  - name:
+      literal: "Claude.ai as prompted by Aaron KC0WIH"
+    url: https://www.qrz.com/db/KC0WIH
+date: 2026-12-28
+status: draft   # rough-draft (not deployed) → draft (public, noindex) → published
+# When it becomes a draft: remove draft: true, set status: draft, send the FYI emails, then add
+#   notified: YYYY-MM-DD   (date the emails went out; it is published automatically when due)
+#   hold: true             (only while an objection is open)
+notified: 2026-12-28
+categories: [licensing, General class, exams]
+description: >
+  A new General Class question pool takes effect July 1, 2027. What changes: 60 meters, data
+  bandwidth, direction finding, and familiar questions whose answers are now different.
+# citation url and container-title come from the site profile (_quarto-<site>.yml).
+citation:
+  type: webpage
+  id: T9
+---
+
+::: {.callout-important title="Editor's note"}
+Contributed by Aaron KC0WIH, written with Claude.ai. The text is Aaron's; only the formatting was
+changed for this site.
+:::
+
+For most hams, the General Class license is the ticket to the HF bands. In the United States, the
+National Conference of Volunteer Examiner Coordinators (NCVEC) refreshes this question pool every
+four years. The new version, released December 24, 2026, starts **July 1, 2027**.
+
+If anyone you know is planning to upgrade in this transition year, understanding these shifts is
+critical. The new pool has 415 questions, down from 432. According to the ARRL, 31 questions are
+new, 48 were removed, and about 200 were modified.
+
+## The Rules: 60 Meters and Data Get a Reset
+
+The 2027 pool brings back topics that FCC rule changes forced out early.
+
+### A New Slice of 60 Meters
+
+The 60-meter band used to be channels only. Test-takers now need to know that it has a
+**non-channelized segment** as well, with its own power limit: 9.15 watts ERP, versus 100 watts ERP
+on the channels (both relative to a dipole).
+
+**2027 Sample Question (G1A08):**
+
+> In which segment of the 60-meter band is non-channelized operation permitted?
+
+A.  10-kHz segment from 5351.5 kHz to 5361.5 kHz
+B.  15-kHz segment from 5351.5 kHz to 5366.5 kHz
+C.  10-kHz segment from 5330.5 kHz to 5340.5 kHz
+D.  15-kHz segment from 5335.5 kHz to 5350.5 kHz
+
+*(Answer: B)*
+
+### Bandwidth Replaces Baud Rate
+
+The old symbol rate questions were withdrawn in 2023. In their place, the 2027 pool asks about a
+**2.8 kHz bandwidth limit** for data on 160 through 10 meters. One holdover: 300 baud is still right
+for non-FSK data on 630 meters (G1C10).
+
+**2027 Sample Question (G1C08):**
+
+> What is the maximum permitted bandwidth for RTTY or data emissions in the authorized portions of
+> 160 meters through 10 meters?
+
+A.  300 Hz
+B.  1 kHz
+C.  2 kHz
+D.  2.8 kHz
+
+*(Answer: D)*
+
+## Operating Skills: Direction Finding Joins the Syllabus
+
+**Direction finding** is the one new topic named in the 2027 syllabus. New questions cover
+triangulation and why you attenuate a strong signal while hunting it. Other additions cover split
+operation, what a "59" report means, how to handle deliberate interference (ignore it), and portable
+backcountry stations.
+
+**2027 Sample Question (G2D12):**
+
+> What is the triangulation method of direction finding?
+
+A.  Antenna headings from two or more different receiving locations are used to locate the signal
+    source
+B.  Two or more antenna headings are used by a fixed receiving station to locate a signal source
+C.  Two angles of sky wave are used to determine the signal source
+D.  Signal strength measurements using two different polarizations are combined to determine the
+    signal source
+
+*(Answer: A)*
+
+## Same Topic, Different Answer
+
+The most dangerous changes are the ones that look familiar. The Class C amplifier question is a good
+example. In the current pool, the choices are SSB, FM, AM, and "All these choices are correct," and
+**FM** is right. The 2027 pool swaps SSB and AM for FSK and CW, so now **all of them** are right.
+
+**2027 Sample Question (G7B11):**
+
+> For which of the following modulation modes is a Class C power stage appropriate?
+
+A.  FSK
+B.  FM
+C.  CW
+D.  All these choices are correct
+
+*(Answer: D)*
+
+The lead-acid battery question (G6A01) changed too. The lowest discharge voltage for a 12-volt
+battery was 10.5 volts. The answer is now **12.0 to 12.2 volts** for a deep-cycle battery under
+light load. Anyone who memorized the old answers should read these carefully.
+
+## Technical Refinements: From Voltage Dividers to Tower Safety
+
+The 2027 pool also adjusts the technical and safety topics:
+
+- **A Second Diagram:** Figure G5-1 is a simple voltage divider with a battery and two resistors.
+  Two new questions use it, and one asks for the actual voltage.
+- **Connectors and Components:** New questions cover the BNC connector's bayonet coupling, resistor
+  color bands, and why Schottky diodes make good RF detectors.
+- **Lightning and Shock:** New questions ask about surges on a feed line when lightning hits the
+  tower, and which lines to protect at a single-point ground panel.
+- **What's Gone:** Dropped questions include the NATO phonetic alphabet, RACES drill time limits,
+  the 170 Hz RTTY shift, and which sideband to use for FT8.
+
+| Feature | 2023-2027 Pool | 2027-2031 Pool |
+|:--|:--|:--|
+| **Total Questions** | 432 at release | **415** |
+| **Diagrams** | One (G7-1) | **Two (G5-1 and G7-1)** |
+| **60 Meters** | Channels only | **Channels plus segment** |
+| **HF Data Limit** | Symbol rate | **2.8 kHz bandwidth** |
+| **Digital Procedures** | 15 questions | 11 questions |
+| **Direction Finding** | Not in syllabus | **Added to G2D** |
+
+## Preparing for the Transition
+
+The cutoff date is **July 1, 2027**. If you test before this date, use the 2023 materials. If you
+test on or after this date, the new pool applies. The exam itself keeps the same shape: 35 questions
+drawn from the same ten subject areas. While the fundamentals of propagation, antennas, and safety
+remain, the 2027 exam ensures you are ready for the bands and the rules as they are today.
+
+<https://www.ncvec.org/index.php/2027-2031-general-pool-and-syllabus> has the new pool and diagrams, free to download.

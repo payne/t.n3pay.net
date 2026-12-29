@@ -7,6 +7,10 @@ For the editorial and technical plan, see [PLAN.md](PLAN.md).
 
 ## Requirements
 
+On a Mac with [Homebrew](https://brew.sh), `./tools/install-tools.sh` installs everything below: mise
+and uv, the pinned Quarto, and its headless Chrome. It also activates mise in `~/.zshrc`. It's safe
+to run again.
+
 - Quarto 1.6 or newer. Quarto includes Typst and Pandoc, so you don't need LaTeX.
 - `quarto install chrome-headless-shell`, so Mermaid diagrams render in PDFs.
 - [uv](https://docs.astral.sh/uv/). `tools/editions.py` declares its own dependencies (pyyaml, pypdf).
