@@ -1162,3 +1162,55 @@ from a build that was running at the same time. They were removed in the next co
 - Replace the approximate `notified:` dates if the exact ones turn up.
 - Run `./tools/install-tools.sh` on this machine.
 - Deploy t.n3pay.net: run `npx wrangler login`, then `make deploy` (T9 is not live yet).
+
+## Session 16: 2026-12-31
+
+### 1. T10: reprint from Zero Retries 0268
+
+**Request:** "Copy [the "Reality of Getting Potential NewTechHams Interested…" article from
+zeroretries.org] as T10 and note that it used with permission per
+https://www.zeroretries.org/p/reprint-reuse"
+**Done:** Created `a/T10/index.qmd` with that one article from Zero Retries 0268 (2026-11-06), byline
+Steve Stroh N8GNJ. A box at the top has the policy's preferred attribution wording, a link to the
+issue, "used with permission" with a link to the policy, and the CC BY-NC-ND 4.0 license.
+**Decisions:**
+- The license is NoDerivatives, so the text is word for word. Formatting only: headings moved up a
+  level, the byline moved to the front matter, and the title's italics were dropped.
+- The byline is the author alone, because no AI tool wrote it.
+- The policy covers only Steve Stroh's own articles, not guest authors'. This one is his. It quotes an
+  email from Steve Monsey N0FPF, which Zero Retries already published.
+**Files:** `a/T10/index.qmd` (new), `claude-log.md`.
+
+### 2. T10 in edition 1
+
+**Request:** "put t10 into edition 1"
+**Done:** Added T10 to `editions/edition-1.json` and mentioned it in the intro. Set T10 to
+`status: draft`, because a rough draft would hold back the whole edition.
+**Decisions:** No `notified:` date, because no email has been sent. T10 won't publish automatically.
+**Files:** `editions/edition-1.json`, `a/T10/index.qmd`, `claude-log.md`.
+**Checked:** `make` and `make SITE=ojug`: 0 errors. T10 is in both outputs; its PDF is 3 pages and the
+edition PDF is 35. Checked the text of the page and PDF, not the visual layout. Not committed,
+pushed or deployed.
+
+### 3. Edition 1 release checklist
+
+**Request:** "make me a markdown checklist for things that need to be done to release edition 1."
+**Done:** Wrote `edition-1-checklist.md` from the articles' TODO notes, `make check`, the publish
+workflow's recent runs and the live sites. Quarto's render list leaves it out of the site.
+**Files:** `edition-1-checklist.md` (new), `claude-log.md`.
+
+### 4. Publish T10; commit and push
+
+**Request:** "yes" (to setting T10 to `published`, then committing and pushing T10, the edition 1
+change, the checklist and this log to main).
+**Done:** Set T10 to `status: published`, ticked those items in the checklist, committed and pushed.
+**Decisions:** Set by hand because the user approved it. The reprint policy already gives permission,
+and a notice dated today would have meant January 31.
+**Files:** `a/T10/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
+**Checked:** `make check`: 0 errors. Not deployed by hand; the next publish run deploys both sites
+if it publishes anything.
+
+### Open items after session 16
+- Everything for edition 1 is in `edition-1-checklist.md`.
+- T9 is now live on t.n3pay.net, but not on t.ojug.org.
+- Replace the approximate `notified:` dates if the exact ones turn up.

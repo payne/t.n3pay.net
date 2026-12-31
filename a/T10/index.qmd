@@ -1,0 +1,105 @@
+---
+article-id: T10
+article-number: 10
+title: "The Reality of Getting Potential NewTechHams Interested in Amateur Radio is That AR Must Meet Them On Their Preferred Network - Meshtastic and MeshCore"
+subtitle: "Reprinted from Zero Retries 0268"
+author:
+  - name:
+      literal: "Steve Stroh N8GNJ"
+    url: https://www.zeroretries.org/
+date: 2026-12-31
+status: published
+categories: [mesh, MeshCore, Meshtastic, GMRS, getting started, reprint]
+description: >
+  Steve Stroh N8GNJ, editor of Zero Retries, on why Amateur Radio should reach out to radio
+  experimenters on the Meshtastic and MeshCore networks they already use.
+license: "CC BY-NC-ND"
+# citation url and container-title come from the site profile (_quarto-<site>.yml).
+citation:
+  type: webpage
+  id: T10
+---
+
+::: {.callout-important title="Reprinted with permission"}
+This article first appeared in the Zero Retries newsletter, issue Zero Retries 0268, 2026-11-06 -
+<https://www.zeroretries.org/p/zero-retries-0268>.
+
+It is used with permission, under the
+[Zero Retries Reprint / Reuse Policy](https://www.zeroretries.org/p/reprint-reuse), which gives
+noncommercial Amateur Radio websites and newsletters blanket permission to reprint Steve Stroh
+N8GNJ's articles. It is licensed
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). The text is
+unchanged; only the formatting was adapted for this site.
+:::
+
+***Ultimately, amateur radio must prove that it is useful for society.***\
+Dr. Karl Meinzer DJ4ZC.
+
+***The Universal Purpose of Ham Radio is to have fun messing around with radios.***\
+Bob Witte K0NR
+
+*Meshtastic and MeshCore on Amateur Radio spectrum isn't the most interesting or important use of those technologies. If Amateur Radio wants to continue to be relevant to society, it's incumbent for Amateur Radio Operators (and clubs, and networks, and organizations) to reach out **into** Meshtastic and MeshCore networks operating on unlicensed spectrum and engage, peer to peer, with those radio experimenters.*
+
+Folks of my generation remember how much fun, and how formative it was to experience CB (Citizens Band) radio, and how it was a gateway into having even more fun experimenting with the many more things *that are possible with Amateur Radio*. But without that gateway, many of us may not have ever discovered Amateur Radio, or discovered it too late to be interesting.
+
+That was true then, and it's 10x true now that Amateur Radio is fading out of societal perception, or at best "*Ham Radio... Oh, is that still a thing?*".
+
+More commonly... "*What the heck is Ham Radio?*".
+
+## An email from my old friend Steve Monsey N0FPF today:
+
+> **Meshcore is really advancing in the PNW (Pacific Northwest)**
+>
+> Man, Meshcore here is really happening. Now they have MeshMedia and a bunch of apps.
+>
+> <https://cascadiamesh.org/mediamesh-flasher/>
+>
+> Best if viewed on a PC.
+>
+> Seems to be mostly done by a person named Jade. I've chatted with them in Discord. Wow, the amount of programming they have done - and fast!
+
+Game!
+
+*Set!!*
+
+***Match!!!***
+
+Click on the prominent **Get Started!** tab in the upper right corner, and you're redirected to this [welcoming page and message](https://cascadiamesh.org/getting-on-the-mesh/):
+
+> Hi! If you're here it's likely that you saw, heard or read about mesh networks, MeshCore or the CascadiaMesh. Perhaps someone gave you a MeshCore companion or standalone device as a present or to stay in touch with a group or team. This page will help you get it set up and talking on the mesh in no time!
+
+*Note that there's not a gray hair in the accompanying photo.*
+
+The page is welcoming, there's nothing intimidating (like a warning about transmitting without a license), and there's no unnecessary jargon.
+
+Another enticing thing about the page is that there are a lot of interesting-looking links such as [I-5 Project](https://cascadiamesh.org/i-5-project/) and [Events](https://cascadiamesh.org/events/) (all of which sound really exciting).
+
+***Thus...*** as much as I'm joyfully reporting lots of progress on Technological Innovation in Amateur Radio in this and earlier issues of Zero Retries... just a glance at the page that N0FPF cited... you quickly get the message that in comparison, Amateur Radio just feels old and tired and way behind the times. ***Mesh*** is where the action is.
+
+Put it this way... Other than HamWAN and a smattering of AREDN, I can't cite anything that's Zero Retries Interesting happening *in Amateur Radio* in the Seattle, Washington area. Compare for yourself - [Mike & Key](https://www.mikeandkey.org/index.php), [Puget Sound Repeater Group](https://web.psrg.org), [MicroHAMS](https://microhams.com), [Western Washington Amateur Television Society](https://www.qsl.net/ww7ats/), [Cascade Radio Club](https://sites.google.com/view/cascade-radio-club/home)... you get the picture. I'm not picking on any of these great organizations... but the contrast between those web pages and Cascadia Mesh's web page is just *stark*!
+
+***In contrast... Cascadia Mesh (centered in the Seattle area) is exploding.***
+
+You can feel like you'd be getting involved with something that's really exciting and lively!
+
+**Thus**, *get thee on (unlicensed spectrum) Meshtastic or MeshCore.* Or both. *Play amongst the digital natives you'll find there.* You'll probably have an amazing amount of fun. I'm really gonna try to take my own advice here.
+
+## *Side Discussion 1 - Both?*
+
+I keep being ping-ponged about Meshtastic *versus* MeshCore. Us Amateur Radio Operators, and survivors of the great "packet radio digipeater / node wars" have a mantra pounded into our brains "thou shalt not put user traffic and network traffic on the same frequency". Thus we kind-of reflexively prefer MeshCore for its structured nature - a repeater is a repeater, and a node is not a repeater.
+
+But... Meshtastic has its *rabid* adherents. *They don't want "structure"* - as in *infra*structure. Infrastructure is "fixed" and can go away (or be taken over) or otherwise becomes relied upon too heavily. Better to have a completely decentralized system that has no central points of failure (or capture).
+
+*They have a point.*
+
+So, yes, ***both***. Hopefully on different frequencies.
+
+## *Side Discussion 2 - There's Now GMRS*
+
+General Mobile Radio Service (GMRS) in the US has become a bridge between (chaotic) CB and (structured) Amateur Radio. *Consumer* radio manufacturers have embraced GMRS and are actively marketing it to user communities like off-road vehicles and many others with "communications other than cell" is important. Unlike CB, GMRS features repeaters and reasonable transmit power, and use of more reasonable, reliable spectrum on UHF.
+
+Like CB, while there is in the US a license requirement (but not in enlightened Canada and Australia), there is no test required or other Amateur Radio baggage. You just get your license, buy a radio, find a nice repeater and start listening and participating. It's "just folks" on GMRS.
+
+So GMRS is a place to participate with radio experimenters that "mostly just like to talk" and maybe, potentially, find some prospective NewTechHams.
+
+*Please direct comments / feedback about this article to the [Zero Retries email list with the hashtag #ZR0268](mailto:zeroretries@groups.io?subject=%23ZR0268). Paid subscribers can comment directly on the web version of this issue.*
