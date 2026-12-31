@@ -30,8 +30,7 @@ blocks publishing. These are past their notice period, so each publishes on the 
 
 **T6 (DipStick)**
 
-- [ ] Add reader reports and photos, or publish without them
-- [ ] Remove the TODO note
+- [x] TODO replaced with a request for reader reports
 
 **T7 (ICYMI)**
 

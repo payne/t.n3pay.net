@@ -24,10 +24,11 @@ citation:
   id: T6
 ---
 
-::: {.callout-important title="Editor's note: draft"}
-**TODO:** reports from readers who have flashed DipStick: which unit, which version, and
-how it compares with the stock firmware or a dedicated antenna analyzer. Add photos of a unit if
-we get them.
+::: {.callout-important title="Editor's note"}
+**Have you flashed DipStick?** Please send us your experiences: which unit, which version, and how it
+compares with the stock firmware or a dedicated antenna analyzer. Photos are welcome too. Post to the
+[Bellevue Amateur Radio Club's groups.io list](https://bellevuearc.groups.io/g/main) or email
+[N3PAY@ARRL.net](mailto:N3PAY@ARRL.net).
 :::
 
 ::: {.callout-note title="Update, 24 December 2026: a free DipStick book"}

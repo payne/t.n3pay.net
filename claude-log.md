@@ -1238,6 +1238,16 @@ line. Committed and pushed entries 6 and 7, so T5 publishes on the next run. Not
 **Files:** `a/T5/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
 **Checked:** `make check`: 0 errors.
 
+### 8. T6: TODO becomes a request to readers
+
+**Request:** "In T6 change "Editor's note: draft" to just "Editor's note" and change the TODO into a
+Request for peopleto send their experiences to the https://bellevuearc.groups.io/g/main or
+N3PAY@ARRL.net"
+**Done:** Did both; the request keeps the TODO's questions (unit, version, comparison, photos).
+Committed and pushed so T6 can publish on today's run, which the user had been told needs a push.
+**Files:** `a/T6/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
+**Checked:** `make check`: 0 errors; T6 renders to HTML and PDF.
+
 ### Open items after session 16
 - Everything for edition 1 is in `edition-1-checklist.md`.
 - T9 is now live on t.n3pay.net, but not on t.ojug.org.
