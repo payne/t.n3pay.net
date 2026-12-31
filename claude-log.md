@@ -1210,6 +1210,17 @@ and a notice dated today would have meant January 31.
 **Checked:** `make check`: 0 errors. Not deployed by hand; the next publish run deploys both sites
 if it publishes anything.
 
+### 5. T3: TODOs removed
+
+**Request:** "In T3 there are two TODOs they are done so remove them."
+**Done:** Removed both draft notes from T3 and ticked T3 off in the checklist. T3 is past its notice
+period, so the next publish run after a push publishes it.
+**Decisions:** Changed nothing else. The article has no individual quotes from W8ING, KX0U or KF0ZGK,
+which the TODOs asked for; told the user.
+**Files:** `a/T3/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
+**Checked:** `make check`: 0 errors, and T3 is no longer blocked. Committed and pushed at the
+user's "yes", to publish as it is; not deployed by hand.
+
 ### Open items after session 16
 - Everything for edition 1 is in `edition-1-checklist.md`.
 - T9 is now live on t.n3pay.net, but not on t.ojug.org.

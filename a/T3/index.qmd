@@ -22,12 +22,6 @@ citation:
 # {{< include >}} snippet, cross-references, and margin content.
 ---
 
-::: {.callout-important title="Editor's note: draft"}
-**TODO:** short quotes from James W8ING, Jim KX0U, and John KF0ZGK about their nodes: hardware,
-location (general area only), antenna, and the farthest path they've seen. Matt: add the hardware,
-host computer, and rough location of N3PAY-BBS.
-:::
-
 ## What is MeshCore?
 
 [MeshCore](https://github.com/meshcore-dev/MeshCore) is an open-source (MIT-licensed) mesh routing
@@ -81,10 +75,6 @@ Members chat on Discord, and the site lists events such as radios in the park an
 **James, W8ING**, **Jim, KX0U**, **John, KF0ZGK**, and **Matt, N3PAY**, have been enjoying
 the mesh. They swap messages, test coverage, and see how far a few hundred milliwatts will
 go across Nebraska.
-
-::: {.callout-important title="Editor's note: draft"}
-**TODO:** one or two sentences from each.
-:::
 
 ## How far does it go?
 

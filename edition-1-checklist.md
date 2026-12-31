@@ -18,9 +18,7 @@ blocks publishing. These are past their notice period, so each publishes on the 
 
 **T3 (MeshCore)**
 
-- [ ] Get short quotes from James W8ING, Jim KX0U and John KF0ZGK, with their OK to print them, or drop the quotes
-- [ ] Add the hardware, host computer and rough location of N3PAY-BBS
-- [ ] Remove both TODO notes
+- [x] Both TODOs done and removed (N3PAY, 2026-12-31)
 
 **T5 (Winlink / RMS Radar)**
 
