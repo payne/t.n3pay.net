@@ -1256,6 +1256,17 @@ article in edition 1 has a TODO now.
 **Files:** `a/T7/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
 **Checked:** `make check`: 0 errors.
 
+### 10. T8: date of the fee increase
+
+**Request:** "In T8 note that Todd KK0DX says the fee increase takes effect 1/27/2027."
+**Done:** Added it to the fee footnote in T8. Committed and pushed. This closes the open item about
+the unconfirmed date.
+**Decisions:** Named Todd KK0DX as asked. No FYI email to Todd is recorded; told the user.
+**Files:** `a/T8/index.qmd`, `claude-log.md`.
+**Checked:** A web search agrees: ARRL ("New FCC License Fees to Take Effect January 27, 2027") for
+amateur fees, and Buy Two Way Radios for GMRS as well. The Federal Register notice itself was not
+opened. `make check`: 0 errors.
+
 ### Open items after session 16
 - Everything for edition 1 is in `edition-1-checklist.md`.
 - T9 is now live on t.n3pay.net, but not on t.ojug.org.
