@@ -34,11 +34,7 @@ blocks publishing. These are past their notice period, so each publishes on the 
 
 **T7 (ICYMI)**
 
-- [ ] Ask Bruce K6BP to review the Hams.com item
-- [ ] Confirm the Extra class course is free to read
-- [ ] Check the OpenRTX item and its list of supported radios in a browser
-- [ ] Add any last December items
-- [ ] Remove the TODO note
+- [x] TODO items done and the note removed (N3PAY, 2026-12-31)
 
 ## T10 (Zero Retries reprint)
 

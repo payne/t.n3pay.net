@@ -1248,6 +1248,14 @@ Committed and pushed so T6 can publish on today's run, which the user had been t
 **Files:** `a/T6/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
 **Checked:** `make check`: 0 errors; T6 renders to HTML and PDF.
 
+### 9. T7: TODO block removed
+
+**Request:** "Remove the Editor's note: draft todo block because all of that stuff is done."
+**Done:** Removed the block from T7. Committed and pushed so T7 can publish on today's run. No
+article in edition 1 has a TODO now.
+**Files:** `a/T7/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
+**Checked:** `make check`: 0 errors.
+
 ### Open items after session 16
 - Everything for edition 1 is in `edition-1-checklist.md`.
 - T9 is now live on t.n3pay.net, but not on t.ojug.org.

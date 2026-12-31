@@ -23,16 +23,6 @@ citation:
   id: T7
 ---
 
-::: {.callout-important title="Editor's note: draft"}
-**TODO:**
-
-* Ask Bruce K6BP to review the Hams.com item. Confirm that the Extra class course is free to
-  read. The course page shows only a copyright line and doesn't say.
-* The OpenRTX M17 page is a JavaScript page, so it couldn't be checked automatically. Check the
-  OpenRTX item, and the list of supported radios, in a browser.
-* Add more items through the end of the month.
-:::
-
 A short list of things worth a look, in case you missed them.
 
 ## 1. Hams.com, from Bruce Perens K6BP
