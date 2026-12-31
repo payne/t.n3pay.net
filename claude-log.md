@@ -1271,3 +1271,21 @@ opened. `make check`: 0 errors.
 - Everything for edition 1 is in `edition-1-checklist.md`.
 - T9 is now live on t.n3pay.net, but not on t.ojug.org.
 - Replace the approximate `notified:` dates if the exact ones turn up.
+
+### 11. Edition 1 released
+
+**Request:** "Release edition 1 now. Nothing is draft all then articles are now published."
+**Done:** Ran `make publish`, which set T1-T9 to `published` (T10 already was). Committed, ran
+`make deploy-all`, then pushed to main. Edition 1 is live on t.n3pay.net and t.ojug.org.
+**Decisions:** Didn't wait for the daily job; all nine were due today anyway. No article had a `hold`
+or a TODO.
+**Files:** `a/T1/index.qmd` to `a/T9/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
+**Checked:** `make check`: 0 errors. On both live sites the home, edition, editions, downloads and
+T1-T10 pages return 200 with no noindex, the edition and article pages have no draft wording, and
+the edition PDFs match the build. Visual layout was not looked at.
+
+### Open items after session 16 (updated after the release)
+- Edition 1: look over `/e/1/` and the PDF on both sites, then announce it.
+- T5's "Things left undone" items are still open.
+- Optional: tell Steve Stroh N8GNJ about the T10 reprint.
+- Replace the approximate `notified:` dates if the exact ones turn up.

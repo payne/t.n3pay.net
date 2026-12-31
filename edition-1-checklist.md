@@ -9,7 +9,7 @@ Nothing to do unless someone objected. If so, add `hold: true` to that article a
 daily GitHub job runs (lately between about 11 a.m. and 3:30 p.m. Omaha time).
 
 - [ ] No open objections to T1, T2, T4, T8 or T9
-- [ ] After the job runs: T1, T2, T4, T8 and T9 show as published on both sites
+- [x] T1, T2, T4, T8 and T9 show as published on both sites (released by hand, 2026-12-31)
 
 ## Finish the four blocked articles
 
@@ -45,8 +45,8 @@ blocks publishing. These are past their notice period, so each publishes on the 
 ## Release
 
 - [x] Commit and push T10 and the edition 1 change
-- [ ] Change the edition date and "December 2026" title in `editions/edition-1.json` if it slips into January
-- [ ] `make check` shows 0 errors and no edition 1 article still `draft`
-- [ ] `make deploy-all` (t.ojug.org is behind: T9 is still a 404 there)
+- [x] Edition date and title: no change needed, released in December
+- [x] `make check` shows 0 errors and no edition 1 article still `draft`
+- [x] `make deploy-all` (2026-12-31; T9 is now on t.ojug.org too)
 - [ ] Look over `/e/1/` and the edition PDF on t.n3pay.net and t.ojug.org
 - [ ] Announce it
