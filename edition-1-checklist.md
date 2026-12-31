@@ -25,8 +25,8 @@ blocks publishing. These are past their notice period, so each publishes on the 
 - [ ] Confirm who runs RMS Radar
 - [ ] Try VARA to Mercury on the air; report the client and settings that worked
 - [ ] Check the Hybrid Network details against the winlink.org pages
-- [ ] Confirm the people named have had their chance to review
-- [ ] Remove both TODO notes (top of the article and the Mercury section)
+- [x] Notice period is over; the "should review" line is removed
+- [x] Both TODO labels now say "Things left undone", so T5 can publish with the items above still open
 
 **T6 (DipStick)**
 

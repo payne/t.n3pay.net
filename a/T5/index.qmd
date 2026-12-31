@@ -25,15 +25,14 @@ citation:
 # and a cross-referenced table.
 ---
 
-::: {.callout-important title="Editor's note: draft"}
-**TODO:**
+::: {.callout-important title="Editor's note"}
+**Things left undone:**
 
 * Confirm who runs RMS Radar. It's hosted at ku0hn.radio, but the site doesn't name anyone.
 * Try the VARA-to-Mercury round trip on the air and report what happened, including which client
   and settings worked.
 * Read the Winlink sources that refused automated fetches (winlink.org pages) and check the
   Hybrid Network details against them.
-* Anyone named here should review the article before it's published.
 :::
 
 ::: {.callout-note title="Editor's note: reader comments"}
@@ -132,7 +131,7 @@ through VARA and then picking it up through Mercury is a good way to test your M
 ::: {.callout-note title="Which client?"}
 Mercury's documentation doesn't name a supported Winlink client. It promises only that
 "VARA-aware software can generally talk to Mercury unchanged" [@mercury]. Pat and Winlink Express
-both connect to VARA over TCP, so either should work with Mercury's ports. **TODO:** confirm which
+both connect to VARA over TCP, so either should work with Mercury's ports. **Things left undone:** confirm which
 client we tested, and the settings that worked.
 :::
 

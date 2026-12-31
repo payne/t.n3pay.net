@@ -1221,6 +1221,23 @@ which the TODOs asked for; told the user.
 **Checked:** `make check`: 0 errors, and T3 is no longer blocked. Committed and pushed at the
 user's "yes", to publish as it is; not deployed by hand.
 
+### 6. T5: "Things left undone"
+
+**Request:** "change the TODO in T5 to "things left undone""
+**Done:** Changed the label in both places: the list at the top and the note in the Mercury section.
+The items themselves are unchanged. T5 is no longer blocked, so it publishes on the next run after a push.
+**Files:** `a/T5/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
+**Checked:** `make check`: 0 errors.
+
+### 7. T5: wording fixes; commit and push
+
+**Request:** "yes, shorten it to "Editor's note"   And delete the link "Anyone named here...
+published.""
+**Done:** Retitled T5's top box "Editor's note" and deleted its "Anyone named here should review…"
+line. Committed and pushed entries 6 and 7, so T5 publishes on the next run. Not deployed by hand.
+**Files:** `a/T5/index.qmd`, `edition-1-checklist.md`, `claude-log.md`.
+**Checked:** `make check`: 0 errors.
+
 ### Open items after session 16
 - Everything for edition 1 is in `edition-1-checklist.md`.
 - T9 is now live on t.n3pay.net, but not on t.ojug.org.
