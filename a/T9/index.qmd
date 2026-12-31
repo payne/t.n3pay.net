@@ -8,7 +8,7 @@ author:
       literal: "Claude.ai as prompted by Aaron KC0WIH"
     url: https://www.qrz.com/db/KC0WIH
 date: 2026-12-28
-status: draft   # rough-draft (not deployed) → draft (public, noindex) → published
+status: published
 # When it becomes a draft: remove draft: true, set status: draft, send the FYI emails, then add
 #   notified: YYYY-MM-DD   (date the emails went out; it is published automatically when due)
 #   hold: true             (only while an objection is open)
